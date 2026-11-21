@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:chromium_block"
+  ],
+  "result": {
+    "id": "theoria:chromium_ingot",
+    "count": 9
+  },
+  "group": "chromium_ingot"
+}

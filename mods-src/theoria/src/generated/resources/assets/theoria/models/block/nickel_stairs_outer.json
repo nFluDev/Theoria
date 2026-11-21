@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "theoria:block/nickel_block",
+    "top": "theoria:block/nickel_block",
+    "side": "theoria:block/nickel_block"
+  }
+}

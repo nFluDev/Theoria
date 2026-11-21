@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:ash_desert",
+    "theoria:ember_rift",
+    "#c:is_desert",
+    "#c:is_badlands"
+  ]
+}

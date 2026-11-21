@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:platinum_ingot",
+    "theoria:lonsdaleit",
+    "theoria:iridium_ingot",
+    "theoria:carbon_dust",
+    "theoria:carbon_dust"
+  ],
+  "result": {
+    "id": "theoria:star_steel_ingot"
+  }
+}

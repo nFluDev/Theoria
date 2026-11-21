@@ -1,0 +1,28 @@
+{
+  "values": [
+    "theoria:tin_door",
+    "theoria:bronze_door",
+    "theoria:lead_door",
+    "theoria:zinc_door",
+    "theoria:brass_door",
+    "theoria:steel_door",
+    "theoria:silver_door",
+    "theoria:nickel_door",
+    "theoria:chromium_door",
+    "theoria:stainless_steel_door",
+    "theoria:tungsten_door",
+    "theoria:tungsten_carbide_door",
+    "theoria:cobalt_door",
+    "theoria:vanadium_door",
+    "theoria:vanadium_steel_door",
+    "theoria:titanium_door",
+    "theoria:adamantite_door",
+    "theoria:lonsdaleit_door",
+    "theoria:iridium_door",
+    "theoria:mithril_door",
+    "theoria:osmium_door",
+    "theoria:orichalcum_door",
+    "theoria:star_steel_door",
+    "theoria:platinum_door"
+  ]
+}

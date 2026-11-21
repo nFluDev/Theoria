@@ -55,6 +55,7 @@ final class SortScenario {
             started = true;
             DevClient.REPORT.line("sorting mod loaded: %s · lootr: %s · sophisticatedstorage: %s", ModList.get().isLoaded("inventoryprofilesnext"), ModList.get().isLoaded("lootr"), ModList.get().isLoaded("sophisticatedstorage"));
             dumpIpnSettings();
+            dumpJer();
             for (String key : new String[] {"gui.done", "jei.tooltip.recipe.any_fuel", "gui.waystones.waystone_selection.sort", "enchantment.minecraft.breach.desc", "text.cloth-config.apply", "key.jei.toggleOverlay.context", "theoria.stats.title"}) {
                 DevClient.REPORT.line("lang[%s] %s = %s", mc.options.languageCode, key, net.minecraft.client.resources.language.I18n.get(key));
             }
@@ -303,6 +304,40 @@ final class SortScenario {
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
             DevClient.REPORT.line("ipn bind failed: %s", e);
+        }
+    }
+
+    /** JER (Just Enough Resources) introspection by reflection: which of OUR ores and mobs did it register? (informational; Faz 13 JER integration) */
+    private static void dumpJer() {
+        if (!ModList.get().isLoaded("jeresources")) return;
+        try {
+            Class<?> wg = Class.forName("jeresources.registry.WorldGenRegistry", true, SortScenario.class.getClassLoader());
+            List<?> entries = (List<?>) wg.getMethod("getWorldGen").invoke(wg.getMethod("getInstance").invoke(null));
+            int ours = 0;
+            List<String> names = new ArrayList<>();
+            for (Object e : entries) {
+                ItemStack block = (ItemStack) e.getClass().getMethod("getBlock").invoke(e);
+                String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(block.getItem()).toString();
+                if (id.startsWith("theoria:") || id.equals("minecraft:gold_ore")) {
+                    ours++;
+                    names.add(id.replace("theoria:", ""));
+                }
+            }
+            DevClient.REPORT.line("jer worldgen: %d entries, %d ours/gold: %s", entries.size(), ours, names);
+            Class<?> mr = Class.forName("jeresources.registry.MobRegistry", true, SortScenario.class.getClassLoader());
+            List<?> mobs = (List<?>) mr.getMethod("getMobs").invoke(mr.getMethod("getInstance").invoke(null));
+            List<String> mobNames = new ArrayList<>();
+            for (Object m : mobs) {
+                String name = String.valueOf(m.getClass().getMethod("getMobName").invoke(m));
+                if (name.contains("Mud King") || name.contains("Platinum Colossus") || name.contains("Tin Gnawer") || name.contains("Storm Drake") || name.contains("Steel Wolf")) {
+                    @SuppressWarnings("unchecked")
+                    List<Object> drops = (List<Object>) m.getClass().getMethod("getDrops").invoke(m);
+                    mobNames.add(name + " drops=" + drops.size());
+                }
+            }
+            DevClient.REPORT.line("jer mobs: %d entries, ours: %s", mobs.size(), mobNames);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            DevClient.REPORT.line("jer introspection failed: %s", e);
         }
     }
 }

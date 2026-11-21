@@ -2,12 +2,26 @@
   "values": [
     "theoria:tin_helmet",
     "theoria:bronze_helmet",
+    "theoria:lead_helmet",
+    "theoria:brass_helmet",
     "theoria:steel_helmet",
+    "theoria:silver_helmet",
+    "theoria:nickel_helmet",
+    "theoria:chromium_helmet",
+    "theoria:stainless_steel_helmet",
+    "theoria:tungsten_helmet",
+    "theoria:tungsten_carbide_helmet",
     "theoria:cobalt_helmet",
+    "theoria:vanadium_helmet",
+    "theoria:vanadium_steel_helmet",
     "theoria:titanium_helmet",
+    "theoria:adamantite_helmet",
     "theoria:lonsdaleit_helmet",
+    "theoria:iridium_helmet",
     "theoria:mithril_helmet",
+    "theoria:osmium_helmet",
     "theoria:orichalcum_helmet",
+    "theoria:star_steel_helmet",
     "theoria:platinum_helmet"
   ]
 }

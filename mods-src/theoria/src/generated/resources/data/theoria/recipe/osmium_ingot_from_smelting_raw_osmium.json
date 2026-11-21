@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "osmium_ingot",
+  "ingredient": "theoria:raw_osmium",
+  "result": {
+    "id": "theoria:osmium_ingot"
+  }
+}

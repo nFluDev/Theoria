@@ -1,6 +1,6 @@
 """Gear içerik modeli (Faz 6): CSV'leri okur, malzeme/cevher/alaşım modelini kurar. gear*.py bunu paylaşır.
 
-Sayılar buradan ÜRETİLMEZ: zırh puanı/sertlik/dayanıklılık data/balance/tiers.csv'den, alet hasarı/hızı/kazı hızı tools.csv'den,
+Sayılar buradan ÜRETİLMEZ: zırh puanı/sertlik/dayanıklılık data/balance/gear_steps.csv'den, alet hasarı/hızı/kazı hızı tools.csv'den,
 kazı kapıları ores.csv'den gelir (hepsi tools/balance/tiers.py'nin çıktısı). materials.csv/ores.csv/alloys.csv/drops.csv yalnız
 niteliktir: id, ad, renk, tarif girdisi, büyü yeteneği, yerleşim.
 """
@@ -31,7 +31,7 @@ def item_ref(namespaced):
 
 
 def build():
-    tiers = {r["id"]: r for r in read_csv(DATA / "balance/tiers.csv")}
+    tiers = {r["id"]: r for r in read_csv(DATA / "balance/gear_steps.csv")}   # Faz 13: 28 gear adımı (tier = savaş kademesi, step = gear adımı)
     tools = {}
     for r in read_csv(DATA / "balance/tools.csv"):
         tools.setdefault(r["tool"], {"idx": int(r["idx"]), "kinds": {}})["kinds"][r["kind"]] = r

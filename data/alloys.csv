@@ -2,3 +2,8 @@ id,result,count,ingredients,note
 bronze_ingot,theoria:bronze_ingot,4,minecraft:copper_ingot*3 theoria:tin_ingot,Alaşım: Kalay + Bakır (docs/05 §1); yeni maden yok
 steel_ingot,theoria:steel_ingot,2,minecraft:iron_ingot*2 theoria:carbon_dust,Alaşım: Demir + Karbon Tozu (iskelet/kurt drop'u)
 lonsdaleit_synthesis,theoria:lonsdaleit,1,minecraft:diamond theoria:carbon_dust*2,Sıkıştırılmış karbon: Elmas + Karbon Tozu sentezi (docs/05 §1)
+brass_ingot,theoria:brass_ingot,4,minecraft:copper_ingot*3 theoria:zinc_ingot,Alaşım: Bakır + Çinko (Faz 13; Pirinç adım 7)
+stainless_steel_ingot,theoria:stainless_steel_ingot,2,theoria:steel_ingot*2 theoria:chromium_ingot theoria:nickel_ingot,Alaşım: Çelik + Krom + Nikel (Faz 13; adım 12)
+tungsten_carbide_ingot,theoria:tungsten_carbide_ingot,2,theoria:tungsten_ingot*2 theoria:carbon_dust*2,Alaşım: Tungsten + Karbon Tozu (Faz 13; adım 14)
+vanadium_steel_ingot,theoria:vanadium_steel_ingot,2,theoria:steel_ingot*2 theoria:vanadium_ingot,Alaşım: Çelik + Vanadyum (Faz 13; adım 17)
+star_steel_ingot,theoria:star_steel_ingot,1,theoria:platinum_ingot theoria:lonsdaleit theoria:iridium_ingot theoria:carbon_dust*2,Alaşım: Platin + Lonsdaleit + İridyum + Karbon Tozu (Faz 13; adım 26)

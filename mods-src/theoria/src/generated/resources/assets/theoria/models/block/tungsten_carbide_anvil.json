@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "theoria:block/tungsten_carbide_anvil_body",
+    "body": "theoria:block/tungsten_carbide_anvil_body",
+    "top": "theoria:block/tungsten_carbide_anvil_top"
+  }
+}

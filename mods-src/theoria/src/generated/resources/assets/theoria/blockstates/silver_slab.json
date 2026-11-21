@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/silver_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/silver_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/silver_block"
+    }
+  }
+}

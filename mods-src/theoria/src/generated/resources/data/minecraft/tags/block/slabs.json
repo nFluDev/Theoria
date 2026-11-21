@@ -1,0 +1,28 @@
+{
+  "values": [
+    "theoria:tin_slab",
+    "theoria:bronze_slab",
+    "theoria:lead_slab",
+    "theoria:zinc_slab",
+    "theoria:brass_slab",
+    "theoria:steel_slab",
+    "theoria:silver_slab",
+    "theoria:nickel_slab",
+    "theoria:chromium_slab",
+    "theoria:stainless_steel_slab",
+    "theoria:tungsten_slab",
+    "theoria:tungsten_carbide_slab",
+    "theoria:cobalt_slab",
+    "theoria:vanadium_slab",
+    "theoria:vanadium_steel_slab",
+    "theoria:titanium_slab",
+    "theoria:adamantite_slab",
+    "theoria:lonsdaleit_slab",
+    "theoria:iridium_slab",
+    "theoria:mithril_slab",
+    "theoria:osmium_slab",
+    "theoria:orichalcum_slab",
+    "theoria:star_steel_slab",
+    "theoria:platinum_slab"
+  ]
+}

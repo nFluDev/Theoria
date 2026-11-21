@@ -2,12 +2,26 @@
   "values": [
     "theoria:tin_leggings",
     "theoria:bronze_leggings",
+    "theoria:lead_leggings",
+    "theoria:brass_leggings",
     "theoria:steel_leggings",
+    "theoria:silver_leggings",
+    "theoria:nickel_leggings",
+    "theoria:chromium_leggings",
+    "theoria:stainless_steel_leggings",
+    "theoria:tungsten_leggings",
+    "theoria:tungsten_carbide_leggings",
     "theoria:cobalt_leggings",
+    "theoria:vanadium_leggings",
+    "theoria:vanadium_steel_leggings",
     "theoria:titanium_leggings",
+    "theoria:adamantite_leggings",
     "theoria:lonsdaleit_leggings",
+    "theoria:iridium_leggings",
     "theoria:mithril_leggings",
+    "theoria:osmium_leggings",
     "theoria:orichalcum_leggings",
+    "theoria:star_steel_leggings",
     "theoria:platinum_leggings"
   ]
 }

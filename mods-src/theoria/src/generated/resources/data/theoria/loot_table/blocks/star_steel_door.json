@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "theoria:blocks/star_steel_door",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "theoria:star_steel_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "theoria:star_steel_door",
+            "state": {
+              "half": "lower"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

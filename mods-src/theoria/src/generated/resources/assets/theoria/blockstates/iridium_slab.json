@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/iridium_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/iridium_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/iridium_block"
+    }
+  }
+}

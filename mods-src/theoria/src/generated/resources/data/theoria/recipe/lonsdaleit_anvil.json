@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "theoria:lonsdaleit_block",
+    "I": "theoria:lonsdaleit"
+  },
+  "pattern": [
+    "BBB",
+    " I ",
+    "III"
+  ],
+  "result": {
+    "id": "theoria:lonsdaleit_anvil"
+  }
+}

@@ -33,7 +33,8 @@ public final class GearData {
 
     public record Tools(int idx, int durability, double miningSpeed, Map<String, Kind> kinds, double[] spear) {}
 
-    public record Material(String id, boolean vanilla, int idx, String prefix, int enchantability, String equipSound, String ingredient,
+    /** {@code idx} = combat tier (catalyst host tier, 0-13); {@code step} = gear step (0-27, two per tier: Faz 13). */
+    public record Material(String id, boolean vanilla, int idx, int step, String prefix, int enchantability, String equipSound, String ingredient,
             @Nullable Armor armor, @Nullable Tools tools) {
         /** Registered item id of a piece: vanilla keeps minecraft:golden_/wooden_ prefixes, new materials are theoria:<id>_<piece>. */
         public String itemId(String piece) {
@@ -41,8 +42,8 @@ public final class GearData {
         }
     }
 
-    /** kind "ore" or "storage"; hardness may be null only inside gates (vanilla hardness kept). */
-    public record Block(String id, String kind, double hardness, double resistance, int xpMin, int xpMax) {}
+    /** kind "ore", "storage", or a product of a storage block ("slab", "stairs", "door", "trapdoor", "anvil"; `base` = the storage block it is made from, `breakChance` only for anvils);  hardness may be null only inside gates (vanilla hardness kept). */
+    public record Block(String id, String kind, double hardness, double resistance, int xpMin, int xpMax, String base, double breakChance) {}
 
     public record GateBlock(String id, @Nullable Double hardness) {}
 
@@ -70,7 +71,8 @@ public final class GearData {
                 JsonObject b = e.getAsJsonObject();
                 boolean ore = b.get("kind").getAsString().equals("ore");
                 blocks.add(new Block(b.get("id").getAsString(), b.get("kind").getAsString(), b.get("hardness").getAsDouble(), b.get("resistance").getAsDouble(),
-                        ore ? b.get("xp_min").getAsInt() : 0, ore ? b.get("xp_max").getAsInt() : 0));
+                        ore ? b.get("xp_min").getAsInt() : 0, ore ? b.get("xp_max").getAsInt() : 0,
+                        b.has("base") ? b.get("base").getAsString() : null, b.has("break_chance") ? b.get("break_chance").getAsDouble() : 0.0));
             }
             List<String> items = new ArrayList<>();
             for (JsonElement e : root.getAsJsonArray("items")) items.add(e.getAsJsonObject().get("id").getAsString());
@@ -112,7 +114,7 @@ public final class GearData {
             for (int i = 0; i < profile.length; i++) profile[i] = spear.get(i).getAsDouble();
             tools = new Tools(t.get("idx").getAsInt(), t.get("durability").getAsInt(), t.get("mining_speed").getAsDouble(), Map.copyOf(kinds), profile);
         }
-        return new Material(m.get("id").getAsString(), m.get("vanilla").getAsBoolean(), m.get("idx").getAsInt(), m.get("prefix").getAsString(), m.get("enchantability").getAsInt(),
+        return new Material(m.get("id").getAsString(), m.get("vanilla").getAsBoolean(), m.get("idx").getAsInt(), m.has("step") ? m.get("step").getAsInt() : m.get("idx").getAsInt() * 2, m.get("prefix").getAsString(), m.get("enchantability").getAsInt(),
                 m.get("equip_sound").getAsString(), m.get("ingredient").getAsString(), armor, tools);
     }
 

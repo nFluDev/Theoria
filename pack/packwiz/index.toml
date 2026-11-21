@@ -376,11 +376,6 @@ hash = "31dda5a0494b8b65549b03b68c790e617075c8438863ddaaa0977dd317347157"
 metafile = true
 
 [[files]]
-file = "mods/veinminer.pw.toml"
-hash = "3296b0195e5ec88e2ceb5f58b24c98cb12a55f1a180c6056db2f27d2e1f2535e"
-metafile = true
-
-[[files]]
 file = "mods/visual-workbench.pw.toml"
 hash = "abdeabf2129c187cb09914ed9467569a3704deacb78f26698a8e6bf921732fae"
 metafile = true

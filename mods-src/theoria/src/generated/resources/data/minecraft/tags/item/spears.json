@@ -1,9 +1,26 @@
 {
   "values": [
+    "theoria:bronze_spear",
+    "theoria:lead_spear",
+    "theoria:brass_spear",
+    "theoria:steel_spear",
+    "theoria:silver_spear",
+    "theoria:nickel_spear",
+    "theoria:chromium_spear",
+    "theoria:stainless_steel_spear",
+    "theoria:tungsten_spear",
+    "theoria:tungsten_carbide_spear",
     "theoria:cobalt_spear",
+    "theoria:vanadium_spear",
+    "theoria:vanadium_steel_spear",
+    "theoria:titanium_spear",
+    "theoria:adamantite_spear",
     "theoria:lonsdaleit_spear",
+    "theoria:iridium_spear",
     "theoria:mithril_spear",
+    "theoria:osmium_spear",
     "theoria:orichalcum_spear",
+    "theoria:star_steel_spear",
     "theoria:platinum_spear"
   ]
 }

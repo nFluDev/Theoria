@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "vanadium_ingot",
+  "ingredient": "theoria:deepslate_vanadium_ore",
+  "result": {
+    "id": "theoria:vanadium_ingot"
+  }
+}

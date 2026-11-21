@@ -2,11 +2,26 @@
   "values": [
     "#c:ingots/tin",
     "#c:ingots/bronze",
+    "#c:ingots/lead",
+    "#c:ingots/zinc",
+    "#c:ingots/brass",
     "#c:ingots/steel",
+    "#c:ingots/silver",
+    "#c:ingots/nickel",
+    "#c:ingots/chromium",
+    "#c:ingots/stainless_steel",
+    "#c:ingots/tungsten",
+    "#c:ingots/tungsten_carbide",
     "#c:ingots/cobalt",
+    "#c:ingots/vanadium",
+    "#c:ingots/vanadium_steel",
     "#c:ingots/titanium",
+    "#c:ingots/adamantite",
+    "#c:ingots/iridium",
     "#c:ingots/mithril",
+    "#c:ingots/osmium",
     "#c:ingots/orichalcum",
+    "#c:ingots/star_steel",
     "#c:ingots/platinum"
   ]
 }

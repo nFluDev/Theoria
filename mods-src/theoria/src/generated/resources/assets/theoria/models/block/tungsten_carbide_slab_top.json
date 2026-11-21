@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "theoria:block/tungsten_carbide_block",
+    "top": "theoria:block/tungsten_carbide_block",
+    "side": "theoria:block/tungsten_carbide_block"
+  }
+}

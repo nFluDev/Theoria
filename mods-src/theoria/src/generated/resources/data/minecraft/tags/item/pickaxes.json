@@ -1,9 +1,26 @@
 {
   "values": [
+    "theoria:bronze_pickaxe",
+    "theoria:lead_pickaxe",
+    "theoria:brass_pickaxe",
+    "theoria:steel_pickaxe",
+    "theoria:silver_pickaxe",
+    "theoria:nickel_pickaxe",
+    "theoria:chromium_pickaxe",
+    "theoria:stainless_steel_pickaxe",
+    "theoria:tungsten_pickaxe",
+    "theoria:tungsten_carbide_pickaxe",
     "theoria:cobalt_pickaxe",
+    "theoria:vanadium_pickaxe",
+    "theoria:vanadium_steel_pickaxe",
+    "theoria:titanium_pickaxe",
+    "theoria:adamantite_pickaxe",
     "theoria:lonsdaleit_pickaxe",
+    "theoria:iridium_pickaxe",
     "theoria:mithril_pickaxe",
+    "theoria:osmium_pickaxe",
     "theoria:orichalcum_pickaxe",
+    "theoria:star_steel_pickaxe",
     "theoria:platinum_pickaxe"
   ]
 }

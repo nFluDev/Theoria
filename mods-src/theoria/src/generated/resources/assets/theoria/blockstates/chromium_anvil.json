@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "theoria:block/chromium_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "theoria:block/chromium_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "theoria:block/chromium_anvil"
+    },
+    "facing=west": {
+      "model": "theoria:block/chromium_anvil",
+      "y": 90
+    }
+  }
+}

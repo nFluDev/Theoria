@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "theoria:tin_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "theoria:tin_slab",
+    "count": 6
+  }
+}

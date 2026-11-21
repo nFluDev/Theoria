@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "theoria:lead_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "theoria:lead_slab",
+    "count": 6
+  }
+}

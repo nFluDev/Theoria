@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/nickel_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/nickel_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/nickel_block"
+    }
+  }
+}

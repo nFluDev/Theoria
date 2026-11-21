@@ -1,9 +1,26 @@
 {
   "values": [
+    "theoria:bronze_hoe",
+    "theoria:lead_hoe",
+    "theoria:brass_hoe",
+    "theoria:steel_hoe",
+    "theoria:silver_hoe",
+    "theoria:nickel_hoe",
+    "theoria:chromium_hoe",
+    "theoria:stainless_steel_hoe",
+    "theoria:tungsten_hoe",
+    "theoria:tungsten_carbide_hoe",
     "theoria:cobalt_hoe",
+    "theoria:vanadium_hoe",
+    "theoria:vanadium_steel_hoe",
+    "theoria:titanium_hoe",
+    "theoria:adamantite_hoe",
     "theoria:lonsdaleit_hoe",
+    "theoria:iridium_hoe",
     "theoria:mithril_hoe",
+    "theoria:osmium_hoe",
     "theoria:orichalcum_hoe",
+    "theoria:star_steel_hoe",
     "theoria:platinum_hoe"
   ]
 }

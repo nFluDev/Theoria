@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "theoria:nickel_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "theoria:nickel_slab",
+    "count": 6
+  }
+}

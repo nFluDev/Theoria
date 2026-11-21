@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "theoria:block/platinum_anvil_body",
+    "body": "theoria:block/platinum_anvil_body",
+    "top": "theoria:block/platinum_anvil_top"
+  }
+}

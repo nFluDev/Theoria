@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/osmium_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/osmium_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/osmium_block"
+    }
+  }
+}

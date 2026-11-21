@@ -2,12 +2,27 @@
   "values": [
     "#c:storage_blocks/tin",
     "#c:storage_blocks/bronze",
+    "#c:storage_blocks/lead",
+    "#c:storage_blocks/zinc",
+    "#c:storage_blocks/brass",
     "#c:storage_blocks/steel",
+    "#c:storage_blocks/silver",
+    "#c:storage_blocks/nickel",
+    "#c:storage_blocks/chromium",
+    "#c:storage_blocks/stainless_steel",
+    "#c:storage_blocks/tungsten",
+    "#c:storage_blocks/tungsten_carbide",
     "#c:storage_blocks/cobalt",
+    "#c:storage_blocks/vanadium",
+    "#c:storage_blocks/vanadium_steel",
     "#c:storage_blocks/titanium",
+    "#c:storage_blocks/adamantite",
     "#c:storage_blocks/lonsdaleit",
+    "#c:storage_blocks/iridium",
     "#c:storage_blocks/mithril",
+    "#c:storage_blocks/osmium",
     "#c:storage_blocks/orichalcum",
+    "#c:storage_blocks/star_steel",
     "#c:storage_blocks/platinum"
   ]
 }

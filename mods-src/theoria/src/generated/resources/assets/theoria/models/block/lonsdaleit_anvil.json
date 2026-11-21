@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "theoria:block/lonsdaleit_anvil_body",
+    "body": "theoria:block/lonsdaleit_anvil_body",
+    "top": "theoria:block/lonsdaleit_anvil_top"
+  }
+}

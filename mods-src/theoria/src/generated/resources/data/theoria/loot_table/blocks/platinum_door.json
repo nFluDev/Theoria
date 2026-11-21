@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "theoria:blocks/platinum_door",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "theoria:platinum_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "theoria:platinum_door",
+            "state": {
+              "half": "lower"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

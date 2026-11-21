@@ -1,8 +1,11 @@
 {
   "values": [
-    "#theoria:gate/10",
-    "#theoria:gate/11",
-    "#theoria:gate/12"
+    "#theoria:gate/19",
+    "#theoria:gate/20",
+    "#theoria:gate/21",
+    "#theoria:gate/22",
+    "#theoria:gate/23",
+    "#theoria:gate/25"
   ],
   "replace": true
 }

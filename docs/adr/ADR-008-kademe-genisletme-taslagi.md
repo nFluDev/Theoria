@@ -1,6 +1,6 @@
-# ADR-008 — Kademe genişletmesi (28 adım, zor üretim) — **TASLAK, kullanıcı onayı bekliyor**
+# ADR-008 — Kademe genişletmesi (28 adım, zor üretim) — **UYGULANDI (yol B, 2026-11-21)**
 
-**Durum:** Taslak · 2026-11-20 · **Etkiler:** Faz 6 (gear), 8 (mob/boss zinciri), 9 (worldgen — **donma kalkıyor**), 10 (stat bütçesi), Lootr. Kod yazılmadı: bu, onaydan sonra uygulanacak işin şartnamesi.
+**Durum:** Uygulandı (yol B: 14 savaş kademesi × 2 gear adımı) · 2026-11-21 (kullanıcı playtest isteği, Faz 13) — orijinal taslak 2026-11-20 · **Etkiler:** Faz 6 (gear), 8 (mob/boss zinciri), 9 (worldgen — **donma kalkıyor**), 10 (stat bütçesi), Lootr. Kod yazılmadı: bu, onaydan sonra uygulanacak işin şartnamesi.
 
 ## İstek (kullanıcı, 2026-11-20)
 - Mevcut maden/silah/zırh çok az; "3 günde biter". Ya üretim karmaşıklaştırılsın ya da **çok daha fazla ara maden** eklensin; oyun "madencilik simülasyonu" gibi kalmasın.
@@ -51,3 +51,10 @@ Her adım için **zincir**: cevher → ham → külçe (ocak) → *ara ürün* (
 
 ## Kullanıcıya sorular (`docs/10` Q86-Q90)
 Q86 eşleme/adlar onayı (özellikle 4. adım zincir zırhı mı, 17-28'in adları) · Q87 A mı B mi · Q88 hız hedefi (saat) · Q89 yeni dünya mı, mevcut dünyaya geriye dönük mü (R10) · Q90 alet/silah ölçeği zırhla aynı oranda mı büyüsün (öneri: evet).
+
+
+## Uygulama notu (2026-11-21, Faz 13)
+- **Yol B seçildi** ("yarım kademe"): mob/XP/katalizör ev sahibi kademesi 14 kalır, gear 28 adıma çıktı (`gear_steps.csv`); zırh dizisi kullanıcının 2026-11-21 isteğindeki diziyi izler (1, 3, 5, 7, 9, 11, 14, 17, **20**, 24, 29 …; 21 → 20 sim bandı için). `docs/05 §1.0`.
+- Yeni cevherler: Kurşun, Çinko, Gümüş, Nikel, Krom, Tungsten, Vanadyum, Adamantit, İridyum, Osmiyum; alaşımlar: Pirinç, Paslanmaz Çelik, Tungsten Karbür, Vanadyum Çeliği, Yıldız Çeliği. Mob düşürmeleri (+19) ve cevher dağılımı veri satırı (`ores.csv`, `mob_drops.csv`, `alloys.csv`).
+- Worldgen donması **gevşetildi**: yeni cevherler + altın yeniden dağıtımı → **mevcut dünyalarda yeni cevherler üretilmez; yeni dünya gerekir** (`docs/13` §4).
+- Ek (kullanıcı): her malzemeden yarım blok/merdiven/kapı/tuzak kapısı/örs (`gear_products.py`); Lootr sandık/yapı loot'u kademeye çekildi.

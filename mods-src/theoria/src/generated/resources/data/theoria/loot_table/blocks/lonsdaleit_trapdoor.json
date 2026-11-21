@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "theoria:blocks/lonsdaleit_trapdoor",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "theoria:lonsdaleit_trapdoor"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

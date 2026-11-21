@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "theoria:blocks/tungsten_carbide_anvil",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "theoria:tungsten_carbide_anvil"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

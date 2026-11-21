@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "theoria:platinum_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "theoria:platinum_slab",
+    "count": 6
+  }
+}

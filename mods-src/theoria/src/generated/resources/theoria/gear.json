@@ -5,6 +5,7 @@
       "id": "wood",
       "vanilla": true,
       "idx": 0,
+      "step": 0,
       "prefix": "wooden",
       "enchantability": 15,
       "equip_sound": "",
@@ -56,7 +57,8 @@
     {
       "id": "stone",
       "vanilla": true,
-      "idx": 1,
+      "idx": 0,
+      "step": 1,
       "prefix": "stone",
       "enchantability": 5,
       "equip_sound": "",
@@ -64,31 +66,31 @@
       "armor": null,
       "tools": {
         "idx": 1,
-        "durability": 120,
-        "mining_speed": 2.6,
+        "durability": 98,
+        "mining_speed": 2.3,
         "kinds": {
           "sword": {
-            "damage": 5.2,
+            "damage": 4.6,
             "speed": 1.6
           },
           "axe": {
-            "damage": 7.8,
+            "damage": 6.9,
             "speed": 1
           },
           "pickaxe": {
-            "damage": 3.4,
+            "damage": 3,
             "speed": 1.2
           },
           "shovel": {
-            "damage": 3.9,
+            "damage": 3.4,
             "speed": 1
           },
           "hoe": {
-            "damage": 1.3,
+            "damage": 1.1,
             "speed": 2
           },
           "spear": {
-            "damage": 3.1,
+            "damage": 2.8,
             "speed": 1.333
           }
         },
@@ -109,6 +111,7 @@
       "id": "leather",
       "vanilla": true,
       "idx": 0,
+      "step": 0,
       "prefix": "leather",
       "enchantability": 15,
       "equip_sound": "leather",
@@ -135,7 +138,8 @@
     {
       "id": "tin",
       "vanilla": false,
-      "idx": 1,
+      "idx": 0,
+      "step": 1,
       "prefix": "tin",
       "enchantability": 10,
       "equip_sound": "chain",
@@ -149,10 +153,10 @@
         },
         "toughness": 0,
         "durability": {
-          "helmet": 83,
-          "chestplate": 120,
-          "leggings": 113,
-          "boots": 98
+          "helmet": 67,
+          "chestplate": 98,
+          "leggings": 92,
+          "boots": 80
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -162,7 +166,8 @@
     {
       "id": "copper",
       "vanilla": true,
-      "idx": 2,
+      "idx": 1,
+      "step": 2,
       "prefix": "copper",
       "enchantability": 13,
       "equip_sound": "copper",
@@ -170,9 +175,147 @@
       "armor": {
         "points": {
           "helmet": 2,
-          "chestplate": 6,
+          "chestplate": 5,
           "leggings": 4,
           "boots": 2
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 83,
+          "chestplate": 120,
+          "leggings": 113,
+          "boots": 98
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 2,
+        "durability": 120,
+        "mining_speed": 2.6,
+        "kinds": {
+          "sword": {
+            "damage": 5.2,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 7.8,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 3.4,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 3.9,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 1.3,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 3.1,
+            "speed": 1.176
+          }
+        },
+        "spear": [
+          0.85,
+          0.82,
+          0.65,
+          4.0,
+          12.0,
+          8.25,
+          5.1,
+          12.5,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "bronze",
+      "vanilla": false,
+      "idx": 1,
+      "step": 3,
+      "prefix": "bronze",
+      "enchantability": 12,
+      "equip_sound": "copper",
+      "ingredient": "theoria:bronze_ingot",
+      "armor": {
+        "points": {
+          "helmet": 3,
+          "chestplate": 7,
+          "leggings": 5,
+          "boots": 3
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 101,
+          "chestplate": 147,
+          "leggings": 138,
+          "boots": 119
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 3,
+        "durability": 147,
+        "mining_speed": 2.9,
+        "kinds": {
+          "sword": {
+            "damage": 5.9,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 8.9,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 3.8,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 4.4,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 1.5,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 3.5,
+            "speed": 1.176
+          }
+        },
+        "spear": [
+          0.85,
+          0.82,
+          0.65,
+          4.0,
+          12.0,
+          8.25,
+          5.1,
+          12.5,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "lead",
+      "vanilla": false,
+      "idx": 2,
+      "step": 4,
+      "prefix": "lead",
+      "enchantability": 8,
+      "equip_sound": "iron",
+      "ingredient": "theoria:lead_ingot",
+      "armor": {
+        "points": {
+          "helmet": 3,
+          "chestplate": 9,
+          "leggings": 7,
+          "boots": 3
         },
         "toughness": 0,
         "durability": {
@@ -182,10 +325,10 @@
           "boots": 146
         },
         "speed": 0.0,
-        "knockback": 0.0
+        "knockback": 0.1
       },
       "tools": {
-        "idx": 2,
+        "idx": 4,
         "durability": 180,
         "mining_speed": 3.3,
         "kinds": {
@@ -228,19 +371,89 @@
       }
     },
     {
-      "id": "bronze",
-      "vanilla": false,
-      "idx": 3,
-      "prefix": "bronze",
-      "enchantability": 12,
-      "equip_sound": "copper",
-      "ingredient": "theoria:bronze_ingot",
+      "id": "iron",
+      "vanilla": true,
+      "idx": 2,
+      "step": 5,
+      "prefix": "iron",
+      "enchantability": 14,
+      "equip_sound": "iron",
+      "ingredient": "minecraft:iron_ingot",
       "armor": {
         "points": {
-          "helmet": 3,
-          "chestplate": 9,
-          "leggings": 7,
-          "boots": 3
+          "helmet": 4,
+          "chestplate": 11,
+          "leggings": 8,
+          "boots": 4
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 151,
+          "chestplate": 220,
+          "leggings": 206,
+          "boots": 179
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 5,
+        "durability": 220,
+        "mining_speed": 3.7,
+        "kinds": {
+          "sword": {
+            "damage": 7.7,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 11.6,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 5,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 5.8,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 1.9,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 4.6,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "gold",
+      "vanilla": true,
+      "idx": 3,
+      "step": 6,
+      "prefix": "golden",
+      "enchantability": 40,
+      "equip_sound": "gold",
+      "ingredient": "minecraft:gold_ingot",
+      "armor": {
+        "points": {
+          "helmet": 5,
+          "chestplate": 14,
+          "leggings": 10,
+          "boots": 5
         },
         "toughness": 0,
         "durability": {
@@ -252,22 +465,145 @@
         "speed": 0.0,
         "knockback": 0.0
       },
+      "tools": {
+        "idx": 6,
+        "durability": 270,
+        "mining_speed": 4.2,
+        "kinds": {
+          "sword": {
+            "damage": 8.8,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 13.2,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 5.7,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 6.6,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 2.2,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 5.3,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.7,
+          0.7,
+          3.5,
+          13.0,
+          8.5,
+          5.1,
+          13.75,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "zinc",
+      "vanilla": false,
+      "idx": 0,
+      "step": 0,
+      "prefix": "zinc",
+      "enchantability": 10,
+      "equip_sound": "iron",
+      "ingredient": "theoria:zinc_ingot",
+      "armor": null,
       "tools": null
     },
     {
-      "id": "iron",
-      "vanilla": true,
-      "idx": 4,
-      "prefix": "iron",
-      "enchantability": 14,
-      "equip_sound": "iron",
-      "ingredient": "minecraft:iron_ingot",
+      "id": "brass",
+      "vanilla": false,
+      "idx": 3,
+      "step": 7,
+      "prefix": "brass",
+      "enchantability": 12,
+      "equip_sound": "gold",
+      "ingredient": "theoria:brass_ingot",
       "armor": {
         "points": {
-          "helmet": 5,
-          "chestplate": 14,
-          "leggings": 10,
-          "boots": 5
+          "helmet": 6,
+          "chestplate": 17,
+          "leggings": 13,
+          "boots": 6
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 228,
+          "chestplate": 331,
+          "leggings": 310,
+          "boots": 269
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 7,
+        "durability": 331,
+        "mining_speed": 4.7,
+        "kinds": {
+          "sword": {
+            "damage": 10,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 15,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 6.5,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 7.5,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 2.5,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 6,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "steel",
+      "vanilla": false,
+      "idx": 4,
+      "step": 8,
+      "prefix": "steel",
+      "enchantability": 14,
+      "equip_sound": "iron",
+      "ingredient": "theoria:steel_ingot",
+      "armor": {
+        "points": {
+          "helmet": 8,
+          "chestplate": 20,
+          "leggings": 15,
+          "boots": 8
         },
         "toughness": 0,
         "durability": {
@@ -280,7 +616,7 @@
         "knockback": 0.0
       },
       "tools": {
-        "idx": 4,
+        "idx": 8,
         "durability": 405,
         "mining_speed": 5.4,
         "kinds": {
@@ -323,19 +659,89 @@
       }
     },
     {
-      "id": "steel",
+      "id": "silver",
       "vanilla": false,
-      "idx": 5,
-      "prefix": "steel",
-      "enchantability": 14,
-      "equip_sound": "iron",
-      "ingredient": "theoria:steel_ingot",
+      "idx": 4,
+      "step": 9,
+      "prefix": "silver",
+      "enchantability": 20,
+      "equip_sound": "gold",
+      "ingredient": "theoria:silver_ingot",
       "armor": {
         "points": {
           "helmet": 9,
           "chestplate": 24,
           "leggings": 18,
           "boots": 9
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 341,
+          "chestplate": 496,
+          "leggings": 465,
+          "boots": 403
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 9,
+        "durability": 496,
+        "mining_speed": 6.1,
+        "kinds": {
+          "sword": {
+            "damage": 13,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 19.5,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 8.5,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 9.8,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 3.2,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 7.8,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "nickel",
+      "vanilla": false,
+      "idx": 5,
+      "step": 10,
+      "prefix": "nickel",
+      "enchantability": 14,
+      "equip_sound": "iron",
+      "ingredient": "theoria:nickel_ingot",
+      "armor": {
+        "points": {
+          "helmet": 10,
+          "chestplate": 27,
+          "leggings": 20,
+          "boots": 10
         },
         "toughness": 0,
         "durability": {
@@ -347,21 +753,132 @@
         "speed": 0.0,
         "knockback": 0.0
       },
-      "tools": null
+      "tools": {
+        "idx": 10,
+        "durability": 608,
+        "mining_speed": 6.9,
+        "kinds": {
+          "sword": {
+            "damage": 14.9,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 22.4,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 9.7,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 11.2,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 3.7,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 8.9,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
     },
     {
-      "id": "gold",
-      "vanilla": true,
+      "id": "chromium",
+      "vanilla": false,
+      "idx": 5,
+      "step": 11,
+      "prefix": "chromium",
+      "enchantability": 16,
+      "equip_sound": "diamond",
+      "ingredient": "theoria:chromium_ingot",
+      "armor": {
+        "points": {
+          "helmet": 11,
+          "chestplate": 29,
+          "leggings": 22,
+          "boots": 11
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 512,
+          "chestplate": 744,
+          "leggings": 698,
+          "boots": 605
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 11,
+        "durability": 744,
+        "mining_speed": 7.8,
+        "kinds": {
+          "sword": {
+            "damage": 16.9,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 25.3,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 11,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 12.7,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 4.2,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 10.1,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "stainless_steel",
+      "vanilla": false,
       "idx": 6,
-      "prefix": "golden",
-      "enchantability": 40,
-      "equip_sound": "gold",
-      "ingredient": "minecraft:gold_ingot",
+      "step": 12,
+      "prefix": "stainless_steel",
+      "enchantability": 16,
+      "equip_sound": "iron",
+      "ingredient": "theoria:stainless_steel_ingot",
       "armor": {
         "points": {
           "helmet": 12,
-          "chestplate": 32,
-          "leggings": 24,
+          "chestplate": 33,
+          "leggings": 25,
           "boots": 12
         },
         "toughness": 0,
@@ -375,7 +892,7 @@
         "knockback": 0.0
       },
       "tools": {
-        "idx": 6,
+        "idx": 12,
         "durability": 911,
         "mining_speed": 8.8,
         "kinds": {
@@ -406,31 +923,101 @@
         },
         "spear": [
           0.95,
-          0.7,
-          0.7,
-          3.5,
-          13.0,
-          8.5,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
           5.1,
-          13.75,
+          11.25,
           4.6
         ]
       }
     },
     {
-      "id": "cobalt",
+      "id": "tungsten",
       "vanilla": false,
-      "idx": 7,
-      "prefix": "cobalt",
-      "enchantability": 16,
-      "equip_sound": "diamond",
-      "ingredient": "theoria:cobalt_ingot",
+      "idx": 6,
+      "step": 13,
+      "prefix": "tungsten",
+      "enchantability": 10,
+      "equip_sound": "iron",
+      "ingredient": "theoria:tungsten_ingot",
       "armor": {
         "points": {
-          "helmet": 17,
-          "chestplate": 46,
-          "leggings": 34,
-          "boots": 17
+          "helmet": 14,
+          "chestplate": 38,
+          "leggings": 28,
+          "boots": 14
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 767,
+          "chestplate": 1116,
+          "leggings": 1046,
+          "boots": 907
+        },
+        "speed": 0.0,
+        "knockback": 0.1
+      },
+      "tools": {
+        "idx": 13,
+        "durability": 1116,
+        "mining_speed": 10,
+        "kinds": {
+          "sword": {
+            "damage": 22,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 33,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 14.3,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 16.5,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 5.5,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 13.2,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "tungsten_carbide",
+      "vanilla": false,
+      "idx": 7,
+      "step": 14,
+      "prefix": "tungsten_carbide",
+      "enchantability": 12,
+      "equip_sound": "netherite",
+      "ingredient": "theoria:tungsten_carbide_ingot",
+      "armor": {
+        "points": {
+          "helmet": 15,
+          "chestplate": 41,
+          "leggings": 31,
+          "boots": 15
         },
         "toughness": 0,
         "durability": {
@@ -440,10 +1027,10 @@
           "boots": 1111
         },
         "speed": 0.0,
-        "knockback": 0.0
+        "knockback": 0.15
       },
       "tools": {
-        "idx": 7,
+        "idx": 14,
         "durability": 1367,
         "mining_speed": 11.3,
         "kinds": {
@@ -486,19 +1073,89 @@
       }
     },
     {
-      "id": "diamond",
-      "vanilla": true,
-      "idx": 8,
-      "prefix": "diamond",
-      "enchantability": 10,
+      "id": "cobalt",
+      "vanilla": false,
+      "idx": 7,
+      "step": 15,
+      "prefix": "cobalt",
+      "enchantability": 16,
       "equip_sound": "diamond",
-      "ingredient": "minecraft:diamond",
+      "ingredient": "theoria:cobalt_ingot",
       "armor": {
         "points": {
-          "helmet": 22,
-          "chestplate": 59,
-          "leggings": 44,
-          "boots": 22
+          "helmet": 17,
+          "chestplate": 45,
+          "leggings": 34,
+          "boots": 17
+        },
+        "toughness": 0,
+        "durability": {
+          "helmet": 1151,
+          "chestplate": 1674,
+          "leggings": 1569,
+          "boots": 1360
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 15,
+        "durability": 1674,
+        "mining_speed": 12.7,
+        "kinds": {
+          "sword": {
+            "damage": 28.6,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 42.9,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 18.6,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 21.5,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 7.2,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 17.2,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "vanadium",
+      "vanilla": false,
+      "idx": 8,
+      "step": 16,
+      "prefix": "vanadium",
+      "enchantability": 18,
+      "equip_sound": "diamond",
+      "ingredient": "theoria:vanadium_ingot",
+      "armor": {
+        "points": {
+          "helmet": 18,
+          "chestplate": 49,
+          "leggings": 37,
+          "boots": 18
         },
         "toughness": 0,
         "durability": {
@@ -511,7 +1168,7 @@
         "knockback": 0.0
       },
       "tools": {
-        "idx": 8,
+        "idx": 16,
         "durability": 2050,
         "mining_speed": 14.4,
         "kinds": {
@@ -537,6 +1194,144 @@
           },
           "spear": {
             "damage": 19.6,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "vanadium_steel",
+      "vanilla": false,
+      "idx": 8,
+      "step": 17,
+      "prefix": "vanadium_steel",
+      "enchantability": 18,
+      "equip_sound": "netherite",
+      "ingredient": "theoria:vanadium_steel_ingot",
+      "armor": {
+        "points": {
+          "helmet": 20,
+          "chestplate": 54,
+          "leggings": 40,
+          "boots": 20
+        },
+        "toughness": 1,
+        "durability": {
+          "helmet": 1726,
+          "chestplate": 2511,
+          "leggings": 2354,
+          "boots": 2040
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 17,
+        "durability": 2511,
+        "mining_speed": 16.3,
+        "kinds": {
+          "sword": {
+            "damage": 37.2,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 55.8,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 24.2,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 27.9,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 9.3,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 22.3,
+            "speed": 1.053
+          }
+        },
+        "spear": [
+          0.95,
+          0.95,
+          0.6,
+          2.5,
+          11.0,
+          6.75,
+          5.1,
+          11.25,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "diamond",
+      "vanilla": true,
+      "idx": 9,
+      "step": 18,
+      "prefix": "diamond",
+      "enchantability": 10,
+      "equip_sound": "diamond",
+      "ingredient": "minecraft:diamond",
+      "armor": {
+        "points": {
+          "helmet": 22,
+          "chestplate": 59,
+          "leggings": 44,
+          "boots": 22
+        },
+        "toughness": 2,
+        "durability": {
+          "helmet": 2114,
+          "chestplate": 3075,
+          "leggings": 2883,
+          "boots": 2498
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 18,
+        "durability": 3075,
+        "mining_speed": 18.4,
+        "kinds": {
+          "sword": {
+            "damage": 42.4,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 63.6,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 27.6,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 31.8,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 10.6,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 25.4,
             "speed": 0.952
           }
         },
@@ -557,6 +1352,7 @@
       "id": "titanium",
       "vanilla": false,
       "idx": 9,
+      "step": 19,
       "prefix": "titanium",
       "enchantability": 12,
       "equip_sound": "netherite",
@@ -568,32 +1364,74 @@
           "leggings": 50,
           "boots": 25
         },
-        "toughness": 2,
+        "toughness": 3,
         "durability": {
-          "helmet": 2114,
-          "chestplate": 3075,
-          "leggings": 2883,
-          "boots": 2498
+          "helmet": 2590,
+          "chestplate": 3767,
+          "leggings": 3532,
+          "boots": 3061
         },
         "speed": 0.0,
         "knockback": 0.2
       },
-      "tools": null
+      "tools": {
+        "idx": 19,
+        "durability": 3767,
+        "mining_speed": 20.9,
+        "kinds": {
+          "sword": {
+            "damage": 48.4,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 72.6,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 31.5,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 36.3,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 12.1,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 29,
+            "speed": 0.952
+          }
+        },
+        "spear": [
+          1.05,
+          1.075,
+          0.5,
+          3.0,
+          10.0,
+          6.5,
+          5.1,
+          10.0,
+          4.6
+        ]
+      }
     },
     {
-      "id": "lonsdaleit",
+      "id": "adamantite",
       "vanilla": false,
       "idx": 10,
-      "prefix": "lonsdaleit",
-      "enchantability": 18,
-      "equip_sound": "diamond",
-      "ingredient": "theoria:lonsdaleit",
+      "step": 20,
+      "prefix": "adamantite",
+      "enchantability": 20,
+      "equip_sound": "netherite",
+      "ingredient": "theoria:adamantite_ingot",
       "armor": {
         "points": {
-          "helmet": 31,
-          "chestplate": 82,
-          "leggings": 62,
-          "boots": 31
+          "helmet": 28,
+          "chestplate": 74,
+          "leggings": 56,
+          "boots": 28
         },
         "toughness": 4,
         "durability": {
@@ -603,10 +1441,10 @@
           "boots": 3748
         },
         "speed": 0.0,
-        "knockback": 0.0
+        "knockback": 0.2
       },
       "tools": {
-        "idx": 10,
+        "idx": 20,
         "durability": 4613,
         "mining_speed": 23.6,
         "kinds": {
@@ -649,19 +1487,89 @@
       }
     },
     {
-      "id": "mithril",
+      "id": "lonsdaleit",
       "vanilla": false,
-      "idx": 11,
-      "prefix": "mithril",
-      "enchantability": 22,
-      "equip_sound": "netherite",
-      "ingredient": "theoria:mithril_ingot",
+      "idx": 10,
+      "step": 21,
+      "prefix": "lonsdaleit",
+      "enchantability": 18,
+      "equip_sound": "diamond",
+      "ingredient": "theoria:lonsdaleit",
       "armor": {
         "points": {
-          "helmet": 37,
-          "chestplate": 98,
-          "leggings": 74,
-          "boots": 37
+          "helmet": 31,
+          "chestplate": 82,
+          "leggings": 62,
+          "boots": 31
+        },
+        "toughness": 5,
+        "durability": {
+          "helmet": 3884,
+          "chestplate": 5650,
+          "leggings": 5297,
+          "boots": 4591
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 21,
+        "durability": 5650,
+        "mining_speed": 26.7,
+        "kinds": {
+          "sword": {
+            "damage": 62.9,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 94.3,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 40.9,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 47.2,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 15.7,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 37.7,
+            "speed": 0.952
+          }
+        },
+        "spear": [
+          1.05,
+          1.075,
+          0.5,
+          3.0,
+          10.0,
+          6.5,
+          5.1,
+          10.0,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "iridium",
+      "vanilla": false,
+      "idx": 11,
+      "step": 22,
+      "prefix": "iridium",
+      "enchantability": 24,
+      "equip_sound": "diamond",
+      "ingredient": "theoria:iridium_ingot",
+      "armor": {
+        "points": {
+          "helmet": 34,
+          "chestplate": 90,
+          "leggings": 68,
+          "boots": 34
         },
         "toughness": 6,
         "durability": {
@@ -670,11 +1578,11 @@
           "leggings": 6488,
           "boots": 5623
         },
-        "speed": 0.04,
+        "speed": 0.0,
         "knockback": 0.0
       },
       "tools": {
-        "idx": 11,
+        "idx": 22,
         "durability": 6920,
         "mining_speed": 30.2,
         "kinds": {
@@ -717,19 +1625,89 @@
       }
     },
     {
-      "id": "orichalcum",
+      "id": "mithril",
       "vanilla": false,
-      "idx": 12,
-      "prefix": "orichalcum",
-      "enchantability": 25,
-      "equip_sound": "gold",
-      "ingredient": "theoria:orichalcum_ingot",
+      "idx": 11,
+      "step": 23,
+      "prefix": "mithril",
+      "enchantability": 22,
+      "equip_sound": "netherite",
+      "ingredient": "theoria:mithril_ingot",
       "armor": {
         "points": {
-          "helmet": 44,
-          "chestplate": 118,
-          "leggings": 88,
-          "boots": 44
+          "helmet": 37,
+          "chestplate": 98,
+          "leggings": 74,
+          "boots": 37
+        },
+        "toughness": 7,
+        "durability": {
+          "helmet": 5827,
+          "chestplate": 8475,
+          "leggings": 7945,
+          "boots": 6886
+        },
+        "speed": 0.04,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 23,
+        "durability": 8475,
+        "mining_speed": 34.2,
+        "kinds": {
+          "sword": {
+            "damage": 81.7,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 122.6,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 53.1,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 61.3,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 20.4,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 49,
+            "speed": 0.87
+          }
+        },
+        "spear": [
+          1.15,
+          1.2,
+          0.4,
+          2.5,
+          9.0,
+          5.5,
+          5.1,
+          8.75,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "osmium",
+      "vanilla": false,
+      "idx": 12,
+      "step": 24,
+      "prefix": "osmium",
+      "enchantability": 22,
+      "equip_sound": "netherite",
+      "ingredient": "theoria:osmium_ingot",
+      "armor": {
+        "points": {
+          "helmet": 40,
+          "chestplate": 107,
+          "leggings": 80,
+          "boots": 40
         },
         "toughness": 8,
         "durability": {
@@ -739,10 +1717,10 @@
           "boots": 8434
         },
         "speed": 0.0,
-        "knockback": 0.0
+        "knockback": 0.25
       },
       "tools": {
-        "idx": 12,
+        "idx": 24,
         "durability": 10380,
         "mining_speed": 38.7,
         "kinds": {
@@ -785,19 +1763,89 @@
       }
     },
     {
-      "id": "platinum",
+      "id": "orichalcum",
       "vanilla": false,
-      "idx": 13,
-      "prefix": "platinum",
-      "enchantability": 30,
-      "equip_sound": "netherite",
-      "ingredient": "theoria:platinum_ingot",
+      "idx": 12,
+      "step": 25,
+      "prefix": "orichalcum",
+      "enchantability": 25,
+      "equip_sound": "gold",
+      "ingredient": "theoria:orichalcum_ingot",
       "armor": {
         "points": {
-          "helmet": 53,
-          "chestplate": 142,
-          "leggings": 106,
-          "boots": 53
+          "helmet": 44,
+          "chestplate": 118,
+          "leggings": 88,
+          "boots": 44
+        },
+        "toughness": 9,
+        "durability": {
+          "helmet": 8740,
+          "chestplate": 12712,
+          "leggings": 11918,
+          "boots": 10329
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 25,
+        "durability": 12712,
+        "mining_speed": 43.8,
+        "kinds": {
+          "sword": {
+            "damage": 106.3,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 159.4,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 69.1,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 79.7,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 26.6,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 63.8,
+            "speed": 0.87
+          }
+        },
+        "spear": [
+          1.15,
+          1.2,
+          0.4,
+          2.5,
+          9.0,
+          5.5,
+          5.1,
+          8.75,
+          4.6
+        ]
+      }
+    },
+    {
+      "id": "star_steel",
+      "vanilla": false,
+      "idx": 13,
+      "step": 26,
+      "prefix": "star_steel",
+      "enchantability": 28,
+      "equip_sound": "gold",
+      "ingredient": "theoria:star_steel_ingot",
+      "armor": {
+        "points": {
+          "helmet": 49,
+          "chestplate": 130,
+          "leggings": 98,
+          "boots": 49
         },
         "toughness": 10,
         "durability": {
@@ -806,11 +1854,11 @@
           "leggings": 14597,
           "boots": 12651
         },
-        "speed": 0.0,
+        "speed": 0.03,
         "knockback": 0.0
       },
       "tools": {
-        "idx": 13,
+        "idx": 26,
         "durability": 15570,
         "mining_speed": 49.5,
         "kinds": {
@@ -851,6 +1899,75 @@
           4.6
         ]
       }
+    },
+    {
+      "id": "platinum",
+      "vanilla": false,
+      "idx": 13,
+      "step": 27,
+      "prefix": "platinum",
+      "enchantability": 30,
+      "equip_sound": "netherite",
+      "ingredient": "theoria:platinum_ingot",
+      "armor": {
+        "points": {
+          "helmet": 53,
+          "chestplate": 142,
+          "leggings": 106,
+          "boots": 53
+        },
+        "toughness": 10,
+        "durability": {
+          "helmet": 13110,
+          "chestplate": 19069,
+          "leggings": 17877,
+          "boots": 15494
+        },
+        "speed": 0.0,
+        "knockback": 0.0
+      },
+      "tools": {
+        "idx": 27,
+        "durability": 19069,
+        "mining_speed": 56,
+        "kinds": {
+          "sword": {
+            "damage": 138.1,
+            "speed": 1.6
+          },
+          "axe": {
+            "damage": 207.1,
+            "speed": 1
+          },
+          "pickaxe": {
+            "damage": 89.8,
+            "speed": 1.2
+          },
+          "shovel": {
+            "damage": 103.6,
+            "speed": 1
+          },
+          "hoe": {
+            "damage": 34.5,
+            "speed": 2
+          },
+          "spear": {
+            "damage": 82.9,
+            "speed": 0.87
+          }
+        },
+        "spear": [
+          1.15,
+          1.2,
+          0.4,
+          2.5,
+          9.0,
+          5.5,
+          5.1,
+          8.75,
+          4.6
+        ]
+      }
     }
   ],
   "blocks": [
@@ -873,13 +1990,130 @@
       "ore": "tin"
     },
     {
-      "id": "deepslate_cobalt_ore",
+      "id": "lead_ore",
+      "kind": "ore",
+      "hardness": 3.4,
+      "resistance": 3.4,
+      "xp_min": 0,
+      "xp_max": 2,
+      "ore": "lead"
+    },
+    {
+      "id": "deepslate_lead_ore",
+      "kind": "ore",
+      "hardness": 5.1,
+      "resistance": 5.1,
+      "xp_min": 0,
+      "xp_max": 2,
+      "ore": "lead"
+    },
+    {
+      "id": "zinc_ore",
+      "kind": "ore",
+      "hardness": 3.6,
+      "resistance": 3.6,
+      "xp_min": 0,
+      "xp_max": 2,
+      "ore": "zinc"
+    },
+    {
+      "id": "deepslate_zinc_ore",
+      "kind": "ore",
+      "hardness": 5.4,
+      "resistance": 5.4,
+      "xp_min": 0,
+      "xp_max": 2,
+      "ore": "zinc"
+    },
+    {
+      "id": "silver_ore",
+      "kind": "ore",
+      "hardness": 4.1,
+      "resistance": 4.1,
+      "xp_min": 1,
+      "xp_max": 3,
+      "ore": "silver"
+    },
+    {
+      "id": "deepslate_silver_ore",
+      "kind": "ore",
+      "hardness": 6.15,
+      "resistance": 6.15,
+      "xp_min": 1,
+      "xp_max": 3,
+      "ore": "silver"
+    },
+    {
+      "id": "nickel_ore",
+      "kind": "ore",
+      "hardness": 4.2,
+      "resistance": 4.2,
+      "xp_min": 1,
+      "xp_max": 3,
+      "ore": "nickel"
+    },
+    {
+      "id": "deepslate_nickel_ore",
+      "kind": "ore",
+      "hardness": 6.3,
+      "resistance": 6.3,
+      "xp_min": 1,
+      "xp_max": 3,
+      "ore": "nickel"
+    },
+    {
+      "id": "chromium_ore",
+      "kind": "ore",
+      "hardness": 4.3,
+      "resistance": 4.3,
+      "xp_min": 1,
+      "xp_max": 4,
+      "ore": "chromium"
+    },
+    {
+      "id": "deepslate_chromium_ore",
+      "kind": "ore",
+      "hardness": 6.45,
+      "resistance": 6.45,
+      "xp_min": 1,
+      "xp_max": 4,
+      "ore": "chromium"
+    },
+    {
+      "id": "tungsten_ore",
       "kind": "ore",
       "hardness": 4.5,
       "resistance": 4.5,
+      "xp_min": 2,
+      "xp_max": 4,
+      "ore": "tungsten"
+    },
+    {
+      "id": "deepslate_tungsten_ore",
+      "kind": "ore",
+      "hardness": 6.75,
+      "resistance": 6.75,
+      "xp_min": 2,
+      "xp_max": 4,
+      "ore": "tungsten"
+    },
+    {
+      "id": "deepslate_cobalt_ore",
+      "kind": "ore",
+      "hardness": 4.7,
+      "resistance": 4.7,
       "xp_min": 1,
       "xp_max": 3,
       "ore": "cobalt"
+    },
+    {
+      "id": "deepslate_vanadium_ore",
+      "kind": "ore",
+      "hardness": 4.8,
+      "resistance": 4.8,
+      "xp_min": 2,
+      "xp_max": 5,
+      "ore": "vanadium"
     },
     {
       "id": "titanium_ore",
@@ -891,6 +2125,15 @@
       "ore": "titanium"
     },
     {
+      "id": "deepslate_adamantite_ore",
+      "kind": "ore",
+      "hardness": 7.2,
+      "resistance": 7.2,
+      "xp_min": 3,
+      "xp_max": 6,
+      "ore": "adamantite"
+    },
+    {
       "id": "lonsdaleit_ore",
       "kind": "ore",
       "hardness": 7.8,
@@ -900,6 +2143,15 @@
       "ore": "lonsdaleit"
     },
     {
+      "id": "iridium_ore",
+      "kind": "ore",
+      "hardness": 8.7,
+      "resistance": 8.7,
+      "xp_min": 3,
+      "xp_max": 7,
+      "ore": "iridium"
+    },
+    {
       "id": "deepslate_mithril_ore",
       "kind": "ore",
       "hardness": 9.6,
@@ -907,6 +2159,15 @@
       "xp_min": 3,
       "xp_max": 6,
       "ore": "mithril"
+    },
+    {
+      "id": "deepslate_osmium_ore",
+      "kind": "ore",
+      "hardness": 10.5,
+      "resistance": 10.5,
+      "xp_min": 4,
+      "xp_max": 8,
+      "ore": "osmium"
     },
     {
       "id": "orichalcum_ore",
@@ -941,11 +2202,74 @@
       "material": "bronze"
     },
     {
+      "id": "lead_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lead"
+    },
+    {
+      "id": "zinc_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "zinc"
+    },
+    {
+      "id": "brass_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "brass"
+    },
+    {
       "id": "steel_block",
       "kind": "storage",
       "hardness": 5.0,
       "resistance": 6.0,
       "material": "steel"
+    },
+    {
+      "id": "silver_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "silver"
+    },
+    {
+      "id": "nickel_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "nickel"
+    },
+    {
+      "id": "chromium_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "chromium"
+    },
+    {
+      "id": "stainless_steel_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "stainless_steel"
+    },
+    {
+      "id": "tungsten_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten"
+    },
+    {
+      "id": "tungsten_carbide_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten_carbide"
     },
     {
       "id": "cobalt_block",
@@ -955,11 +2279,32 @@
       "material": "cobalt"
     },
     {
+      "id": "vanadium_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium"
+    },
+    {
+      "id": "vanadium_steel_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium_steel"
+    },
+    {
       "id": "titanium_block",
       "kind": "storage",
       "hardness": 5.0,
       "resistance": 6.0,
       "material": "titanium"
+    },
+    {
+      "id": "adamantite_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "adamantite"
     },
     {
       "id": "lonsdaleit_block",
@@ -969,11 +2314,25 @@
       "material": "lonsdaleit"
     },
     {
+      "id": "iridium_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "iridium"
+    },
+    {
       "id": "mithril_block",
       "kind": "storage",
       "hardness": 5.0,
       "resistance": 6.0,
       "material": "mithril"
+    },
+    {
+      "id": "osmium_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "osmium"
     },
     {
       "id": "orichalcum_block",
@@ -983,11 +2342,1002 @@
       "material": "orichalcum"
     },
     {
+      "id": "star_steel_block",
+      "kind": "storage",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "star_steel"
+    },
+    {
       "id": "platinum_block",
       "kind": "storage",
       "hardness": 5.0,
       "resistance": 6.0,
       "material": "platinum"
+    },
+    {
+      "id": "tin_slab",
+      "kind": "slab",
+      "base": "tin_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tin"
+    },
+    {
+      "id": "tin_stairs",
+      "kind": "stairs",
+      "base": "tin_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tin"
+    },
+    {
+      "id": "tin_door",
+      "kind": "door",
+      "base": "tin_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tin"
+    },
+    {
+      "id": "tin_trapdoor",
+      "kind": "trapdoor",
+      "base": "tin_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tin"
+    },
+    {
+      "id": "tin_anvil",
+      "kind": "anvil",
+      "base": "tin_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "tin",
+      "break_chance": 0.034
+    },
+    {
+      "id": "bronze_slab",
+      "kind": "slab",
+      "base": "bronze_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "bronze"
+    },
+    {
+      "id": "bronze_stairs",
+      "kind": "stairs",
+      "base": "bronze_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "bronze"
+    },
+    {
+      "id": "bronze_door",
+      "kind": "door",
+      "base": "bronze_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "bronze"
+    },
+    {
+      "id": "bronze_trapdoor",
+      "kind": "trapdoor",
+      "base": "bronze_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "bronze"
+    },
+    {
+      "id": "bronze_anvil",
+      "kind": "anvil",
+      "base": "bronze_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "bronze",
+      "break_chance": 0.024565
+    },
+    {
+      "id": "lead_slab",
+      "kind": "slab",
+      "base": "lead_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lead"
+    },
+    {
+      "id": "lead_stairs",
+      "kind": "stairs",
+      "base": "lead_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lead"
+    },
+    {
+      "id": "lead_door",
+      "kind": "door",
+      "base": "lead_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lead"
+    },
+    {
+      "id": "lead_trapdoor",
+      "kind": "trapdoor",
+      "base": "lead_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lead"
+    },
+    {
+      "id": "lead_anvil",
+      "kind": "anvil",
+      "base": "lead_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "lead",
+      "break_chance": 0.02088
+    },
+    {
+      "id": "zinc_slab",
+      "kind": "slab",
+      "base": "zinc_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "zinc"
+    },
+    {
+      "id": "zinc_stairs",
+      "kind": "stairs",
+      "base": "zinc_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "zinc"
+    },
+    {
+      "id": "zinc_door",
+      "kind": "door",
+      "base": "zinc_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "zinc"
+    },
+    {
+      "id": "zinc_trapdoor",
+      "kind": "trapdoor",
+      "base": "zinc_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "zinc"
+    },
+    {
+      "id": "zinc_anvil",
+      "kind": "anvil",
+      "base": "zinc_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "zinc",
+      "break_chance": 0.02088
+    },
+    {
+      "id": "brass_slab",
+      "kind": "slab",
+      "base": "brass_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "brass"
+    },
+    {
+      "id": "brass_stairs",
+      "kind": "stairs",
+      "base": "brass_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "brass"
+    },
+    {
+      "id": "brass_door",
+      "kind": "door",
+      "base": "brass_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "brass"
+    },
+    {
+      "id": "brass_trapdoor",
+      "kind": "trapdoor",
+      "base": "brass_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "brass"
+    },
+    {
+      "id": "brass_anvil",
+      "kind": "anvil",
+      "base": "brass_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "brass",
+      "break_chance": 0.012823
+    },
+    {
+      "id": "steel_slab",
+      "kind": "slab",
+      "base": "steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "steel"
+    },
+    {
+      "id": "steel_stairs",
+      "kind": "stairs",
+      "base": "steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "steel"
+    },
+    {
+      "id": "steel_door",
+      "kind": "door",
+      "base": "steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "steel"
+    },
+    {
+      "id": "steel_trapdoor",
+      "kind": "trapdoor",
+      "base": "steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "steel"
+    },
+    {
+      "id": "steel_anvil",
+      "kind": "anvil",
+      "base": "steel_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "steel",
+      "break_chance": 0.0109
+    },
+    {
+      "id": "silver_slab",
+      "kind": "slab",
+      "base": "silver_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "silver"
+    },
+    {
+      "id": "silver_stairs",
+      "kind": "stairs",
+      "base": "silver_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "silver"
+    },
+    {
+      "id": "silver_door",
+      "kind": "door",
+      "base": "silver_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "silver"
+    },
+    {
+      "id": "silver_trapdoor",
+      "kind": "trapdoor",
+      "base": "silver_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "silver"
+    },
+    {
+      "id": "silver_anvil",
+      "kind": "anvil",
+      "base": "silver_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "silver",
+      "break_chance": 0.009265
+    },
+    {
+      "id": "nickel_slab",
+      "kind": "slab",
+      "base": "nickel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "nickel"
+    },
+    {
+      "id": "nickel_stairs",
+      "kind": "stairs",
+      "base": "nickel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "nickel"
+    },
+    {
+      "id": "nickel_door",
+      "kind": "door",
+      "base": "nickel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "nickel"
+    },
+    {
+      "id": "nickel_trapdoor",
+      "kind": "trapdoor",
+      "base": "nickel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "nickel"
+    },
+    {
+      "id": "nickel_anvil",
+      "kind": "anvil",
+      "base": "nickel_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "nickel",
+      "break_chance": 0.007875
+    },
+    {
+      "id": "chromium_slab",
+      "kind": "slab",
+      "base": "chromium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "chromium"
+    },
+    {
+      "id": "chromium_stairs",
+      "kind": "stairs",
+      "base": "chromium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "chromium"
+    },
+    {
+      "id": "chromium_door",
+      "kind": "door",
+      "base": "chromium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "chromium"
+    },
+    {
+      "id": "chromium_trapdoor",
+      "kind": "trapdoor",
+      "base": "chromium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "chromium"
+    },
+    {
+      "id": "chromium_anvil",
+      "kind": "anvil",
+      "base": "chromium_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "chromium",
+      "break_chance": 0.006694
+    },
+    {
+      "id": "stainless_steel_slab",
+      "kind": "slab",
+      "base": "stainless_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "stainless_steel"
+    },
+    {
+      "id": "stainless_steel_stairs",
+      "kind": "stairs",
+      "base": "stainless_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "stainless_steel"
+    },
+    {
+      "id": "stainless_steel_door",
+      "kind": "door",
+      "base": "stainless_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "stainless_steel"
+    },
+    {
+      "id": "stainless_steel_trapdoor",
+      "kind": "trapdoor",
+      "base": "stainless_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "stainless_steel"
+    },
+    {
+      "id": "stainless_steel_anvil",
+      "kind": "anvil",
+      "base": "stainless_steel_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "stainless_steel",
+      "break_chance": 0.00569
+    },
+    {
+      "id": "tungsten_slab",
+      "kind": "slab",
+      "base": "tungsten_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten"
+    },
+    {
+      "id": "tungsten_stairs",
+      "kind": "stairs",
+      "base": "tungsten_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten"
+    },
+    {
+      "id": "tungsten_door",
+      "kind": "door",
+      "base": "tungsten_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten"
+    },
+    {
+      "id": "tungsten_trapdoor",
+      "kind": "trapdoor",
+      "base": "tungsten_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten"
+    },
+    {
+      "id": "tungsten_anvil",
+      "kind": "anvil",
+      "base": "tungsten_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "tungsten",
+      "break_chance": 0.004836
+    },
+    {
+      "id": "tungsten_carbide_slab",
+      "kind": "slab",
+      "base": "tungsten_carbide_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten_carbide"
+    },
+    {
+      "id": "tungsten_carbide_stairs",
+      "kind": "stairs",
+      "base": "tungsten_carbide_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten_carbide"
+    },
+    {
+      "id": "tungsten_carbide_door",
+      "kind": "door",
+      "base": "tungsten_carbide_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten_carbide"
+    },
+    {
+      "id": "tungsten_carbide_trapdoor",
+      "kind": "trapdoor",
+      "base": "tungsten_carbide_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "tungsten_carbide"
+    },
+    {
+      "id": "tungsten_carbide_anvil",
+      "kind": "anvil",
+      "base": "tungsten_carbide_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "tungsten_carbide",
+      "break_chance": 0.004111
+    },
+    {
+      "id": "cobalt_slab",
+      "kind": "slab",
+      "base": "cobalt_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "cobalt"
+    },
+    {
+      "id": "cobalt_stairs",
+      "kind": "stairs",
+      "base": "cobalt_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "cobalt"
+    },
+    {
+      "id": "cobalt_door",
+      "kind": "door",
+      "base": "cobalt_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "cobalt"
+    },
+    {
+      "id": "cobalt_trapdoor",
+      "kind": "trapdoor",
+      "base": "cobalt_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "cobalt"
+    },
+    {
+      "id": "cobalt_anvil",
+      "kind": "anvil",
+      "base": "cobalt_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "cobalt",
+      "break_chance": 0.003494
+    },
+    {
+      "id": "vanadium_slab",
+      "kind": "slab",
+      "base": "vanadium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium"
+    },
+    {
+      "id": "vanadium_stairs",
+      "kind": "stairs",
+      "base": "vanadium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium"
+    },
+    {
+      "id": "vanadium_door",
+      "kind": "door",
+      "base": "vanadium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium"
+    },
+    {
+      "id": "vanadium_trapdoor",
+      "kind": "trapdoor",
+      "base": "vanadium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium"
+    },
+    {
+      "id": "vanadium_anvil",
+      "kind": "anvil",
+      "base": "vanadium_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "vanadium",
+      "break_chance": 0.00297
+    },
+    {
+      "id": "vanadium_steel_slab",
+      "kind": "slab",
+      "base": "vanadium_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium_steel"
+    },
+    {
+      "id": "vanadium_steel_stairs",
+      "kind": "stairs",
+      "base": "vanadium_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium_steel"
+    },
+    {
+      "id": "vanadium_steel_door",
+      "kind": "door",
+      "base": "vanadium_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium_steel"
+    },
+    {
+      "id": "vanadium_steel_trapdoor",
+      "kind": "trapdoor",
+      "base": "vanadium_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "vanadium_steel"
+    },
+    {
+      "id": "vanadium_steel_anvil",
+      "kind": "anvil",
+      "base": "vanadium_steel_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "vanadium_steel",
+      "break_chance": 0.002525
+    },
+    {
+      "id": "titanium_slab",
+      "kind": "slab",
+      "base": "titanium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "titanium"
+    },
+    {
+      "id": "titanium_stairs",
+      "kind": "stairs",
+      "base": "titanium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "titanium"
+    },
+    {
+      "id": "titanium_door",
+      "kind": "door",
+      "base": "titanium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "titanium"
+    },
+    {
+      "id": "titanium_trapdoor",
+      "kind": "trapdoor",
+      "base": "titanium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "titanium"
+    },
+    {
+      "id": "titanium_anvil",
+      "kind": "anvil",
+      "base": "titanium_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "titanium",
+      "break_chance": 0.001824
+    },
+    {
+      "id": "adamantite_slab",
+      "kind": "slab",
+      "base": "adamantite_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "adamantite"
+    },
+    {
+      "id": "adamantite_stairs",
+      "kind": "stairs",
+      "base": "adamantite_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "adamantite"
+    },
+    {
+      "id": "adamantite_door",
+      "kind": "door",
+      "base": "adamantite_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "adamantite"
+    },
+    {
+      "id": "adamantite_trapdoor",
+      "kind": "trapdoor",
+      "base": "adamantite_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "adamantite"
+    },
+    {
+      "id": "adamantite_anvil",
+      "kind": "anvil",
+      "base": "adamantite_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "adamantite",
+      "break_chance": 0.00155
+    },
+    {
+      "id": "lonsdaleit_slab",
+      "kind": "slab",
+      "base": "lonsdaleit_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lonsdaleit"
+    },
+    {
+      "id": "lonsdaleit_stairs",
+      "kind": "stairs",
+      "base": "lonsdaleit_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lonsdaleit"
+    },
+    {
+      "id": "lonsdaleit_door",
+      "kind": "door",
+      "base": "lonsdaleit_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lonsdaleit"
+    },
+    {
+      "id": "lonsdaleit_trapdoor",
+      "kind": "trapdoor",
+      "base": "lonsdaleit_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "lonsdaleit"
+    },
+    {
+      "id": "lonsdaleit_anvil",
+      "kind": "anvil",
+      "base": "lonsdaleit_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "lonsdaleit",
+      "break_chance": 0.001318
+    },
+    {
+      "id": "iridium_slab",
+      "kind": "slab",
+      "base": "iridium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "iridium"
+    },
+    {
+      "id": "iridium_stairs",
+      "kind": "stairs",
+      "base": "iridium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "iridium"
+    },
+    {
+      "id": "iridium_door",
+      "kind": "door",
+      "base": "iridium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "iridium"
+    },
+    {
+      "id": "iridium_trapdoor",
+      "kind": "trapdoor",
+      "base": "iridium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "iridium"
+    },
+    {
+      "id": "iridium_anvil",
+      "kind": "anvil",
+      "base": "iridium_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "iridium",
+      "break_chance": 0.00112
+    },
+    {
+      "id": "mithril_slab",
+      "kind": "slab",
+      "base": "mithril_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "mithril"
+    },
+    {
+      "id": "mithril_stairs",
+      "kind": "stairs",
+      "base": "mithril_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "mithril"
+    },
+    {
+      "id": "mithril_door",
+      "kind": "door",
+      "base": "mithril_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "mithril"
+    },
+    {
+      "id": "mithril_trapdoor",
+      "kind": "trapdoor",
+      "base": "mithril_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "mithril"
+    },
+    {
+      "id": "mithril_anvil",
+      "kind": "anvil",
+      "base": "mithril_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "mithril",
+      "break_chance": 0.000952
+    },
+    {
+      "id": "osmium_slab",
+      "kind": "slab",
+      "base": "osmium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "osmium"
+    },
+    {
+      "id": "osmium_stairs",
+      "kind": "stairs",
+      "base": "osmium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "osmium"
+    },
+    {
+      "id": "osmium_door",
+      "kind": "door",
+      "base": "osmium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "osmium"
+    },
+    {
+      "id": "osmium_trapdoor",
+      "kind": "trapdoor",
+      "base": "osmium_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "osmium"
+    },
+    {
+      "id": "osmium_anvil",
+      "kind": "anvil",
+      "base": "osmium_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "osmium",
+      "break_chance": 0.000809
+    },
+    {
+      "id": "orichalcum_slab",
+      "kind": "slab",
+      "base": "orichalcum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "orichalcum"
+    },
+    {
+      "id": "orichalcum_stairs",
+      "kind": "stairs",
+      "base": "orichalcum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "orichalcum"
+    },
+    {
+      "id": "orichalcum_door",
+      "kind": "door",
+      "base": "orichalcum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "orichalcum"
+    },
+    {
+      "id": "orichalcum_trapdoor",
+      "kind": "trapdoor",
+      "base": "orichalcum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "orichalcum"
+    },
+    {
+      "id": "orichalcum_anvil",
+      "kind": "anvil",
+      "base": "orichalcum_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "orichalcum",
+      "break_chance": 0.000688
+    },
+    {
+      "id": "star_steel_slab",
+      "kind": "slab",
+      "base": "star_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "star_steel"
+    },
+    {
+      "id": "star_steel_stairs",
+      "kind": "stairs",
+      "base": "star_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "star_steel"
+    },
+    {
+      "id": "star_steel_door",
+      "kind": "door",
+      "base": "star_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "star_steel"
+    },
+    {
+      "id": "star_steel_trapdoor",
+      "kind": "trapdoor",
+      "base": "star_steel_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "star_steel"
+    },
+    {
+      "id": "star_steel_anvil",
+      "kind": "anvil",
+      "base": "star_steel_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "star_steel",
+      "break_chance": 0.000585
+    },
+    {
+      "id": "platinum_slab",
+      "kind": "slab",
+      "base": "platinum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "platinum"
+    },
+    {
+      "id": "platinum_stairs",
+      "kind": "stairs",
+      "base": "platinum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "platinum"
+    },
+    {
+      "id": "platinum_door",
+      "kind": "door",
+      "base": "platinum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "platinum"
+    },
+    {
+      "id": "platinum_trapdoor",
+      "kind": "trapdoor",
+      "base": "platinum_block",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "material": "platinum"
+    },
+    {
+      "id": "platinum_anvil",
+      "kind": "anvil",
+      "base": "platinum_block",
+      "hardness": 5.0,
+      "resistance": 1200.0,
+      "material": "platinum",
+      "break_chance": 0.000497
     }
   ],
   "items": [
@@ -998,43 +3348,118 @@
       "id": "bronze_ingot"
     },
     {
+      "id": "lead_ingot"
+    },
+    {
+      "id": "zinc_ingot"
+    },
+    {
+      "id": "brass_ingot"
+    },
+    {
       "id": "steel_ingot"
+    },
+    {
+      "id": "silver_ingot"
+    },
+    {
+      "id": "nickel_ingot"
+    },
+    {
+      "id": "chromium_ingot"
+    },
+    {
+      "id": "stainless_steel_ingot"
+    },
+    {
+      "id": "tungsten_ingot"
+    },
+    {
+      "id": "tungsten_carbide_ingot"
     },
     {
       "id": "cobalt_ingot"
     },
     {
+      "id": "vanadium_ingot"
+    },
+    {
+      "id": "vanadium_steel_ingot"
+    },
+    {
       "id": "titanium_ingot"
+    },
+    {
+      "id": "adamantite_ingot"
     },
     {
       "id": "lonsdaleit"
     },
     {
+      "id": "iridium_ingot"
+    },
+    {
       "id": "mithril_ingot"
+    },
+    {
+      "id": "osmium_ingot"
     },
     {
       "id": "orichalcum_ingot"
     },
     {
+      "id": "star_steel_ingot"
+    },
+    {
       "id": "platinum_ingot"
+    },
+    {
+      "id": "raw_adamantite"
+    },
+    {
+      "id": "raw_chromium"
     },
     {
       "id": "raw_cobalt"
     },
     {
+      "id": "raw_iridium"
+    },
+    {
+      "id": "raw_lead"
+    },
+    {
       "id": "raw_mithril"
+    },
+    {
+      "id": "raw_nickel"
     },
     {
       "id": "raw_orichalcum"
     },
     {
+      "id": "raw_osmium"
+    },
+    {
       "id": "raw_platinum"
+    },
+    {
+      "id": "raw_silver"
     },
     {
       "id": "raw_tin"
     },
     {
       "id": "raw_titanium"
+    },
+    {
+      "id": "raw_tungsten"
+    },
+    {
+      "id": "raw_vanadium"
+    },
+    {
+      "id": "raw_zinc"
     },
     {
       "id": "carbon_dust"
@@ -1084,6 +3509,20 @@
       ]
     },
     {
+      "ore": "lead",
+      "tool_idx": 2,
+      "blocks": [
+        {
+          "id": "theoria:lead_ore",
+          "hardness": 3.4
+        },
+        {
+          "id": "theoria:deepslate_lead_ore",
+          "hardness": 5.1
+        }
+      ]
+    },
+    {
       "ore": "iron",
       "tool_idx": 2,
       "blocks": [
@@ -1126,8 +3565,22 @@
       ]
     },
     {
+      "ore": "zinc",
+      "tool_idx": 3,
+      "blocks": [
+        {
+          "id": "theoria:zinc_ore",
+          "hardness": 3.6
+        },
+        {
+          "id": "theoria:deepslate_zinc_ore",
+          "hardness": 5.4
+        }
+      ]
+    },
+    {
       "ore": "gold",
-      "tool_idx": 4,
+      "tool_idx": 5,
       "blocks": [
         {
           "id": "minecraft:gold_ore",
@@ -1140,18 +3593,84 @@
       ]
     },
     {
+      "ore": "silver",
+      "tool_idx": 6,
+      "blocks": [
+        {
+          "id": "theoria:silver_ore",
+          "hardness": 4.1
+        },
+        {
+          "id": "theoria:deepslate_silver_ore",
+          "hardness": 6.15
+        }
+      ]
+    },
+    {
+      "ore": "nickel",
+      "tool_idx": 8,
+      "blocks": [
+        {
+          "id": "theoria:nickel_ore",
+          "hardness": 4.2
+        },
+        {
+          "id": "theoria:deepslate_nickel_ore",
+          "hardness": 6.3
+        }
+      ]
+    },
+    {
+      "ore": "chromium",
+      "tool_idx": 9,
+      "blocks": [
+        {
+          "id": "theoria:chromium_ore",
+          "hardness": 4.3
+        },
+        {
+          "id": "theoria:deepslate_chromium_ore",
+          "hardness": 6.45
+        }
+      ]
+    },
+    {
+      "ore": "tungsten",
+      "tool_idx": 11,
+      "blocks": [
+        {
+          "id": "theoria:tungsten_ore",
+          "hardness": 4.5
+        },
+        {
+          "id": "theoria:deepslate_tungsten_ore",
+          "hardness": 6.75
+        }
+      ]
+    },
+    {
       "ore": "cobalt",
-      "tool_idx": 4,
+      "tool_idx": 13,
       "blocks": [
         {
           "id": "theoria:deepslate_cobalt_ore",
-          "hardness": 4.5
+          "hardness": 4.7
+        }
+      ]
+    },
+    {
+      "ore": "vanadium",
+      "tool_idx": 14,
+      "blocks": [
+        {
+          "id": "theoria:deepslate_vanadium_ore",
+          "hardness": 4.8
         }
       ]
     },
     {
       "ore": "diamond",
-      "tool_idx": 7,
+      "tool_idx": 15,
       "blocks": [
         {
           "id": "minecraft:diamond_ore",
@@ -1165,7 +3684,7 @@
     },
     {
       "ore": "obsidian",
-      "tool_idx": 8,
+      "tool_idx": 18,
       "blocks": [
         {
           "id": "minecraft:obsidian",
@@ -1175,7 +3694,7 @@
     },
     {
       "ore": "ancient_debris",
-      "tool_idx": 8,
+      "tool_idx": 18,
       "blocks": [
         {
           "id": "minecraft:ancient_debris",
@@ -1185,7 +3704,7 @@
     },
     {
       "ore": "titanium",
-      "tool_idx": 8,
+      "tool_idx": 18,
       "blocks": [
         {
           "id": "theoria:titanium_ore",
@@ -1194,8 +3713,18 @@
       ]
     },
     {
+      "ore": "adamantite",
+      "tool_idx": 18,
+      "blocks": [
+        {
+          "id": "theoria:deepslate_adamantite_ore",
+          "hardness": 7.2
+        }
+      ]
+    },
+    {
       "ore": "lonsdaleit",
-      "tool_idx": 8,
+      "tool_idx": 19,
       "blocks": [
         {
           "id": "theoria:lonsdaleit_ore",
@@ -1204,8 +3733,18 @@
       ]
     },
     {
+      "ore": "iridium",
+      "tool_idx": 20,
+      "blocks": [
+        {
+          "id": "theoria:iridium_ore",
+          "hardness": 8.7
+        }
+      ]
+    },
+    {
       "ore": "mithril",
-      "tool_idx": 10,
+      "tool_idx": 21,
       "blocks": [
         {
           "id": "theoria:deepslate_mithril_ore",
@@ -1214,8 +3753,18 @@
       ]
     },
     {
+      "ore": "osmium",
+      "tool_idx": 22,
+      "blocks": [
+        {
+          "id": "theoria:deepslate_osmium_ore",
+          "hardness": 10.5
+        }
+      ]
+    },
+    {
       "ore": "orichalcum",
-      "tool_idx": 11,
+      "tool_idx": 23,
       "blocks": [
         {
           "id": "theoria:orichalcum_ore",
@@ -1225,7 +3774,7 @@
     },
     {
       "ore": "platinum",
-      "tool_idx": 12,
+      "tool_idx": 25,
       "blocks": [
         {
           "id": "theoria:deepslate_platinum_ore",

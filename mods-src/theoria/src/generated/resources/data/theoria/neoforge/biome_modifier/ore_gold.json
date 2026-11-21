@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#theoria:has_ore/gold",
+  "features": "theoria:ore_gold",
+  "step": "underground_ores"
+}

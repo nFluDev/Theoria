@@ -1,5 +1,7 @@
 {
   "values": [
+    "theoria:lead_ore",
+    "theoria:deepslate_lead_ore",
     "minecraft:iron_ore",
     "minecraft:deepslate_iron_ore",
     "minecraft:redstone_ore",

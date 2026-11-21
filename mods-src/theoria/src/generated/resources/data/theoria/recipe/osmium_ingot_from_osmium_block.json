@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:osmium_block"
+  ],
+  "result": {
+    "id": "theoria:osmium_ingot",
+    "count": 9
+  },
+  "group": "osmium_ingot"
+}

@@ -1,10 +1,20 @@
 {
   "values": [
+    "#c:raw_materials/adamantite",
+    "#c:raw_materials/chromium",
     "#c:raw_materials/cobalt",
+    "#c:raw_materials/iridium",
+    "#c:raw_materials/lead",
     "#c:raw_materials/mithril",
+    "#c:raw_materials/nickel",
     "#c:raw_materials/orichalcum",
+    "#c:raw_materials/osmium",
     "#c:raw_materials/platinum",
+    "#c:raw_materials/silver",
     "#c:raw_materials/tin",
-    "#c:raw_materials/titanium"
+    "#c:raw_materials/titanium",
+    "#c:raw_materials/tungsten",
+    "#c:raw_materials/vanadium",
+    "#c:raw_materials/zinc"
   ]
 }

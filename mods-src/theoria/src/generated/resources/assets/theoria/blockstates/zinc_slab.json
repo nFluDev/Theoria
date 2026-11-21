@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/zinc_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/zinc_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/zinc_block"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "theoria:block/tin_block",
+    "top": "theoria:block/tin_block",
+    "side": "theoria:block/tin_block"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#theoria:has_ore/iridium",
+  "features": "theoria:ore_iridium",
+  "step": "underground_ores"
+}

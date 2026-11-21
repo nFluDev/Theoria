@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "theoria:vanadium_block"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "theoria:vanadium_slab",
+    "count": 6
+  }
+}

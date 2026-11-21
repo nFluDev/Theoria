@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#theoria:has_ore/chromium",
+  "features": "theoria:ore_chromium",
+  "step": "underground_ores"
+}

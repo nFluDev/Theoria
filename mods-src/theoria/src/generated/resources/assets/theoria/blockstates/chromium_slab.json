@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/chromium_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/chromium_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/chromium_block"
+    }
+  }
+}

@@ -31,8 +31,8 @@ final class GearChecks {
             GearData.Table t = GearData.table();
             long armor = t.materials().stream().filter(m -> m.armor() != null).count();
             long tools = t.materials().stream().filter(m -> m.tools() != null).count();
-            Checks.require(armor == 14, "expected 14 armor tiers, table has " + armor);
-            Checks.require(tools == 11, "expected 11 tool tiers, table has " + tools);
+            Checks.require(armor == 28, "expected 28 armor steps, table has " + armor);   // Faz 13: 28 gear adımı (2 × 14 savaş kademesi)
+            Checks.require(tools == 28, "expected 28 tool steps, table has " + tools);
             for (String name : GearRegistry.ITEMS.keySet()) Checks.require(GearRegistry.ITEMS.get(name).isBound(), "item not registered: " + name);
             return armor + " armor tiers, " + tools + " tool tiers, " + GearRegistry.ITEMS.size() + " new items, " + GearRegistry.BLOCKS.size() + " new blocks";
         });
@@ -66,25 +66,31 @@ final class GearChecks {
     // ------------------------------------------------------------------------------------------------ armor
     private static String armorMatchesBalance() {
         int n = 0;
+        java.util.Map<Integer, java.util.Set<Integer>> chestsByTier = new java.util.HashMap<>();
         for (GearData.Material m : GearData.table().materials()) {
             if (m.armor() == null) continue;
-            Tier t = tier(m.id());
-            int[] expected = {t.armor().helmet(), t.armor().chestplate(), t.armor().leggings(), t.armor().boots()};
-            double armor = 0, toughness = 0;
+            // item attributes must equal gear.json (generated from data/balance/gear_steps.csv)
+            double armor = 0, toughness = 0, total = 0;
             for (int i = 0; i < 4; i++) {
-                Item piece = item(m.itemId(GearData.ARMOR_PIECES.get(i)));
-                double points = sum(piece, Attributes.ARMOR);
-                Checks.require(points == expected[i], m.id() + " " + GearData.ARMOR_PIECES.get(i) + " armor " + points + " ≠ " + expected[i]);
+                String piece = GearData.ARMOR_PIECES.get(i);
+                Item item = item(m.itemId(piece));
+                double points = sum(item, Attributes.ARMOR);
+                Checks.require(points == m.armor().points().get(piece), m.id() + " " + piece + " armor " + points + " ≠ " + m.armor().points().get(piece));
                 armor += points;
-                toughness += sum(piece, Attributes.ARMOR_TOUGHNESS);
+                toughness += sum(item, Attributes.ARMOR_TOUGHNESS);
             }
-            Checks.require(armor == t.armor().total(), m.id() + " set armor " + armor + " ≠ " + t.armor().total());
-            Checks.require(Math.abs(toughness - t.toughness()) < EPS, m.id() + " set toughness " + toughness + " ≠ " + t.toughness());
+            Checks.require(Math.abs(toughness - m.armor().toughness()) < EPS, m.id() + " set toughness " + toughness + " ≠ " + m.armor().toughness());
             Integer chestDurability = item(m.itemId("chestplate")).components().get(DataComponents.MAX_DAMAGE);
-            Checks.require(chestDurability != null && chestDurability == t.armorDurability(), m.id() + " chestplate durability " + chestDurability + " ≠ " + t.armorDurability());
+            Checks.require(chestDurability != null && chestDurability.intValue() == m.armor().durability().get("chestplate").intValue(), m.id() + " chestplate durability " + chestDurability);
+            chestsByTier.computeIfAbsent(m.idx(), k -> new java.util.HashSet<>()).add(m.armor().points().get("chestplate"));
             n++;
         }
-        return n + " armor sets: piece points, set total, set toughness and chestplate durability equal the balance datapack";
+        // each combat tier's reference chestplate (balance datapack) is the chestplate of one of the gear steps that tier carries
+        for (var entry : chestsByTier.entrySet()) {
+            Tier t = TierRegistry.tier(entry.getKey());
+            Checks.require(entry.getValue().contains(t.armor().chestplate()), "tier " + entry.getKey() + " reference chestplate " + t.armor().chestplate() + " is not one of its gear steps " + entry.getValue());
+        }
+        return n + " armor sets equal gear.json; " + chestsByTier.size() + " combat tiers' reference chestplates match one of their gear steps";
     }
 
     // ------------------------------------------------------------------------------------------------ tools
@@ -92,8 +98,8 @@ final class GearChecks {
         int n = 0, weapons = 0;
         for (GearData.Material m : GearData.table().materials()) {
             if (m.tools() == null) continue;
-            boolean hasTier = m.armor() != null; // wood/stone sit outside the armor ladder; their numbers are covered by the GameTest against tools.csv
-            Tier t = hasTier ? tier(m.id()) : null;
+            // an EVEN gear step carries exactly its combat tier's balance numbers (sword damage, durability); odd steps sit between two tiers; wood/stone are covered by the GameTest against tools.csv
+            Tier t = m.armor() != null && m.step() % 2 == 0 ? TierRegistry.tier(m.idx()) : null;
             for (String kind : GearData.TOOL_KINDS) {
                 Item item = item(m.itemId(kind));
                 GearData.Kind k = m.tools().kinds().get(kind);

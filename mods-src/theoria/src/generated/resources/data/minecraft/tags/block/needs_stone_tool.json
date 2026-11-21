@@ -1,6 +1,28 @@
 {
   "values": [
     "theoria:tin_block",
-    "theoria:bronze_block"
+    "theoria:bronze_block",
+    "theoria:lead_block",
+    "theoria:zinc_block",
+    "theoria:tin_slab",
+    "theoria:tin_stairs",
+    "theoria:tin_door",
+    "theoria:tin_trapdoor",
+    "theoria:tin_anvil",
+    "theoria:bronze_slab",
+    "theoria:bronze_stairs",
+    "theoria:bronze_door",
+    "theoria:bronze_trapdoor",
+    "theoria:bronze_anvil",
+    "theoria:lead_slab",
+    "theoria:lead_stairs",
+    "theoria:lead_door",
+    "theoria:lead_trapdoor",
+    "theoria:lead_anvil",
+    "theoria:zinc_slab",
+    "theoria:zinc_stairs",
+    "theoria:zinc_door",
+    "theoria:zinc_trapdoor",
+    "theoria:zinc_anvil"
   ]
 }

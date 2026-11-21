@@ -2,12 +2,26 @@
   "values": [
     "theoria:tin_chestplate",
     "theoria:bronze_chestplate",
+    "theoria:lead_chestplate",
+    "theoria:brass_chestplate",
     "theoria:steel_chestplate",
+    "theoria:silver_chestplate",
+    "theoria:nickel_chestplate",
+    "theoria:chromium_chestplate",
+    "theoria:stainless_steel_chestplate",
+    "theoria:tungsten_chestplate",
+    "theoria:tungsten_carbide_chestplate",
     "theoria:cobalt_chestplate",
+    "theoria:vanadium_chestplate",
+    "theoria:vanadium_steel_chestplate",
     "theoria:titanium_chestplate",
+    "theoria:adamantite_chestplate",
     "theoria:lonsdaleit_chestplate",
+    "theoria:iridium_chestplate",
     "theoria:mithril_chestplate",
+    "theoria:osmium_chestplate",
     "theoria:orichalcum_chestplate",
+    "theoria:star_steel_chestplate",
     "theoria:platinum_chestplate"
   ]
 }

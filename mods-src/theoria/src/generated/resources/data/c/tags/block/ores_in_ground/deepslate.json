@@ -1,8 +1,17 @@
 {
   "values": [
     "theoria:deepslate_tin_ore",
+    "theoria:deepslate_lead_ore",
+    "theoria:deepslate_zinc_ore",
+    "theoria:deepslate_silver_ore",
+    "theoria:deepslate_nickel_ore",
+    "theoria:deepslate_chromium_ore",
+    "theoria:deepslate_tungsten_ore",
     "theoria:deepslate_cobalt_ore",
+    "theoria:deepslate_vanadium_ore",
+    "theoria:deepslate_adamantite_ore",
     "theoria:deepslate_mithril_ore",
+    "theoria:deepslate_osmium_ore",
     "theoria:deepslate_platinum_ore"
   ]
 }

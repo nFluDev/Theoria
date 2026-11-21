@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:brass"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:brass"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:brass"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:tungsten"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:tungsten"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:tungsten"
+      }
+    ]
+  }
+}

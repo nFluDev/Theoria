@@ -64,30 +64,43 @@ def pool(entries, lo, hi=None):
 
 T = "theoria:"
 LOOT = {
-    # "kısmen dolu" sandık: boş giriş ağırlığı yüksek; ücretsiz gear yok — yalnız yolculuğu ödüllendiren sarf/ham madde
+    # Faz 13 (2026-11-21, kullanıcı: "yapılardan aşırı OP loot çıkıyor, çok yüksek Luck varmış gibi"): rolls düşürüldü, boş giriş ağırlığı yükseltildi, sayılar küçüldü, malzemeler yapının
+    # kademesine çekildi (Haven/harabe T0-3, zindan T4-7, kale T7-10; en yüksek külçeler yalnız boss düşüşünde). Elmas/altın külçe/altın elma/büyülü altın elma sandıklardan çıkarıldı ya da çok nadirleşti.
+    # "kısmen dolu" sandık: ücretsiz gear yok — yalnız yolculuğu ödüllendiren sarf/ham madde
     "haven_small": [pool([item("minecraft:bread", 10, 2, 4), item("minecraft:torch", 10, 4, 12), item("minecraft:coal", 8, 3, 6), item("minecraft:apple", 6, 1, 3),
                           item("minecraft:cooked_porkchop", 6, 1, 3), item("minecraft:stick", 6, 2, 8), item(T + "raw_tin", 8, 1, 3), item(T + "carbon_dust", 5, 1, 2),
-                          item("minecraft:bone_meal", 5, 2, 6), {"type": "minecraft:empty", "weight": 18}], 2, 3)],
-    "haven_medium": [pool([item("minecraft:bread", 10, 3, 6), item("minecraft:torch", 8, 8, 16), item("minecraft:coal", 8, 4, 8), item("minecraft:iron_ingot", 6, 1, 3),
-                           item("minecraft:copper_ingot", 6, 2, 5), item(T + "tin_ingot", 6, 1, 3), item(T + "carbon_dust", 6, 2, 4), item(T + "catalyst_dust", 6, 1, 3),
-                           item("minecraft:golden_apple", 2), book(4), item("minecraft:arrow", 6, 8, 16), {"type": "minecraft:empty", "weight": 14}], 3, 5)],
-    "haven_large": [pool([item("minecraft:cooked_beef", 10, 3, 6), item("minecraft:torch", 8, 12, 24), item("minecraft:iron_ingot", 8, 2, 5), item("minecraft:gold_ingot", 5, 1, 3),
-                          item(T + "bronze_ingot", 5, 1, 3), item(T + "steel_ingot", 3, 1, 2), item(T + "catalyst_dust", 6, 2, 4), item(T + "catalyst_essence", 4, 1, 2),
-                          item("minecraft:golden_apple", 3), item("minecraft:diamond", 2, 1, 1), book(6), item("minecraft:arrow", 6, 12, 24), {"type": "minecraft:empty", "weight": 10}], 4, 6)],
-    "ruin": [pool([item("minecraft:bone", 8, 2, 6), item("minecraft:rotten_flesh", 8, 2, 6), item("minecraft:iron_ingot", 6, 1, 3), item("minecraft:gold_nugget", 6, 2, 8),
-                   item(T + "raw_tin", 6, 2, 5), item(T + "tin_ingot", 5, 1, 3), item(T + "bronze_ingot", 3, 1, 2), item(T + "catalyst_dust", 7, 1, 3),
-                   book(4), item("minecraft:saddle", 1), {"type": "minecraft:empty", "weight": 10}], 2, 4)],
-    "dungeon": [pool([item("minecraft:iron_ingot", 8, 2, 5), item("minecraft:gold_ingot", 6, 1, 4), item(T + "cobalt_ingot", 6, 1, 2), item(T + "steel_ingot", 5, 1, 3),
-                      item(T + "raw_cobalt", 6, 2, 4), item(T + "catalyst_dust", 8, 2, 4), item(T + "catalyst_essence", 6, 1, 2), item("minecraft:diamond", 3, 1, 2),
-                      item("minecraft:golden_apple", 3), book(6), item("minecraft:music_disc_cat", 1)], 3, 5)],
-    "keep": [pool([item(T + "mithril_ingot", 5, 1, 2), item(T + "titanium_ingot", 5, 1, 3), item(T + "orichalcum_ingot", 3, 1, 1), item(T + "platinum_ingot", 2, 1, 1),
-                   item(T + "catalyst_core", 6, 1, 1), item(T + "catalyst_essence", 8, 2, 4), item("minecraft:diamond", 8, 1, 3), item("minecraft:golden_apple", 4, 1, 2),
-                   item("minecraft:enchanted_golden_apple", 1), book(8)], 4, 6)],
+                          item("minecraft:bone_meal", 5, 2, 6), {"type": "minecraft:empty", "weight": 24}], 1, 3)],
+    "haven_medium": [pool([item("minecraft:bread", 10, 3, 6), item("minecraft:torch", 8, 8, 16), item("minecraft:coal", 8, 4, 8), item("minecraft:iron_ingot", 5, 1, 2),
+                           item("minecraft:copper_ingot", 6, 2, 4), item(T + "tin_ingot", 6, 1, 3), item(T + "raw_lead", 5, 1, 3), item(T + "carbon_dust", 6, 2, 4),
+                           item(T + "catalyst_dust", 5, 1, 2), book(3), item("minecraft:arrow", 6, 8, 16), {"type": "minecraft:empty", "weight": 22}], 2, 4)],
+    "haven_large": [pool([item("minecraft:cooked_beef", 10, 3, 6), item("minecraft:torch", 8, 12, 24), item("minecraft:iron_ingot", 7, 2, 4), item("minecraft:gold_nugget", 5, 2, 6),
+                          item(T + "bronze_ingot", 5, 1, 3), item(T + "lead_ingot", 5, 1, 3), item(T + "zinc_ingot", 4, 1, 2), item(T + "steel_ingot", 3, 1, 2),
+                          item(T + "catalyst_dust", 6, 1, 3), item(T + "catalyst_essence", 2, 1, 1), item("minecraft:golden_apple", 1), book(4), item("minecraft:arrow", 6, 12, 24),
+                          {"type": "minecraft:empty", "weight": 20}], 3, 4)],
+    "ruin": [pool([item("minecraft:bone", 8, 2, 6), item("minecraft:rotten_flesh", 8, 2, 6), item("minecraft:iron_ingot", 5, 1, 2), item("minecraft:gold_nugget", 6, 2, 6),
+                   item(T + "raw_tin", 6, 2, 4), item(T + "raw_lead", 5, 1, 3), item(T + "raw_zinc", 4, 1, 2), item(T + "tin_ingot", 4, 1, 2), item(T + "bronze_ingot", 3, 1, 2),
+                   item(T + "catalyst_dust", 6, 1, 2), book(3), item("minecraft:saddle", 1), {"type": "minecraft:empty", "weight": 18}], 1, 3)],
+    "dungeon": [pool([item("minecraft:iron_ingot", 8, 2, 4), item("minecraft:gold_nugget", 5, 2, 6), item(T + "steel_ingot", 6, 1, 2), item(T + "silver_ingot", 5, 1, 2),
+                      item(T + "nickel_ingot", 4, 1, 2), item(T + "raw_chromium", 4, 1, 3), item(T + "raw_tungsten", 2, 1, 2), item(T + "catalyst_dust", 8, 1, 3),
+                      item(T + "catalyst_essence", 4, 1, 2), item("minecraft:diamond", 1), book(4), item("minecraft:music_disc_cat", 1), {"type": "minecraft:empty", "weight": 26}], 2, 4)],
+    "keep": [pool([item(T + "stainless_steel_ingot", 6, 1, 2), item(T + "tungsten_carbide_ingot", 4, 1, 2), item(T + "cobalt_ingot", 5, 1, 2), item(T + "vanadium_steel_ingot", 3, 1, 2),
+                   item(T + "titanium_ingot", 3, 1, 2), item(T + "mithril_ingot", 2, 1, 1), item(T + "catalyst_core", 3, 1, 1), item(T + "catalyst_essence", 8, 1, 3),
+                   item("minecraft:diamond", 3, 1, 2), item("minecraft:golden_apple", 2), book(6), {"type": "minecraft:empty", "weight": 22}], 3, 4)],
 }
 
 
 def loot_json(name):
-    return dumps({"type": "minecraft:chest", "pools": LOOT[name]})
+    """Her sandık EN AZ bir eşya verir (boş sandık hatadır, `worlds_loot` denetler): ilk havuz boş girişsiz tek çekiliş; kalan çekilişler (rolls−1 … rolls−2) boş girişli
+    havuzdan gelir — "kısmen dolu" kalır ama sandık asla bomboş çıkmaz. Beklenen eşya sayısı eski tek havuzlu tasarıma yakın (±0,3)."""
+    pools = []
+    for p in LOOT[name]:
+        rolls = p["rolls"]
+        lo, hi = (rolls["min"], rolls["max"]) if isinstance(rolls, dict) else (rolls, rolls)
+        pools.append({"rolls": 1, "entries": [e for e in p["entries"] if e["type"] != "minecraft:empty"]})
+        bonus_hi = max(hi - 2, 0)
+        if bonus_hi:
+            pools.append(pool(p["entries"], max(lo - 1, 0), bonus_hi))
+    return dumps({"type": "minecraft:chest", "pools": pools})
 
 
 # ───────────────────────────────────────────────────────────────────────────────────────── model

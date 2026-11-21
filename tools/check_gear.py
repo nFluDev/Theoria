@@ -49,11 +49,11 @@ def check_schema(model, errs=None):
     for m in model["materials"]:
         where = f"materials.csv {m['id']}"
         if m["armor"] and m["id"] not in model["tiers"]:
-            errs.append(f"{where}: armor=1 ama tiers.csv'de kademe yok")
+            errs.append(f"{where}: armor=1 ama gear_steps.csv'de adım yok")
         if m["tools"] and m["id"] not in model["tools"]:
             errs.append(f"{where}: tools=1 ama tools.csv'de alet kademesi yok")
-        if not m["armor"] and not m["tools"]:
-            errs.append(f"{where}: ne zırh ne alet")
+        if not m["armor"] and not m["tools"] and not m["ingredient"].startswith("theoria:"):   # Faz 13: çinko gibi yalnız hammadde malzemelerin kendi külçesi olmalı
+            errs.append(f"{where}: ne zırh ne alet ne de kendi külçesi")
         if m["vanilla"] != (m["id"] in VANILLA_IDS):
             errs.append(f"{where}: vanilla bayrağı yanlış (D6: yalnızca {sorted(VANILLA_IDS)} vanilla id'dir)")
         if m["vanilla"] and m["prefix"] != VANILLA_IDS.get(m["id"]):
@@ -177,10 +177,20 @@ def check_assets(gen, gear, errs):
                 errs.append(f"equipment/{m['id']}.json: '{layer}' katmanı yok")
 
 
+def vanilla_model_exists(parent):
+    """Faz 13: yapı ürünleri (yarım blok/merdiven/kapı/tuzak kapısı/örs) vanilla blok modellerini ebeveyn alır — parent jar'da gerçekten var mı. Jar yoksa blok/ ebeveynleri kabul edilir."""
+    ns, _, path = parent.partition(":")
+    if ns != "minecraft":
+        return False
+    if not vanilla.available():
+        return path.startswith("block/")
+    return vanilla.read(f"assets/minecraft/models/{path}.json") is not None
+
+
 def check_model(assets, model, errs):
     data = json.loads(model.read_text(encoding="utf-8"))
     parent = data.get("parent")
-    if parent and parent not in VANILLA_PARENTS and not parent.startswith("theoria:"):
+    if parent and parent not in VANILLA_PARENTS and not parent.startswith("theoria:") and not vanilla_model_exists(parent):
         errs.append(f"{model.name}: bilinmeyen parent {parent}")
     for tex in data.get("textures", {}).values():
         if tex.startswith("theoria:") and not (assets / "textures" / f"{tex.split(':')[1]}.png").exists():
@@ -225,7 +235,7 @@ def refs_of(rel, data):
                 for v in n:
                     walk(v)
         walk(data)
-    elif "/tags/" in rel:
+    elif "/tags/" in rel and "/tags/worldgen/" not in rel:   # biyom etiketleri (has_ore/gold) item/blok değil
         kind = "block" if "/tags/block/" in rel else "item"
         out += [(v, "tag" if v.startswith("#") else kind) for v in data.get("values", []) + data.get("remove", [])]
     return out
@@ -451,10 +461,10 @@ def break_tests():
     # kapı çözümleyicisi: bir kapı tag'i silinirse kırmızı olmalı
     if vanilla.available():
         ours = load_block_tags(GEN)
-        ours.pop("theoria:gate/4", None)
+        ours.pop("theoria:gate/13", None)
         e = []
         check_gates(model, resolve_tags(vanilla_block_tags(), ours), e)
-        expect("gate/4 tag'i yok → demir ve ötesi kapı bozulur", e)
+        expect("gate/13 tag'i yok → o kademenin cevheri kapısız kalır", e)
         ours = load_block_tags(GEN)
         ours["minecraft:needs_iron_tool"] = {"values": ours["minecraft:needs_iron_tool"].get("values", [])}   # `remove` düşer: kırmızıtaş vanilla kapısına döner
         e = []
@@ -465,7 +475,7 @@ def break_tests():
     expect("sertlik uyuşmazlığı", e)
     e = []
     broken = json.loads(json.dumps(model, default=str))
-    broken["gates"] = [dict(g, tool_idx="13") if g["ore"] == "cobalt" else g for g in broken["gates"]]     # kobalt cevheri imkânsız bir kazma ister
+    broken["gates"] = [dict(g, tool_idx="99") if g["ore"] == "cobalt" else g for g in broken["gates"]]     # kobalt cevheri imkânsız bir kazma ister
     climb(broken, GEN, e)
     expect("kobalt cevheri imkânsız kazma isterse zincir kırılır", e)
     for name, ok in results:

@@ -55,14 +55,18 @@ def check_lang():
     used = set()
     pattern = re.compile(r'(?:translatable|translatableWithFallback|translation)\(\s*"([a-z0-9_.]+)"')
     for java in (MOD / "java").rglob("*.java"):
-        used.update(pattern.findall(java.read_text(encoding="utf-8")))
-    for key in sorted(used - set(en)):
+        text = java.read_text(encoding="utf-8")
+        used.update(pattern.findall(text))
+        used.update(re.findall(r'"(commands\.theoria\.[a-z0-9_.]+)"', text))   # komut cevabı anahtarları başka bir metoda parametre olarak geçer (EssentialsCommands.report)
+    vanilla_keys = {"container.repair"}   # vanilla çeviri anahtarları (örs başlığı: SturdyAnvilBlock) — kendi lang'imizde tekrarlanmaz
+    for key in sorted(used - set(en) - vanilla_keys):
         if key.endswith(".") and any(k.startswith(key) for k in en):   # dinamik anahtar ailesi: translatable("theoria.catalyst.desc." + id) — önek en az bir anahtarla eşleşmeli
             continue
         err(f"lang: Java'da kullanılan '{key}' lang dosyalarında yok")
     # hand-written keys that nothing references (config screen derives *.tooltip / title / section keys itself)
     derived = re.compile(r"\.tooltip$|^theoria\.configuration\.(title|section\.)|^theoria\.mod\.")
-    for key in sorted(k for k in en if k.startswith(("commands.theoria.", "theoria.configuration.")) and k not in used and not derived.search(k)):
+    prefixes = tuple(u for u in used if u.endswith("."))   # "commands.theoria.error." + sonuç adı gibi dinamik aileler
+    for key in sorted(k for k in en if k.startswith(("commands.theoria.", "theoria.configuration.")) and k not in used and not k.startswith(prefixes) and not derived.search(k)):
         err(f"lang: '{key}' hiçbir yerde kullanılmıyor")
     notes.append(f"lang: {len(en)} anahtar × 2 dil, Java'da {len(used)} anahtar")
 

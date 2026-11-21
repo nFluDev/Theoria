@@ -113,3 +113,22 @@ platinum_colossus,theoria:heart_crystal,1.0,1,1,0,
 platinum_colossus,theoria:oblivion_orb,0.05,1,1,0,
 platinum_colossus,theoria:raw_platinum,1.0,6,10,0,
 platinum_colossus,theoria:raw_orichalcum,1.0,6,10,0,
+reed_serpent,theoria:raw_lead,0.4,1,2,1,Kurşun: T2 mob damlası (Faz 13)
+bog_witch,theoria:raw_zinc,0.3,1,2,1,Çinko: Pirinç alaşımı için (Faz 13)
+thorn_boar,theoria:raw_zinc,0.4,1,2,1,
+steel_wolf,theoria:raw_silver,0.35,1,2,1,Gümüş (Faz 13)
+mountain_bear,theoria:raw_nickel,0.4,1,2,1,Nikel (Faz 13)
+cave_crawler,theoria:raw_chromium,0.35,1,2,1,Krom (Faz 13)
+frost_stalker,theoria:raw_tungsten,0.3,1,2,1,Tungsten (Faz 13)
+rock_worm,theoria:raw_chromium,0.25,1,2,1,
+crystal_beetle,theoria:raw_vanadium,0.35,1,2,1,Vanadyum (Faz 13)
+glacier_giant,theoria:raw_vanadium,0.3,1,2,1,
+stone_guardian,theoria:raw_adamantite,0.3,1,2,1,Adamantit (Faz 13)
+night_runner,theoria:raw_adamantite,0.2,1,1,1,
+rune_caster,theoria:raw_iridium,0.25,1,1,1,İridyum (Faz 13)
+ancient_sentry,theoria:raw_iridium,0.3,1,2,1,
+ancient_serpent,theoria:raw_osmium,0.3,1,2,1,Osmiyum (Faz 13)
+orichalcum_warden,theoria:raw_osmium,0.25,1,1,1,
+storm_drake,theoria:raw_vanadium,1.0,4,6,0,
+platinum_colossus,theoria:raw_osmium,1.0,4,6,0,
+platinum_colossus,theoria:raw_iridium,1.0,4,6,0,

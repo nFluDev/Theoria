@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:vanadium"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:vanadium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:vanadium"
+      }
+    ]
+  }
+}

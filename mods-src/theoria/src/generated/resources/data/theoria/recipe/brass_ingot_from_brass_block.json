@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:brass_block"
+  ],
+  "result": {
+    "id": "theoria:brass_ingot",
+    "count": 9
+  },
+  "group": "brass_ingot"
+}

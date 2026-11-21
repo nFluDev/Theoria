@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "theoria:block/silver_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "theoria:block/silver_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "theoria:block/silver_anvil"
+    },
+    "facing=west": {
+      "model": "theoria:block/silver_anvil",
+      "y": 90
+    }
+  }
+}

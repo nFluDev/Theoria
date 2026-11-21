@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:star_steel_block"
+  ],
+  "result": {
+    "id": "theoria:star_steel_ingot",
+    "count": 9
+  },
+  "group": "star_steel_ingot"
+}

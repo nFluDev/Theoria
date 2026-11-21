@@ -3,6 +3,7 @@ package dev.theoria.devtest;
 import dev.theoria.Theoria;
 import dev.theoria.core.check.Checks;
 import dev.theoria.gear.GearData;
+import dev.theoria.gear.SturdyAnvilBlock;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,6 +19,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,8 +35,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -61,6 +68,7 @@ final class GearTests {
         add.accept("gear_innate", GearTests::innate);
         add.accept("gear_loot", GearTests::loot);
         add.accept("gear_recipes", GearTests::recipes);
+        add.accept("gear_products", GearTests::products);
         add.accept("gear_worldgen", GearTests::worldgen);
     }
 
@@ -149,6 +157,7 @@ final class GearTests {
             for (String v : vanilla) h.assertTrue(!id.getPath().startsWith(v + "_"), "theoria:" + id.getPath() + " duplicates a vanilla material id (D6: yeni id yok)");
         }
         for (Map<String, String> m : csv("materials.csv")) {
+            if (m.get("armor").equals("0") && m.get("tools").equals("0")) continue;   // çinko gibi yalnız hammadde malzemelerin zırh/aleti yok
             boolean vanillaRow = m.get("vanilla").equals("1");
             Item sample = item(itemId(m.get("id"), m.get("armor").equals("1") ? "helmet" : "pickaxe"));
             h.assertTrue(BuiltInRegistries.ITEM.getKey(sample).getNamespace().equals(vanillaRow ? "minecraft" : Theoria.MODID), m.get("id") + " namespace");
@@ -162,7 +171,7 @@ final class GearTests {
     private static void armorCsv(GameTestHelper h) {
         Dev.Report r = new Dev.Report("gear_armor_csv");
         int sets = 0;
-        for (Map<String, String> t : csv("balance/tiers.csv")) {
+        for (Map<String, String> t : csv("balance/gear_steps.csv")) {   // Faz 13: 28 gear adımı
             String id = t.get("id");
             double armorTotal = 0, tough = 0;
             Map<String, String> columns = Map.of("helmet", "helm", "chestplate", "chest", "leggings", "legs", "boots", "boots");
@@ -182,7 +191,7 @@ final class GearTests {
             r.line("%-11s set armor %3.0f toughness %4.1f chestplate durability %s", id, armorTotal, tough, t.get("adur"));
             sets++;
         }
-        h.assertValueEqual(sets, 14, "armor tiers");
+        h.assertValueEqual(sets, 28, "armor steps");
         r.write();
         h.succeed();
     }
@@ -210,7 +219,7 @@ final class GearTests {
         }
         r.line("%d tool/weapon items equal tools.csv (damage total, attack speed, durability, mining speed)", checked);
         r.write();
-        h.assertValueEqual(checked, 66, "tool rows");
+        h.assertValueEqual(checked, 168, "tool rows");   // 28 adım × 6 tür
         h.succeed();
     }
 
@@ -303,18 +312,21 @@ final class GearTests {
                 zombies[i].setItemSlot(slot.getKey(), new ItemStack(item(itemId((String) cases[i][0], slot.getValue()))));
             }
         }
-        // equipment attribute modifiers are applied by the entity's own tick (detectEquipmentUpdates), not by setItemSlot
-        h.runAfterDelay(3, () -> {
+        // equipment attribute modifiers are applied by the entity's own tick (detectEquipmentUpdates), not by setItemSlot. A fixed 3-tick wait was flaky in the full suite
+        // (docs/10 Q58: 143 tests share the server tick), so poll every tick until the modifiers are there; the assertions are the same, only the timing is patient.
+        h.succeedWhen(() -> {
+            double[] speeds = new double[cases.length], kbs = new double[cases.length];
             for (int i = 0; i < cases.length; i++) {
                 String m = (String) cases[i][0];
-                double speed = zombies[i].getAttributeValue(Attributes.MOVEMENT_SPEED) / base[i] - 1.0;
-                double kb = zombies[i].getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) - kbBase[i];
-                r.line("%-9s set speed %+.4f (expected %+.2f), knockback resistance %+.3f (expected %+.2f)", m, speed, cases[i][1], kb, cases[i][2]);
-                h.assertTrue(Math.abs(speed - (double) cases[i][1]) < 1e-4, m + " speed bonus " + speed);
-                h.assertTrue(Math.abs(kb - (double) cases[i][2]) < 1e-4, m + " knockback resistance " + kb);
+                speeds[i] = zombies[i].getAttributeValue(Attributes.MOVEMENT_SPEED) / base[i] - 1.0;
+                kbs[i] = zombies[i].getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) - kbBase[i];
+                h.assertTrue(Math.abs(speeds[i] - (double) cases[i][1]) < 1e-4, m + " speed bonus " + speeds[i]);
+                h.assertTrue(Math.abs(kbs[i] - (double) cases[i][2]) < 1e-4, m + " knockback resistance " + kbs[i]);
+            }
+            for (int i = 0; i < cases.length; i++) {
+                r.line("%-9s set speed %+.4f (expected %+.2f), knockback resistance %+.3f (expected %+.2f)", cases[i][0], speeds[i], cases[i][1], kbs[i], cases[i][2]);
             }
             r.write();
-            h.succeed();
         });
     }
 
@@ -392,6 +404,72 @@ final class GearTests {
         r.line("%d recipes present, netherite upgrades absent, 4 crafts verified", expected.size());
         r.write();
         h.succeed();
+    }
+
+    // ------------------------------------------------------------------------------------------------ products (slab / stairs / door / trapdoor / anvil)
+    private static void products(GameTestHelper h) {
+        Dev.Report r = new Dev.Report("gear_products");
+        ServerLevel level = h.getLevel();
+        var manager = level.getServer().getRecipeManager();
+        int materials = 0;
+        double previous = Double.MAX_VALUE;
+        List<Map<String, String>> rows = new ArrayList<>(csv("materials.csv"));
+        for (Map<String, String> m : rows) {
+            if (!m.get("ingredient").startsWith("theoria:")) continue;
+            materials++;
+            String id = m.get("id");
+            String base = m.get("ingredient").substring("theoria:".length()).replace("_ingot", "") + "_block";
+            for (String kind : List.of("slab", "stairs", "door", "trapdoor", "anvil")) {
+                String name = id + "_" + kind;
+                Block b = block("theoria:" + name);
+                h.assertTrue(item("theoria:" + name) != null, name + " item");
+                h.assertTrue(manager.byKey(ResourceKey.create(Registries.RECIPE, Theoria.id(name))).isPresent(), "recipe theoria:" + name + " missing");
+                h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), name + " must be pickaxe-mineable");
+                h.assertTrue(b.defaultBlockState().requiresCorrectToolForDrops(), name + " must need the right tool");
+                switch (kind) {
+                    case "slab" -> h.assertTrue(b instanceof SlabBlock && b.defaultBlockState().is(BlockTags.SLABS), name + " slab");
+                    case "stairs" -> h.assertTrue(b instanceof StairBlock && b.defaultBlockState().is(BlockTags.STAIRS), name + " stairs");
+                    case "door" -> h.assertTrue(b instanceof DoorBlock d && d.type().canOpenByHand() && b.defaultBlockState().is(BlockTags.DOORS), name + " must open by hand");
+                    case "trapdoor" -> h.assertTrue(b instanceof TrapDoorBlock && b.defaultBlockState().is(BlockTags.TRAPDOORS), name + " trapdoor");
+                    default -> {
+                        h.assertTrue(b instanceof SturdyAnvilBlock, name + " is a SturdyAnvilBlock");
+                        h.assertTrue(!b.defaultBlockState().is(BlockTags.ANVIL), name + " must stay out of #minecraft:anvil (no chip roll)");
+                    }
+                }
+            }
+            // a product needs the same tool level as the storage block it is made from (mining gate follows the metal)
+            Block storage = block("theoria:" + base);
+            for (String kind : List.of("slab", "stairs", "door", "trapdoor", "anvil")) {
+                Block b = block("theoria:" + id + "_" + kind);
+                for (var tag : List.of(BlockTags.NEEDS_STONE_TOOL, BlockTags.NEEDS_IRON_TOOL, BlockTags.NEEDS_DIAMOND_TOOL)) {
+                    h.assertTrue(storage.defaultBlockState().is(tag) == b.defaultBlockState().is(tag), id + "_" + kind + " must share " + tag.location() + " with " + base);
+                }
+            }
+            double chance = ((SturdyAnvilBlock) block("theoria:" + id + "_anvil")).breakChance();
+            h.assertTrue(chance > 0 && chance < 0.12, id + " anvil break chance " + chance + " must be positive and below vanilla's chip chance");
+            h.assertTrue(chance <= previous + 1e-9, id + " anvil: break chance must not rise with the metal's step (" + chance + " after " + previous + ")");
+            previous = chance;
+            r.line("%-12s 5 products ok, anvil break chance %.5f", id, chance);
+        }
+        h.assertTrue(materials >= 20, "storage-block materials found: " + materials);
+        // anvil menu: opens on our block, destruction roll honours its chance (0 never, 1 always)
+        ServerPlayer player = FakePlayers.survival(h, "dev-gear-anvil");
+        try {
+            BlockPos pos = h.absolutePos(new BlockPos(1, 2, 1));
+            level.setBlock(pos, block("theoria:platinum_anvil").defaultBlockState(), 3);
+            ContainerLevelAccess access = ContainerLevelAccess.create(level, pos);
+            var never = new SturdyAnvilBlock.Menu(1, player.getInventory(), access, 0.0);
+            h.assertTrue(never.stillValid(player), "anvil menu must be valid next to a Theoria anvil");
+            never.rollBreak(player);
+            h.assertTrue(level.getBlockState(pos).getBlock() instanceof SturdyAnvilBlock, "chance 0 must never destroy the anvil");
+            new SturdyAnvilBlock.Menu(2, player.getInventory(), access, 1.0).rollBreak(player);
+            h.assertTrue(level.getBlockState(pos).isAir(), "chance 1 must destroy the anvil");
+            r.line("anvil menu valid, break roll 0 → kept, 1 → destroyed");
+            r.write();
+            h.succeed();
+        } finally {
+            FakePlayers.remove(player);
+        }
     }
 
     private static List<ItemStack> items(Item... items) {

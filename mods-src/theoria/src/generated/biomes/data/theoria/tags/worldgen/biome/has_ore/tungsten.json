@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:storm_coast",
+    "theoria:rune_vale",
+    "theoria:ancient_ruins",
+    "#minecraft:is_mountain"
+  ]
+}

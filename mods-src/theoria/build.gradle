@@ -33,6 +33,8 @@ sourceSets.main.resources {
     srcDir('src/generated/relics')
     // Faz 13: generator/lang_tr.py — üçüncü taraf modların eksik Türkçe satırları (jar'a girer, modların kendi tr_tr.json'larıyla birleşir)
     srcDir('src/generated/lang_tr')
+    // Faz 13: generator/jei_info.py — JEI bilgi sayfası tablosu (theoria/jei_info.json)
+    srcDir('src/generated/jei')
 
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
@@ -174,6 +176,9 @@ dependencies {
     // Only dev.theoria.curios touches it; slot definitions stay datapack JSON. It is a required dependency in neoforge.mods.toml, so the dev runs load it too.
     compileOnly("maven.modrinth:curios:NBT8yOsH") { transitive = false }
     localRuntime("maven.modrinth:curios:NBT8yOsH") { transitive = false }
+    // JEI 31.17.0.109 (the pack's version; Modrinth version id TAqAED7H): the SECOND third-party mod Theoria compiles against (Faz 13 user decision: info pages for every custom item).
+    // Only dev.theoria.jei touches it; the plugin class is never loaded without JEI (JEI finds it through the @JeiPlugin annotation scan). The JEI jar is NOT a runtime dependency.
+    compileOnly("maven.modrinth:jei:TAqAED7H") { transitive = false }
     // Fantastic Wings 26.3.1 (+ Puzzles Lib 26.3.17), runtime only — Phase 4 integrates at command/registry level (ADR-002).
     // Modrinth version ids.
     localRuntime("maven.modrinth:fantastic-wings:N97Ch5Lv") { transitive = false }

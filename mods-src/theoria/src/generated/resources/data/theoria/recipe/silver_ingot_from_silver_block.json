@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:silver_block"
+  ],
+  "result": {
+    "id": "theoria:silver_ingot",
+    "count": 9
+  },
+  "group": "silver_ingot"
+}

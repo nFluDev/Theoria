@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:nickel"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:nickel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:nickel"
+      }
+    ]
+  }
+}

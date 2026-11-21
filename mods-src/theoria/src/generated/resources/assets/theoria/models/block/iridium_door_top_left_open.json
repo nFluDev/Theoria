@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "theoria:block/iridium_door_bottom",
+    "top": "theoria:block/iridium_door_top"
+  }
+}

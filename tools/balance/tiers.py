@@ -23,33 +23,60 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 TIERS_CSV = ROOT / "data/balance/tiers.csv"
 COMBAT_CSV = ROOT / "data/balance/combat.csv"
 TOOLS_CSV = ROOT / "data/balance/tools.csv"
+GEAR_CSV = ROOT / "data/balance/gear_steps.csv"
 ORES_CSV = ROOT / "data/balance/ores.csv"
 RES = ROOT / "mods-src/theoria/src/main/resources"
 COMBAT_JSON = RES / "data/theoria/balance/combat/default.json"
 TIER_DIR = RES / "data/theoria/balance/tier"
 CAPS_JSON = RES / "theoria/technical_caps.json"
 
-# idx, id, TR ad, göğüslük zırhı (kullanıcının dizisi 1..82; 98-118-142 genişletme: son adımların ≈ +%20 büyümesi sürer), kaynak
-ARMOR = [
-    (0,  "leather",    "Deri",        1,   "inek/at derisi"),
-    (1,  "tin",        "Kalay",       3,   "YENI maden: Kalay Cevheri"),
-    (2,  "copper",     "Bakir",       6,   "vanilla bakir"),
-    (3,  "bronze",     "Bronz",       9,   "alasim: Kalay + Bakir (yeni maden yok)"),
-    (4,  "iron",       "Demir",       14,  "vanilla demir"),
-    (5,  "steel",      "Celik",       24,  "alasim: Demir + Karbon Tozu (kurt/iskelet drop'u)"),
-    (6,  "gold",       "Altin",       32,  "vanilla altin (guclendirilmis)"),
-    (7,  "cobalt",     "Kobalt",      46,  "YENI maden: Kobalt Cevheri (deepslate)"),
-    (8,  "diamond",    "Elmas",       59,  "vanilla elmas"),
-    (9,  "titanium",   "Titanyum",    67,  "YENI maden: Titanyum Cevheri (dag tepeleri/cekirdek)"),
-    (10, "lonsdaleit", "Lonsdaleit",  82,  "YENI: sikistirilmis karbon; meteor kraterleri + Elmas+Karbon sentezi"),
-    (11, "mithril",    "Mitril",      98,  "YENI maden: Mitril Cevheri (derin/ucurum)"),
-    (12, "orichalcum", "Orikalkum",   118, "YENI maden: Orikalkum (yuzen adalar/nadir)"),
-    (13, "platinum",   "Platin",      142, "YENI maden: Platin (en derin/en nadir)"),
+# ─── GEAR: 28 gear ADIMI (Faz 13, 2026-11-21 — kullanıcı: "ara madenler, kısa aralıklarla artan zırh/silah"; ADR-008 yolu B "yarım kademe") ─────────────────────
+# step, id, TR ad, göğüslük zırhı, kaynak. Göğüslük dizisi kullanıcının: 1-3-5-7-9-11-14-17-(21→20)-24-27-29-33-38 … üst uç 142 (eski platin); elmas 59, titanyum 67, lonsdaleit 82,
+# mitril 98, orikalkum 118, platin 142 eski değerlerinde KALDI. Altın artık 6. adımda (14): demirin (11) hemen üstü — "altın çok kolay bulunuyor ve çok güçlü" şikâyeti.
+GEAR = [
+    (0,  "leather",         "Deri",             1,   "inek/at derisi"),
+    (1,  "tin",             "Kalay",            3,   "cevher: Kalay"),
+    (2,  "copper",          "Bakir",            5,   "vanilla bakir"),
+    (3,  "bronze",          "Bronz",            7,   "alasim: Kalay + Bakir"),
+    (4,  "lead",            "Kursun",           9,   "cevher: Kursun (YENI)"),
+    (5,  "iron",            "Demir",            11,  "vanilla demir"),
+    (6,  "gold",            "Altin",            14,  "vanilla altin (artik nadir + zayif)"),
+    (7,  "brass",           "Pirinc",           17,  "alasim: Bakir + Cinko (YENI)"),
+    (8,  "steel",           "Celik",            20,  "alasim: Demir + Karbon Tozu"),
+    (9,  "silver",          "Gumus",            24,  "cevher: Gumus (YENI)"),
+    (10, "nickel",          "Nikel",            27,  "cevher: Nikel (YENI)"),
+    (11, "chromium",        "Krom",             29,  "cevher: Krom (YENI)"),
+    (12, "stainless_steel", "Paslanmaz Celik",  33,  "alasim: Celik + Krom + Nikel (YENI)"),
+    (13, "tungsten",        "Tungsten",         38,  "cevher: Tungsten (YENI)"),
+    (14, "tungsten_carbide","Tungsten Karbur",  41,  "alasim: Tungsten + Karbon Tozu (YENI)"),
+    (15, "cobalt",          "Kobalt",           45,  "cevher: Kobalt"),
+    (16, "vanadium",        "Vanadyum",         49,  "cevher: Vanadyum (YENI)"),
+    (17, "vanadium_steel",  "Vanadyum Celigi",  54,  "alasim: Celik + Vanadyum (YENI)"),
+    (18, "diamond",         "Elmas",            59,  "vanilla elmas"),
+    (19, "titanium",        "Titanyum",         67,  "cevher: Titanyum"),
+    (20, "adamantite",      "Adamantit",        74,  "cevher: Adamantit (YENI)"),
+    (21, "lonsdaleit",      "Lonsdaleit",       82,  "sikistirilmis karbon: Elmas + Karbon Tozu"),
+    (22, "iridium",         "Iridyum",          90,  "cevher: Iridyum (YENI)"),
+    (23, "mithril",         "Mitril",           98,  "cevher: Mitril"),
+    (24, "osmium",          "Osmiyum",          107, "cevher: Osmiyum (YENI)"),
+    (25, "orichalcum",      "Orikalkum",        118, "cevher: Orikalkum"),
+    (26, "star_steel",      "Yildiz Celigi",    130, "alasim: Platin + Lonsdaleit + Iridyum (YENI)"),
+    (27, "platinum",        "Platin",           142, "cevher: Platin"),
 ]
+GEAR_N = len(GEAR)
+# 14 SAVAŞ KADEMESİ (mob/XP/bütçe/bölge — değişmedi). Kademe t iki gear adımı taşır (2t, 2t+1); referans oyuncu kademe BAŞI gear'ını (adım 2t) giyer, 2t+1 kademe-içi yükseltmedir.
+# id/TR: eski kademe adları (iç kimlik; tiers.csv/TierRegistry/komutlar bunlara bağlı).
+COMBAT_IDS = [("leather", "Deri"), ("tin", "Kalay"), ("copper", "Bakir"), ("bronze", "Bronz"), ("iron", "Demir"), ("steel", "Celik"), ("gold", "Altin"),
+              ("cobalt", "Kobalt"), ("diamond", "Elmas"), ("titanium", "Titanyum"), ("lonsdaleit", "Lonsdaleit"), ("mithril", "Mitril"),
+              ("orichalcum", "Orikalkum"), ("platinum", "Platin")]
+# Son kademe (13) istisna: ondan sonra gear yok, referans oyuncu tam platin takımını (adım 27) giyer; diğerleri kademe başı adımını.
+ARMOR = [(t, cid, ctr, GEAR[2 * t + (1 if t == len(COMBAT_IDS) - 1 else 0)][3], f"kademe {t}: gear adimlari {2 * t} ({GEAR[2 * t][1]}) ve {2 * t + 1} ({GEAR[2 * t + 1][1]})")
+         for t, (cid, ctr) in enumerate(COMBAT_IDS)]
 N = len(ARMOR)
-# alet/silah merdiveni: (idx_gucu, id)  odun/tas armor idx'te yok -> sahte idx
-TOOLS = [(0,"wood"),(1,"stone"),(2,"copper"),(4,"iron"),(6,"gold"),(7,"cobalt"),
-         (8,"diamond"),(10,"lonsdaleit"),(11,"mithril"),(12,"orichalcum"),(13,"platinum")]
+# alet/silah merdiveni: (gear ADIMI, id). Faz 13: her gear adımının aleti var (yalnız deri ve kalay yok: odun/taş adım 0/1'de). idx = ADIM (kazı kapıları adım birimiyle).
+TOOLS = [(0, "wood"), (1, "stone"), (2, "copper"), (3, "bronze"), (4, "lead"), (5, "iron"), (6, "gold"), (7, "brass"), (8, "steel"), (9, "silver"), (10, "nickel"),
+         (11, "chromium"), (12, "stainless_steel"), (13, "tungsten"), (14, "tungsten_carbide"), (15, "cobalt"), (16, "vanadium"), (17, "vanadium_steel"), (18, "diamond"),
+         (19, "titanium"), (20, "adamantite"), (21, "lonsdaleit"), (22, "iridium"), (23, "mithril"), (24, "osmium"), (25, "orichalcum"), (26, "star_steel"), (27, "platinum")]
 SLOT = {"helmet":0.15,"chestplate":0.40,"leggings":0.30,"boots":0.15}
 
 # ─── Hasar azaltma (ADR-003; sim.py --fit ile seçildi) ────────────────────────────────────────────────────────────
@@ -91,12 +118,16 @@ def ref_bonus(p): return REF_BONUS * min(1.0, p / REF_BONUS_RAMP)
 def ref_epf(p):   return max(0, min(REF_EPF_MAX, REF_EPF_STEP * (p - REF_EPF_FROM)))
 
 
-def pieces(p):
-    """(kask, göğüs, pantolon, bot). Paylar vanilla elmas oranı; her parça en az 1 zırh verir."""
-    chest = ARMOR[p][3]
+def pieces_of(chest):
+    """(kask, göğüs, pantolon, bot) bir göğüslük değerinden. Paylar vanilla elmas oranı; her parça en az 1 zırh verir."""
     total = chest / SLOT["chestplate"]
     return (max(1, round(total * SLOT["helmet"])), chest,
             max(1, round(total * SLOT["leggings"])), max(1, round(total * SLOT["boots"])))
+
+
+def pieces(p):
+    """Savaş kademesi p'nin referans takımı (kademe başı gear adımı)."""
+    return pieces_of(ARMOR[p][3])
 
 
 def set_armor(p): return sum(pieces(p))
@@ -146,28 +177,37 @@ def hits_to_kill(player, p, hp_base=MOB_BASE_HP, armor_base=MOB_BASE_ARMOR):
     return hp_base * mob_hp_mult(p) / damage_taken(player["attack"], armor)[0]
 
 
-# --- Kazi kapilari (docs/05 §7): blok -> gereken ALET idx'i (TOOLS tablosundaki idx) + sertlik ---
-# alet idx: odun0 tas1 bakir2 demir4 altin6 kobalt7 elmas8 lonsdaleit10 mitril11 orikalkum12 platin13
-# id, TR, min_alet_idx, taban_sertlik_carpani (None = vanilla sertligi korunur), bloklar (deepslate varyanti sertligi x1,5: vanilla orani)
-# Obsidyen/Antik Enkaz: docs/05 §7 tablosundaki 9,0 sertlik KALDIRILDI (Faz 6): vanilla 50/30 kritik yapi bloklaridir (portal, kitlesel
-# yikim); 9,0 elmas kazmayla 1 sn'den kisa surerdi. Kapi (alet idx 8) aynen duruyor, sertlik vanilla.
+# --- Kazi kapilari (docs/05 §7): blok -> gereken ALET ADIMI (TOOLS tablosundaki adim; Faz 13'te 28 adima gecti) + sertlik ---
+# Kural: cevherin kapisi ≈ kendi adiminin 2 alti (onceki iki malzemenin aleti); zincir kapanir: demir(5)→altin cevheri · altin aleti(6)→gumus · gumus(9)→krom · krom(11)→tungsten …
+# id, TR, min_alet_adimi, taban_sertlik_carpani (None = vanilla sertligi korunur), bloklar (deepslate varyanti sertligi x1,5: vanilla orani)
+# Obsidyen/Antik Enkaz: docs/05 §7 tablosundaki 9,0 sertlik KALDIRILDI (Faz 6): vanilla 50/30 kritik yapi bloklaridir; kapi elmas aletinde (adim 18), sertlik vanilla.
 ORES = [
     ("coal", "Komur", 0, 1.0, ("minecraft:coal_ore", "minecraft:deepslate_coal_ore")),
     ("tin", "Kalay", 1, 1.0, ("theoria:tin_ore", "theoria:deepslate_tin_ore")),
     ("copper", "Bakir", 1, 1.1, ("minecraft:copper_ore", "minecraft:deepslate_copper_ore")),
+    ("lead", "Kursun", 2, 1.15, ("theoria:lead_ore", "theoria:deepslate_lead_ore")),
     ("iron", "Demir", 2, 1.2, ("minecraft:iron_ore", "minecraft:deepslate_iron_ore")),
     ("redstone", "Kirmizitas", 2, 1.2, ("minecraft:redstone_ore", "minecraft:deepslate_redstone_ore")),
     ("lapis", "Lapis", 2, 1.2, ("minecraft:lapis_ore", "minecraft:deepslate_lapis_ore")),
-    ("gold", "Altin", 4, 1.3, ("minecraft:gold_ore", "minecraft:deepslate_gold_ore")),
-    ("cobalt", "Kobalt", 4, 1.5, ("theoria:deepslate_cobalt_ore",)),
-    ("diamond", "Elmas", 7, 1.8, ("minecraft:diamond_ore", "minecraft:deepslate_diamond_ore")),
-    ("obsidian", "Obsidyen", 8, None, ("minecraft:obsidian",)),
-    ("ancient_debris", "Antik Enkaz", 8, None, ("minecraft:ancient_debris",)),
-    ("titanium", "Titanyum", 8, 2.2, ("theoria:titanium_ore",)),
-    ("lonsdaleit", "Lonsdaleit", 8, 2.6, ("theoria:lonsdaleit_ore",)),
-    ("mithril", "Mitril", 10, 3.2, ("theoria:deepslate_mithril_ore",)),
-    ("orichalcum", "Orikalkum", 11, 3.8, ("theoria:orichalcum_ore",)),
-    ("platinum", "Platin", 12, 4.5, ("theoria:deepslate_platinum_ore",)),
+    ("zinc", "Cinko", 3, 1.2, ("theoria:zinc_ore", "theoria:deepslate_zinc_ore")),
+    ("gold", "Altin", 5, 1.3, ("minecraft:gold_ore", "minecraft:deepslate_gold_ore")),
+    ("silver", "Gumus", 6, 1.35, ("theoria:silver_ore", "theoria:deepslate_silver_ore")),
+    ("nickel", "Nikel", 8, 1.4, ("theoria:nickel_ore", "theoria:deepslate_nickel_ore")),
+    ("chromium", "Krom", 9, 1.45, ("theoria:chromium_ore", "theoria:deepslate_chromium_ore")),
+    ("tungsten", "Tungsten", 11, 1.5, ("theoria:tungsten_ore", "theoria:deepslate_tungsten_ore")),
+    ("cobalt", "Kobalt", 13, 1.55, ("theoria:deepslate_cobalt_ore",)),
+    ("vanadium", "Vanadyum", 14, 1.6, ("theoria:deepslate_vanadium_ore",)),
+    ("diamond", "Elmas", 15, 1.8, ("minecraft:diamond_ore", "minecraft:deepslate_diamond_ore")),
+    ("obsidian", "Obsidyen", 18, None, ("minecraft:obsidian",)),
+    ("ancient_debris", "Antik Enkaz", 18, None, ("minecraft:ancient_debris",)),
+    ("titanium", "Titanyum", 18, 2.2, ("theoria:titanium_ore",)),
+    ("adamantite", "Adamantit", 18, 2.4, ("theoria:deepslate_adamantite_ore",)),
+    ("lonsdaleit", "Lonsdaleit", 19, 2.6, ("theoria:lonsdaleit_ore",)),
+    ("iridium", "Iridyum", 20, 2.9, ("theoria:iridium_ore",)),
+    ("mithril", "Mitril", 21, 3.2, ("theoria:deepslate_mithril_ore",)),
+    ("osmium", "Osmiyum", 22, 3.5, ("theoria:deepslate_osmium_ore",)),
+    ("orichalcum", "Orikalkum", 23, 3.8, ("theoria:orichalcum_ore",)),
+    ("platinum", "Platin", 25, 4.5, ("theoria:deepslate_platinum_ore",)),
 ]
 DEEPSLATE_HARDNESS = 1.5   # vanilla: deepslate cevheri 4,5 = tas cevheri 3,0 x 1,5
 def tool_speed(idx): return round(2.0 * 1.28 ** idx, 1)   # kazi hizi (vanilla odun 2, elmas 8)
@@ -179,15 +219,30 @@ TOOL_KINDS = [  # tur, hasar orani, vurus hizi/sn (None = mizragin profilinden)
     ("sword", 1.00, 1.6), ("axe", 1.50, 1.0), ("pickaxe", 0.65, 1.2), ("shovel", 0.75, 1.0), ("hoe", 0.25, 2.0), ("spear", 0.60, None),
 ]
 # Mizrak profili (Item.Properties#spear parametreleri; vanilla degerleri): ilk deger saldiri suresi (sn) -> hiz = 1/sure.
-# Yeni kademeler en yakin vanilla profilinin degerini kullanir (kobalt = demir, lonsdaleit = elmas, ust kademeler = netherit seviyesi).
-SPEAR = {
+# Faz 13: 28 adimin her birine en yakin vanilla profili atanir (adim: 0 odun · 1 tas · 2-4 bakir · 6 altin · 5,7-17 demir · 18-21 elmas · 22+ netherit seviyesi).
+SPEAR_PROFILES = {
     "wood": (0.65, 0.70, 0.75, 5.0, 14.0, 10.0, 5.1, 15.0, 4.6), "stone": (0.75, 0.82, 0.70, 4.5, 13.0, 9.0, 5.1, 13.75, 4.6),
     "copper": (0.85, 0.82, 0.65, 4.0, 12.0, 8.25, 5.1, 12.5, 4.6), "iron": (0.95, 0.95, 0.60, 2.5, 11.0, 6.75, 5.1, 11.25, 4.6),
-    "gold": (0.95, 0.70, 0.70, 3.5, 13.0, 8.5, 5.1, 13.75, 4.6), "cobalt": (0.95, 0.95, 0.60, 2.5, 11.0, 6.75, 5.1, 11.25, 4.6),
-    "diamond": (1.05, 1.075, 0.50, 3.0, 10.0, 6.5, 5.1, 10.0, 4.6), "lonsdaleit": (1.05, 1.075, 0.50, 3.0, 10.0, 6.5, 5.1, 10.0, 4.6),
-    "mithril": (1.15, 1.20, 0.40, 2.5, 9.0, 5.5, 5.1, 8.75, 4.6), "orichalcum": (1.15, 1.20, 0.40, 2.5, 9.0, 5.5, 5.1, 8.75, 4.6),
-    "platinum": (1.15, 1.20, 0.40, 2.5, 9.0, 5.5, 5.1, 8.75, 4.6),
+    "gold": (0.95, 0.70, 0.70, 3.5, 13.0, 8.5, 5.1, 13.75, 4.6), "diamond": (1.05, 1.075, 0.50, 3.0, 10.0, 6.5, 5.1, 10.0, 4.6),
+    "netherite": (1.15, 1.20, 0.40, 2.5, 9.0, 5.5, 5.1, 8.75, 4.6),
 }
+
+
+def spear_profile_of(step):
+    return "wood" if step == 0 else "stone" if step == 1 else "copper" if step <= 4 else "gold" if step == 6 else "iron" if step <= 17 else "diamond" if step <= 21 else "netherite"
+
+
+SPEAR = {tid: SPEAR_PROFILES[spear_profile_of(step)] for step, tid in TOOLS}
+
+
+# Faz 13 — Theoria örsleri (generator/gear_products.py → gear.json `break_chance` → SturdyAnvil). Vanilla örs her kullanımda %12 ile bir aşama çatlar (3 aşama ≈ 25 kullanım).
+# Bizim örsün tek aşaması var; kırılma ihtimali gear adımıyla üstel azalır: adım 0 ≈ 25 kullanım, her adım ≈ %18 daha uzun ömür, adım 27'de pratikte kırılmaz.
+ANVIL_BREAK_BASE = 0.04      # adım 0 (≈ vanilla ömrü: 1/0,04 = 25 kullanım)
+ANVIL_BREAK_DECAY = 0.85     # her gear adımında çarpan
+
+
+def anvil_break_chance(step):
+    return round(ANVIL_BREAK_BASE * ANVIL_BREAK_DECAY ** step, 6)
 
 
 def tool_damage(idx, ratio): return max(1.0, round(ratio * sword(idx), 1))   # toplam saldiri hasari (oyuncunun taban 1'i dahil)
@@ -198,9 +253,25 @@ ORES_FIELDS = "ore,tr,tool_idx,tool,hardness,blocks".split(",")
 
 
 def tool_rows():
-    return [dict(tool=tid, idx=idx, kind=kind, damage=tool_damage(idx, ratio), speed=tool_speed_attack(tid, speed),
-                 durability=tdur(idx), mining_speed=tool_speed(idx) if kind in ("pickaxe", "axe", "shovel", "hoe") else "")
-            for idx, tid in TOOLS for kind, ratio, speed in TOOL_KINDS]
+    """idx = gear ADIMI; sayilar kesirli kademe p = adim/2 ile (cift adim = eski tam kademe)."""
+    return [dict(tool=tid, idx=step, kind=kind, damage=tool_damage(step / 2, ratio), speed=tool_speed_attack(tid, speed),
+                 durability=tdur(step / 2), mining_speed=tool_speed(step / 2) if kind in ("pickaxe", "axe", "shovel", "hoe") else "")
+            for step, tid in TOOLS for kind, ratio, speed in TOOL_KINDS]
+
+
+def gear_tough(step): return min(10, max(0, step - 16))   # eski kural 2·(kademe−8), adim biriminde: elmas (18) 2, platin 10 (tavan)
+
+
+GEAR_FIELDS = "step,id,tr,tier,helm,chest,legs,boots,total,tough,adur,sword,tdur,src".split(",")
+
+
+def gear_rows():
+    out = []
+    for step, gid, tr, chest, src in GEAR:
+        h, c, l, b = pieces_of(chest)
+        out.append(dict(step=step, id=gid, tr=tr, tier=step // 2, helm=h, chest=c, legs=l, boots=b, total=h + c + l + b, tough=gear_tough(step),
+                        adur=adur(step / 2), sword=sword(step / 2), tdur=tdur(step / 2), src=src))
+    return out
 
 
 def ore_rows():
@@ -286,6 +357,7 @@ def tier_json(r):
 
 def outputs():
     files = {TIERS_CSV: render(FIELDS, rows()),
+             GEAR_CSV: render(GEAR_FIELDS, gear_rows()),
              TOOLS_CSV: render(TOOLS_FIELDS, tool_rows()),
              ORES_CSV: render(ORES_FIELDS, ore_rows()),
              COMBAT_CSV: render(["key", "value", "note"], [dict(key=k, value=v, note=n) for k, v, n in COMBAT]),
@@ -324,6 +396,11 @@ def main(argv):
         print("| alet | idx | " + " | ".join(k for k, _, _ in TOOL_KINDS) + " | dayaniklilik | kazi hizi |")
         for idx, tid in TOOLS:
             print(f"| {tid} | {idx} | " + " | ".join(f"{tool_damage(idx, r)} @{tool_speed_attack(tid, sp)}" for _, r, sp in TOOL_KINDS) + f" | {tdur(idx)} | {tool_speed(idx)} |")
+    if "--gear" in argv:
+        print("| adim | Malzeme | Kademe | Kask | Gogus | Pantolon | Bot | Takim | Sertlik | Zirh dayan. | Kilic | Alet dayan. | Kaynak |")
+        print("|--:|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|")
+        for r in gear_rows():
+            print(f"| {r['step']} | {r['tr']} | {r['tier']} | {r['helm']} | {r['chest']} | {r['legs']} | {r['boots']} | {r['total']} | {r['tough']} | {r['adur']} | {r['sword']} | {r['tdur']} | {r['src']} |")
     if "--xp" in argv:
         for L in (2,3,5,10,20,30,50,100,200,300,500,1000,2500,5000,9999): print(f"| {L} | {xp_total(L):,} | {4*(L-1):,} |")
     if "--md" in argv:

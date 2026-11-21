@@ -166,6 +166,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_lead",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Reed Serpent",
@@ -224,6 +231,13 @@
           "chance": 0.12,
           "min": 1,
           "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_zinc",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
           "looting": true
         }
       ],
@@ -365,6 +379,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_silver",
+          "chance": 0.35,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Steel Wolf",
@@ -478,6 +499,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_zinc",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Thorn Boar",
@@ -535,6 +563,13 @@
           "chance": 0.25,
           "min": 1,
           "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_nickel",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2,
           "looting": true
         }
       ],
@@ -594,6 +629,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_chromium",
+          "chance": 0.35,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Cave Crawler",
@@ -651,6 +693,13 @@
           "chance": 0.25,
           "min": 1,
           "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_chromium",
+          "chance": 0.25,
+          "min": 1,
+          "max": 2,
           "looting": true
         }
       ],
@@ -774,6 +823,13 @@
           "chance": 0.12,
           "min": 1,
           "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_vanadium",
+          "chance": 0.35,
+          "min": 1,
+          "max": 2,
           "looting": true
         }
       ],
@@ -1085,6 +1141,13 @@
           "min": 6,
           "max": 10,
           "looting": false
+        },
+        {
+          "item": "theoria:raw_vanadium",
+          "chance": 1.0,
+          "min": 4,
+          "max": 6,
+          "looting": false
         }
       ],
       "en": "Storm Drake",
@@ -1327,6 +1390,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_tungsten",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Frost Stalker",
@@ -1452,6 +1522,13 @@
           "chance": 0.5,
           "min": 1,
           "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_vanadium",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
           "looting": true
         }
       ],
@@ -1634,6 +1711,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_adamantite",
+          "chance": 0.2,
+          "min": 1,
+          "max": 1,
+          "looting": true
         }
       ],
       "en": "Night Runner",
@@ -1752,6 +1836,13 @@
           "min": 1,
           "max": 1,
           "looting": false
+        },
+        {
+          "item": "theoria:raw_adamantite",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Stone Guardian",
@@ -1818,6 +1909,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_iridium",
+          "chance": 0.25,
+          "min": 1,
+          "max": 1,
+          "looting": true
         }
       ],
       "en": "Rune Caster",
@@ -1877,6 +1975,13 @@
           "min": 1,
           "max": 1,
           "looting": true
+        },
+        {
+          "item": "theoria:raw_iridium",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
+          "looting": true
         }
       ],
       "en": "Ancient Sentry",
@@ -1932,6 +2037,13 @@
           "min": 1,
           "max": 1,
           "looting": false
+        },
+        {
+          "item": "theoria:raw_osmium",
+          "chance": 0.25,
+          "min": 1,
+          "max": 1,
+          "looting": true
         }
       ],
       "en": "Orichalcum Warden",
@@ -1982,6 +2094,13 @@
           "chance": 0.25,
           "min": 1,
           "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_osmium",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
           "looting": true
         }
       ],
@@ -2117,6 +2236,20 @@
           "chance": 1.0,
           "min": 6,
           "max": 10,
+          "looting": false
+        },
+        {
+          "item": "theoria:raw_osmium",
+          "chance": 1.0,
+          "min": 4,
+          "max": 6,
+          "looting": false
+        },
+        {
+          "item": "theoria:raw_iridium",
+          "chance": 1.0,
+          "min": 4,
+          "max": 6,
           "looting": false
         }
       ],

@@ -48,6 +48,7 @@ public final class DevGameTests {
         MobTests.register(DevGameTests::add); // Faz 8: species, spawn rules, zone tiers, drops, bosses
         ClimateProbe.register(DevGameTests::add); // Faz 9b: real-climate sampling for generator/biomes.py --share (measurement, not an assertion)
         WorldTests.register(DevGameTests::add); // Faz 9b: biomes, ore placement tags, structures, Haven generation + spawn gate, chest loot
+        EssentialsTests.register(DevGameTests::add); // Faz 13: /sethome /home /back /tpa
         StatsTests.register(DevGameTests::add); // Faz 10: lifetime XP + level, point rules, each stat's effect one by one, respec orb
         CuriosTests.register(DevGameTests::add); // Faz 11: cosmetic attachment, Curios Max menu (slots, views, item moves), the open redirect
         RelicTests.register(DevGameTests::add); // Faz 12: every relic worn through the real code (RelicProbe), real damage events, the tick schedule, all 25 at once, loot modifiers on the real tables

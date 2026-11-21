@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "bottom": "theoria:block/orichalcum_door_bottom",
+    "top": "theoria:block/orichalcum_door_top"
+  }
+}

@@ -4,7 +4,7 @@
 Ekranı yakalamak yasak (CLAUDE.md); Curios Max'in ve kozmetik görünümün nasıl göründüğü kullanıcı onayıdır. Bu araç kaynakta ve veride görülebilecek,
 oyun açmadan yakalanabilecek hataları keser (oyun içi karşılığı: `/theoria test curios|cosmetics`, GameTest `curios_*` / `cosmetics_*`, `runDevClient -PdevClient=curios`):
   1. Slot verisi: data/curios_slots.csv geçerli (yalnız Curios ön ayar türleri, tekrar yok), toplam >= 30 (Faz 11 DoD), üretilen JSON'lar güncel (generator/curios.py --check).
-  2. Derleme bağı: Curios, üçüncü taraf modlar arasında DERLEMEYE giren TEK mod (CLAUDE.md istisnası); başka compileOnly/implementation/api yok; sürüm kimliği
+  2. Derleme bağı: Curios ve JEI (Faz 13) — üçüncü taraf modlar arasında DERLEMEYE giren İKİ mod (CLAUDE.md istisnaları), ikisi de yalnız compileOnly; başka compileOnly/implementation/api yok; sürüm kimliği
      paketin curios.pw.toml'uyla aynı; neoforge.mods.toml'da zorunlu bağımlılık var ve paketteki sürümü kapsıyor; mixin yok.
   3. Katman sınırı: `top.theillusivec4` yalnızca dev.theoria.curios içinde (+ devtest). dev.theoria.cosmetics Curios'tan bağımsız.
   4. Render kuralı: cosmetics ve curios paketlerinde doğrudan GL / LWJGL / RenderSystem yok; kozmetik görünüm TEK AvatarRenderStateModifier ile (kendi katmanımız yok).
@@ -76,8 +76,9 @@ def check_slots(break_it):
 def check_dependency(break_it):
     gradle = read(MOD / "build.gradle")
     if break_it:
-        gradle += '\ncompileOnly("maven.modrinth:jei:abc123")\n'
+        gradle += '\ncompileOnly("maven.modrinth:jade:abc123")\n'   # istisna listesinde olmayan mod
     curios_id = None
+    jei_id = None
     for line in gradle.splitlines():
         code = line.split("//")[0].strip()
         m = re.match(r'(compileOnly|implementation|api|runtimeOnly)\b', code)
@@ -86,10 +87,20 @@ def check_dependency(break_it):
                 if m.group(1) not in ("compileOnly",):
                     err(f"build.gradle: Curios yalnızca compileOnly (+ localRuntime) olabilir: {code!r}")
                 curios_id = re.search(r"curios:(\w+)", code).group(1)
+            elif "maven.modrinth:jei:" in code:   # Faz 13 istisnası: JEI bilgi sayfaları (dev.theoria.jei); çalışma bağımlılığı değil
+                if m.group(1) != "compileOnly":
+                    err(f"build.gradle: JEI yalnızca compileOnly olabilir: {code!r}")
+                jei_id = re.search(r"jei:(\w+)", code).group(1)
             else:
-                err(f"build.gradle: Curios dışında üçüncü taraf modun derleme/çalışma bağımlılığı yasak (CLAUDE.md): {code!r}")
+                err(f"build.gradle: Curios ve JEI dışında üçüncü taraf modun derleme/çalışma bağımlılığı yasak (CLAUDE.md): {code!r}")
     if curios_id is None:
         err("build.gradle: Curios compileOnly bağımlılığı yok")
+    if jei_id is None:
+        err("build.gradle: JEI compileOnly bağımlılığı yok (Faz 13: dev.theoria.jei eklentisi derlenemez)")
+    else:
+        jei_pw = tomllib.loads(read(ROOT / "pack/packwiz/mods/jei.pw.toml"))["update"]["modrinth"]["version"]
+        if jei_id != jei_pw:
+            err(f"build.gradle'daki JEI sürüm kimliği ({jei_id}) paketinkiyle ({jei_pw}) aynı değil")
     pw = tomllib.loads(read(ROOT / "pack/packwiz/mods/curios.pw.toml"))
     pack_id = pw["update"]["modrinth"]["version"]
     if curios_id and curios_id != pack_id:
@@ -122,7 +133,7 @@ def check_dependency(break_it):
         err("neoforge.mods.toml: [[mixins]] bloğu var — Faz 11 mixin'siz (ADR-002 c, ADR-007)")
     if "srcDir('src/generated/curios')" not in gradle and "srcDir(\"src/generated/curios\")" not in gradle:
         err("build.gradle: src/generated/curios kaynak klasörü eklenmemiş (slot JSON'ları jar'a girmez)")
-    notes.append(f"derleme bağı: yalnız Curios (compileOnly + localRuntime, sürüm kimliği paketle aynı), zorunlu bağımlılık, mixin yok")
+    notes.append("derleme bağı: yalnız Curios (compileOnly + localRuntime) ve JEI (compileOnly), sürüm kimlikleri paketle aynı; Curios zorunlu bağımlılık, mixin yok")
 
 
 def check_layers(sources):
@@ -134,7 +145,10 @@ def check_layers(sources):
         if name.startswith(("curios/", "cosmetics/")):
             for m in re.finditer(r"^import\s+((?:org\.lwjgl|com\.mojang\.blaze3d\.opengl)[\w.]*|[\w.]*\bGL\d*\w*);|\bRenderSystem\b|\bGL11\b", text, re.M):
                 err(f"{name}: doğrudan GL/LWJGL/RenderSystem kullanımı (CLAUDE.md render kuralı): {m.group(0)!r}")
-    notes.append("katman sınırı: Curios yalnızca curios paketinde; cosmetics bağımsız; doğrudan GL yok")
+        for m in re.finditer(r"^import\s+(mezz\.jei[\w.]*);", text, re.M):
+            if not name.startswith(("jei/", "devtest/")):
+                err(f"{name}: JEI sınıfı içe aktarılıyor ({m.group(1)}) — yalnızca dev.theoria.jei JEI'a dokunabilir (CLAUDE.md istisnası)")
+    notes.append("katman sınırı: Curios yalnızca curios paketinde, JEI yalnızca jei paketinde; cosmetics bağımsız; doğrudan GL yok")
 
 
 def check_render_and_screen(sources):

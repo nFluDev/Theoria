@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "theoria:block/bronze_block",
+    "top": "theoria:block/bronze_block",
+    "side": "theoria:block/bronze_block"
+  }
+}

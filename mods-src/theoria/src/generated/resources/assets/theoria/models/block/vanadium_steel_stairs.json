@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "theoria:block/vanadium_steel_block",
+    "top": "theoria:block/vanadium_steel_block",
+    "side": "theoria:block/vanadium_steel_block"
+  }
+}

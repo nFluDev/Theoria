@@ -1,0 +1,28 @@
+{
+  "values": [
+    "theoria:tin_trapdoor",
+    "theoria:bronze_trapdoor",
+    "theoria:lead_trapdoor",
+    "theoria:zinc_trapdoor",
+    "theoria:brass_trapdoor",
+    "theoria:steel_trapdoor",
+    "theoria:silver_trapdoor",
+    "theoria:nickel_trapdoor",
+    "theoria:chromium_trapdoor",
+    "theoria:stainless_steel_trapdoor",
+    "theoria:tungsten_trapdoor",
+    "theoria:tungsten_carbide_trapdoor",
+    "theoria:cobalt_trapdoor",
+    "theoria:vanadium_trapdoor",
+    "theoria:vanadium_steel_trapdoor",
+    "theoria:titanium_trapdoor",
+    "theoria:adamantite_trapdoor",
+    "theoria:lonsdaleit_trapdoor",
+    "theoria:iridium_trapdoor",
+    "theoria:mithril_trapdoor",
+    "theoria:osmium_trapdoor",
+    "theoria:orichalcum_trapdoor",
+    "theoria:star_steel_trapdoor",
+    "theoria:platinum_trapdoor"
+  ]
+}

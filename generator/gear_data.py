@@ -5,13 +5,14 @@ Yollar `mods-src/theoria/src/generated/resources/` köküne göredir. Formatlar 
 """
 import gear_assets as A
 import gear_model as G
+import gear_products as P
 
 dumps = A.dumps
 STICK = "minecraft:stick"
 # vanilla araç seviyesi (needs_*_tool) → bizim alet idx'imizin karşıladığı: odun 0 hiçbiri · taş/bakır taş · demir/altın/kobalt demir · elmas+ elmas
 VANILLA_LEVEL_TAGS = ["minecraft:needs_stone_tool", "minecraft:needs_iron_tool", "minecraft:needs_diamond_tool"]
 VANILLA_TOOL_TAGS = {0: "minecraft:incorrect_for_wooden_tool", 1: "minecraft:incorrect_for_stone_tool", 2: "minecraft:incorrect_for_copper_tool",
-                     4: "minecraft:incorrect_for_iron_tool", 6: "minecraft:incorrect_for_gold_tool", 8: "minecraft:incorrect_for_diamond_tool"}
+                     5: "minecraft:incorrect_for_iron_tool", 6: "minecraft:incorrect_for_gold_tool", 18: "minecraft:incorrect_for_diamond_tool"}   # alet ADIMI → vanilla tag
 
 
 # vanilla tarif ilerlemelerinin klasörü (data/minecraft/advancement/recipes/<klasör>/): kask/göğüs/pantolon/bot/at ve denizci zırhı/kılıç/mızrak = combat; kazma/balta/kürek/çapa = tools
@@ -19,9 +20,14 @@ ADVANCEMENT_DIR = {**{k: "combat" for k in ("helmet", "chestplate", "leggings", 
                    **{k: "tools" for k in ("axe", "pickaxe", "shovel", "hoe")}}
 
 
-def vanilla_level(idx):
-    """Alet idx'inin vanilla needs_* tag'lerinden kaçını karşıladığı (0 hiçbiri, 1 taş, 2 demir, 3 elmas)."""
-    return 0 if idx < 1 else 1 if idx < 4 else 2 if idx < 8 else 3
+def _material_step(m):
+    """Malzemenin gear adımı (zırhlı: gear_steps.csv; yalnız aletli: tools.csv; yalnız hammadde — çinko: ilk eşiğin altı, taş seviyesi)."""
+    return P.material_step(m)
+
+
+def vanilla_level(step):
+    """Alet ADIMININ vanilla needs_* tag'lerinden kaçını karşıladığı (0 hiçbiri, 1 taş, 2 demir, 3 elmas). Adım 0 odun · 1-4 taş/bakır/bronz/kurşun · 5-17 demir…kobalt/vanadyum çeliği · 18+ elmas."""
+    return 0 if step < 1 else 1 if step < 5 else 2 if step < 18 else 3
 
 
 def tag(values, replace=False, remove=None):
@@ -64,6 +70,7 @@ def recipes(model):
         ing = m["ingredient"]
         out[f"{base}{name}.json"] = shaped(["###", "###", "###"], {"#": ing}, f"theoria:{name}", category="building")
         out[f"{base}{ing.split(':')[1]}_from_{name}.json"] = shapeless([f"theoria:{name}"], ing, 9, group=ing.split(":")[1])
+    out.update(P.recipes(model, base))   # Faz 13: yarım blok / merdiven / kapı / tuzak kapısı
     for o, name, deep in G.ore_blocks(model):
         result = _smelts_to(model, o)
         group = result.split(":")[1]
@@ -115,6 +122,7 @@ def loot_tables(model):
         out[f"{base}blocks/{name}.json"] = dumps({
             "type": "minecraft:block", "random_sequence": f"theoria:blocks/{name}",
             "pools": [{"rolls": 1, "condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "name": f"theoria:{name}"}]}]})
+    out.update(P.loot_tables(model, base))
     for d in model["drops"]:
         out[f"{base}entities/drop_{d['entity']}_{d['item'].split(':')[1]}.json"] = dumps({
             "type": "minecraft:entity",
@@ -162,11 +170,13 @@ def block_tags(model):
     ores = G.ore_blocks(model)
     storage = G.storage_blocks(model)
     # Kataliz Ocağı (Faz 7b, generator/catalysts.py) aynı vanilla tag dosyasını paylaşamaz (tek dosya yolu) → buraya elle eklenir.
-    out["data/minecraft/tags/block/mineable/pickaxe.json"] = tag([f"theoria:{n}" for _, n, _ in ores] + [f"theoria:{n}" for _, n in storage] + ["theoria:catalyst_forge"])
+    products = P.product_list(model)
+    out["data/minecraft/tags/block/mineable/pickaxe.json"] = tag([f"theoria:{n}" for _, n, _ in ores] + [f"theoria:{n}" for _, n in storage] + [f"theoria:{n}" for _, _, n, _ in products] + ["theoria:catalyst_forge"])
     # Depolama blokları vanilla needs_* seviyesine, külçenin kademesine göre girer. Kırmızıtaş cevheri vanilla'da needs_iron_tool'dadır;
     # bizde bakır alet yeter (gate/2) → o tag'den ÇIKARILIR (`remove`), yoksa bakır kazma "yanlış alet" sayılırdı.
     for level, vanilla in ((1, "needs_stone_tool"), (2, "needs_iron_tool"), (3, "needs_diamond_tool")):
-        names = [f"theoria:{n}" for m, n in storage if vanilla_level(int(m["tier"]["idx"])) == level]
+        names = [f"theoria:{n}" for m, n in storage if vanilla_level(_material_step(m)) == level]
+        names += [f"theoria:{n}" for m, _, n, _ in products if vanilla_level(_material_step(m)) == level]
         remove = ["minecraft:redstone_ore", "minecraft:deepslate_redstone_ore"] if vanilla == "needs_iron_tool" else None
         if names or remove:
             out[f"data/minecraft/tags/block/{vanilla}.json"] = tag(names, remove=remove)
@@ -178,6 +188,7 @@ def block_tags(model):
     for m, name in storage:
         out[f"data/c/tags/block/storage_blocks/{m['id']}.json"] = tag([f"theoria:{name}"])
     out["data/c/tags/block/storage_blocks.json"] = tag([f"#c:storage_blocks/{m['id']}" for m, _ in storage])
+    out.update(P.block_tags(model))
     return out
 
 
@@ -247,6 +258,29 @@ def worldgen(model):
         out[f"data/theoria/neoforge/biome_modifier/ore_{o['id']}.json"] = dumps({
             "type": "neoforge:add_features", "biomes": f"#theoria:has_ore/{o['id']}", "features": f"theoria:ore_{o['id']}", "step": "underground_ores"})
         out.update(wild_worldgen(o, targets))
+    out.update(vanilla_gold_worldgen())
+    return out
+
+
+def vanilla_gold_worldgen():
+    """Faz 13: vanilla altın damarlarını kaldır, seyrek + ev biyomu damarlarını ekle (data/worldgen.json `gold`). Bloklar vanilla (minecraft:gold_ore)."""
+    import json as _json
+    gold = _json.loads((G.DATA / "worldgen.json").read_text(encoding="utf-8"))["gold"]
+    targets = [{"state": "minecraft:gold_ore", "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"}},
+               {"state": "minecraft:deepslate_gold_ore", "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"}}]
+    out = {"data/theoria/neoforge/biome_modifier/remove_vanilla_gold.json": dumps({
+        "type": "neoforge:remove_features", "biomes": "#minecraft:is_overworld", "features": ["minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_gold_extra"], "steps": "underground_ores"})}
+    for key, tag_name in (("sparse", "#minecraft:is_overworld"), ("home", "#theoria:has_ore/gold")):
+        g = gold[key]
+        cid = "ore_gold" if key == "home" else "ore_gold_wild"   # adlandırma diğer cevherlerle aynı: ev damarı ore_<id>, yabani ore_<id>_wild (WorldChecks)
+        placement = [{"type": "minecraft:rarity_filter", "chance": int(g["rarity"])}] if "rarity" in g else [{"type": "minecraft:count", "count": int(g["count"])}]
+        placement += [{"type": "minecraft:in_square"},
+                      {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": int(g["min_y"])}, "max_inclusive": {"absolute": int(g["max_y"])}}},
+                      {"type": "minecraft:biome"}]
+        out[f"data/theoria/worldgen/feature/{cid}.json"] = dumps({"type": "minecraft:ore", "size": int(g["size"]), "discard_chance_on_air_exposure": 0.0, "targets": targets})
+        out[f"data/theoria/worldgen/placed_feature/{cid}.json"] = dumps({"feature": f"theoria:{cid}", "placement": placement})
+        out[f"data/theoria/neoforge/biome_modifier/{cid}.json"] = dumps({"type": "neoforge:add_features", "biomes": tag_name, "features": f"theoria:{cid}", "step": "underground_ores"})
+    out["data/theoria/tags/worldgen/biome/has_ore/gold.json"] = dumps({"replace": False, "values": [b if b.startswith("#") or ":" in b else f"theoria:{b}" for b in gold["home"]["biomes"]]})
     return out
 
 

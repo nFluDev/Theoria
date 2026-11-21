@@ -21,7 +21,7 @@ Dil: dokümanlar ve oyun içi metin Türkçe + İngilizce lang dosyası; kod yor
 
 ## Mühendislik kuralları (LucidRem derslerinden — bkz. docs/02-teknik-temel.md §7)
 - **Render:** yalnızca Mojang'ın `GuiGraphics` / render-pipeline soyutlamasını kullan. Doğrudan OpenGL çağrısı ve özel GLSL/pipeline YOK. Shader desteği **Vitrail Shaders** (Vulkan-yerli) ile gelir; biz shader yazmayız ama içeriğimiz vanilla render tipleriyle çizilir ki shader paketleri (Complementary Reimagined) onu da işlesin. Iris Vulkan'da çalışmıyor ve kullanılmaz; OpenGL yedeği yok (D19) — görsel doğrulama yalnızca Vulkan'da.
-- **Üçüncü taraf mod API'sine derleme yapma** (Relics dersi): Curios dışında hiçbir moda `compileOnly` bile bağlanma; entegrasyon gerekiyorsa tag/JSON/komut düzeyinde yap.
+- **Üçüncü taraf mod API'sine derleme yapma** (Relics dersi): **Curios** (ADR-007) ve **JEI** (Faz 13, kullanıcı kararı: her özel eşyanın JEI bilgi sayfası) dışında hiçbir moda `compileOnly` bile bağlanma; JEI yalnızca `dev.theoria.jei` paketinde, yalnızca `compileOnly` (çalışma bağımlılığı değil — eklenti sınıfı JEI yokken yüklenmez); `tools/check_curios.py` ikisini de denetler. Başka entegrasyon gerekiyorsa tag/JSON/komut düzeyinde yap.
 - **Ekranlar oyunu durdurmamalı** (`isPauseScreen() == false`) — yoksa tek oyunculuda sunucu paket işlemez, animasyonlar donar.
 - **Her sayı tek kaynaktan gelir:** `data/balance/tiers.csv` ← `tools/balance/tiers.py`. Koda sihirli sayı gömme.
 - **İçerik veri-güdümlü** (JSON/data component); Java yalnızca mekanik için. Yeni kademe eklemek = veri satırı eklemek olmalı.

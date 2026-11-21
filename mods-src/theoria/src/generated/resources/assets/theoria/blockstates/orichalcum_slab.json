@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/orichalcum_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/orichalcum_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/orichalcum_block"
+    }
+  }
+}

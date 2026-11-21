@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:tungsten_carbide_block"
+  ],
+  "result": {
+    "id": "theoria:tungsten_carbide_ingot",
+    "count": 9
+  },
+  "group": "tungsten_carbide_ingot"
+}

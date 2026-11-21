@@ -10,6 +10,7 @@ import dev.theoria.core.check.CoreChecks;
 import dev.theoria.core.command.TheoriaCommand;
 import dev.theoria.cosmetics.CosmeticsModule;
 import dev.theoria.curios.CuriosModule;
+import dev.theoria.essentials.EssentialsModule;
 import dev.theoria.gear.GearModule;
 import dev.theoria.hud.HudModule;
 import dev.theoria.mobs.MobModule;
@@ -49,6 +50,7 @@ public final class Theoria {
         CosmeticsModule.init(); // Faz 11: the cosmetic armor attachment + look rule (/theoria test cosmetics); the drawing is client-only
         CuriosModule.init(); // Faz 11: Curios Max menu, open request + redirect from Curios' own menu (/theoria test curios); slot sizes are datapack JSON
         RelicModule.init(); // Faz 12: ~25 relics (data → Curios trinkets), worn-relic effects, loot bound by modifiers (/theoria test relic [id])
+        EssentialsModule.init(); // Faz 13: /sethome /home /delhome /homes /back /tpa… (no 26.3 mod has them; /theoria test essentials)
         WorldsModule.init(); // Faz 9b: world-generation self-checks (/theoria test worlds); the worldgen itself is data
         if (Boolean.getBoolean("theoria.dev")) bootDevTests(modBus);
     }

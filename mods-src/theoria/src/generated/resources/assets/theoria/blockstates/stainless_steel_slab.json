@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/stainless_steel_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/stainless_steel_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/stainless_steel_block"
+    }
+  }
+}

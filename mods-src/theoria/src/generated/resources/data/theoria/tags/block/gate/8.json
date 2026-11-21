@@ -1,8 +1,6 @@
 {
   "values": [
-    "minecraft:obsidian",
-    "minecraft:ancient_debris",
-    "theoria:titanium_ore",
-    "theoria:lonsdaleit_ore"
+    "theoria:nickel_ore",
+    "theoria:deepslate_nickel_ore"
   ]
 }

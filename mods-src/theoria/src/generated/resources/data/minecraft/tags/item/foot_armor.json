@@ -2,12 +2,26 @@
   "values": [
     "theoria:tin_boots",
     "theoria:bronze_boots",
+    "theoria:lead_boots",
+    "theoria:brass_boots",
     "theoria:steel_boots",
+    "theoria:silver_boots",
+    "theoria:nickel_boots",
+    "theoria:chromium_boots",
+    "theoria:stainless_steel_boots",
+    "theoria:tungsten_boots",
+    "theoria:tungsten_carbide_boots",
     "theoria:cobalt_boots",
+    "theoria:vanadium_boots",
+    "theoria:vanadium_steel_boots",
     "theoria:titanium_boots",
+    "theoria:adamantite_boots",
     "theoria:lonsdaleit_boots",
+    "theoria:iridium_boots",
     "theoria:mithril_boots",
+    "theoria:osmium_boots",
     "theoria:orichalcum_boots",
+    "theoria:star_steel_boots",
     "theoria:platinum_boots"
   ]
 }

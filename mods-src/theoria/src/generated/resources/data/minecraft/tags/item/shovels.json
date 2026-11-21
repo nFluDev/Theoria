@@ -1,9 +1,26 @@
 {
   "values": [
+    "theoria:bronze_shovel",
+    "theoria:lead_shovel",
+    "theoria:brass_shovel",
+    "theoria:steel_shovel",
+    "theoria:silver_shovel",
+    "theoria:nickel_shovel",
+    "theoria:chromium_shovel",
+    "theoria:stainless_steel_shovel",
+    "theoria:tungsten_shovel",
+    "theoria:tungsten_carbide_shovel",
     "theoria:cobalt_shovel",
+    "theoria:vanadium_shovel",
+    "theoria:vanadium_steel_shovel",
+    "theoria:titanium_shovel",
+    "theoria:adamantite_shovel",
     "theoria:lonsdaleit_shovel",
+    "theoria:iridium_shovel",
     "theoria:mithril_shovel",
+    "theoria:osmium_shovel",
     "theoria:orichalcum_shovel",
+    "theoria:star_steel_shovel",
     "theoria:platinum_shovel"
   ]
 }

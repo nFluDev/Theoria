@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "theoria:block/titanium_block",
+    "top": "theoria:block/titanium_block",
+    "side": "theoria:block/titanium_block"
+  }
+}

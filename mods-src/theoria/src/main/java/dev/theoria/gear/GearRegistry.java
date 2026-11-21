@@ -18,6 +18,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,9 +27,15 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -121,17 +128,41 @@ public final class GearRegistry {
     private static void registerBlock(GearData.Block b) {
         boolean deepslate = b.id().startsWith("deepslate_");
         DeferredBlock<? extends Block> block;
-        if (b.kind().equals("ore")) {
-            var xp = b.xpMax() == 0 ? ConstantInt.of(0) : UniformInt.of(b.xpMin(), b.xpMax());
-            block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new DropExperienceBlock(xp, p), () -> BlockBehaviour.Properties.of()
-                    .mapColor(deepslate ? MapColor.DEEPSLATE : MapColor.STONE).requiresCorrectToolForDrops()
-                    .strength((float) b.hardness(), (float) b.resistance()).sound(deepslate ? SoundType.DEEPSLATE : SoundType.STONE));
-        } else {
-            block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), Block::new, () -> BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength((float) b.hardness(), (float) b.resistance()).sound(SoundType.IRON));
+        boolean door = false;
+        switch (b.kind()) {
+            case "ore" -> {
+                var xp = b.xpMax() == 0 ? ConstantInt.of(0) : UniformInt.of(b.xpMin(), b.xpMax());
+                block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new DropExperienceBlock(xp, p), () -> BlockBehaviour.Properties.of()
+                        .mapColor(deepslate ? MapColor.DEEPSLATE : MapColor.STONE).requiresCorrectToolForDrops()
+                        .strength((float) b.hardness(), (float) b.resistance()).sound(deepslate ? SoundType.DEEPSLATE : SoundType.STONE));
+            }
+            case "storage" -> block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), Block::new, () -> metal(b));
+            case "slab" -> block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), SlabBlock::new, () -> metal(b));
+            case "stairs" -> {
+                DeferredBlock<? extends Block> base = BLOCKS.get(b.base());   // storage blocks come first in gear.json
+                block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new StairBlock(base.get().defaultBlockState(), p), () -> metal(b));
+            }
+            // Doors/trapdoors open by hand (copper set: no redstone-only iron door) and take the sound of the set.
+            case "door" -> {
+                door = true;
+                block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new DoorBlock(BlockSetType.COPPER, p), () -> BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength((float) b.hardness()).noOcclusion().pushReaction(PushReaction.POPPED));
+            }
+            case "trapdoor" -> block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new TrapDoorBlock(BlockSetType.COPPER, p), () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength((float) b.hardness()).noOcclusion().isValidSpawn((s, l, pos, t) -> false));
+            case "anvil" -> block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new SturdyAnvilBlock(p, b.breakChance()), () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength((float) b.hardness(), (float) b.resistance()).sound(SoundType.ANVIL).pushReaction(PushReaction.IMMOVEABLE));
+            default -> throw new IllegalStateException("gear.json: unknown block kind " + b.kind() + " for " + b.id());
         }
         BLOCKS.put(b.id(), block);
-        ITEMS.put(b.id(), TheoriaRegistries.ITEMS.registerSimpleBlockItem(block));
+        final DeferredBlock<? extends Block> registered = block;
+        ITEMS.put(b.id(), door
+                ? TheoriaRegistries.ITEMS.registerItem(b.id(), p -> new DoubleHighBlockItem(registered.get(), p.useBlockDescriptionPrefix()))
+                : TheoriaRegistries.ITEMS.registerSimpleBlockItem(block));
+    }
+
+    private static BlockBehaviour.Properties metal(GearData.Block b) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength((float) b.hardness(), (float) b.resistance()).sound(SoundType.IRON);
     }
 
     /** Every item of this registry, for creative tab, checks and tests. */

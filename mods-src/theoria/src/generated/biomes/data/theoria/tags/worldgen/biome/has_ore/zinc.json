@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:copperwood",
+    "theoria:steel_steppe",
+    "#c:is_plains",
+    "#minecraft:is_hill"
+  ]
+}

@@ -1,6 +1,6 @@
 # 13 — Yayın (Faz 13): sürüm, kontrol listesi, lisans notları, oyun testi
 
-**Durum (2026-11-20):** sürüm adayı **1.0.0-rc.1** (`mod_version` ve `pack/packwiz/pack.toml` aynı). v1.0 etiketi, aşağıdaki "Kullanıcı kapısı" kapanınca atılır — **etiket, push ve dış yayın kullanıcının kararıdır** (CLAUDE.md: kendiliğinden commit/push yok).
+**Durum (2026-11-21):** sürüm adayı **1.0.0-rc.1** (ilk playtest turu sonrası paket: 28 adım gear + yeni cevherler + yapı ürünleri + JEI bilgi sayfaları + essentials; `docs/10` Q100) (`mod_version` ve `pack/packwiz/pack.toml` aynı). v1.0 etiketi, aşağıdaki "Kullanıcı kapısı" kapanınca atılır — **etiket, push ve dış yayın kullanıcının kararıdır** (CLAUDE.md: kendiliğinden commit/push yok).
 
 ## 1. Sürüm kimliği (tek yer)
 | Ne | Nerede | Şimdi |
@@ -35,7 +35,11 @@ python3 -I tools/pack/make_instance.py --export # pack/dist/Theoria-<sürüm>.mr
 - **XP eğrisi L99→L100 %28 düşüş** (610 k → 441 k; kullanıcının L100/L200 bağlı noktaları, `docs/06 §5`). L200 sonrası uçurum düzeltildi (Faz 13 code-review).
 - **macOS: Ctrl basılıyken zıplanmıyor** (⌃Boşluk = macOS'un girdi kaynağı kısayolu, oyuna ulaşmaz; kod sorunu değil). Mac Input Fixes temel pakete alındı (Faz 13) ama Ctrl+Boşluk'u belgelemiyor → fiziksel test; olmazsa `ADR-005` "Ek" Çözüm A (terminal komutu) ya da B. Oyuncu dokümanına macOS notu olarak girecek.
 - Vanilla Ravager T13 ≈ 1,02 HTD sınır durumu (`docs/06 §4`).
-- Kademe genişletmesi (ADR-008) yazılmadı; onay bekliyor (Q86-Q90).
+- **Kademe genişletmesi uygulandı (2026-11-21, ADR-008 yol B)** → **yeni dünya gerekir:** yeni cevherler (kurşun, çinko, gümüş, nikel, krom, tungsten, vanadyum, adamantit, iridyum, osmiyum) ve yeniden dağıtılan altın yalnızca yeni üretilen parçalarda çıkar; eski dünyalarda gear tarifleri/ürünler çalışır ama yeni cevher yok. Mod sürümü değişince eski kayıtta eksik blok/eşya uyarısı çıkmaz (yalnız ekleme), ama oyun dengesi (altın adım 6, yapı loot'u) eski dünyada farklı hissedilir.
+- **JER (Just Enough Resources) modlu cevherleri/negatif yüksekliği göstermez** (kendi dizileri 0..319; modlu cevher için DIY `world-gen.json` denemesi çöktürdü, geri alındı) → "cevher nerede çıkar" bilgisi her cevherin **JEI bilgi sayfasında** (`generator/jei_info.py`).
+- **Theoria örsleri `#minecraft:anvil` etiketinde değil** (çatlamasınlar diye; kullanımda küçük yok-olma şansı, `tiers.py`): örs davranışını etikete bağlayan modlar (Easy Anvils) Theoria örslerinde etkisiz kalabilir. Prism'de gerçek örs kullanımı denenmedi (yalnız GameTest: menü geçerli, kırılma rulosu 0/1).
+- **Veinminer çıkarıldı; FTB Ultimine Modrinth'te 26.3 için yok** → damar kırma yok (`docs/12 §7`). Eating Animation, Polymorph(+) de 26.3 NeoForge'da yok (`docs/12 §6`).
+- **`/sethome /home /back /tpa…` Theoria'nın kendisinde** (`dev.theoria.essentials`; ayar `config/theoria-common.toml`).
 
 ## 5. Kullanıcı kapısı (v1.0 için — kodla kapanmaz)
 1. **20+ saatlik oyun testi** (yeni survival dünya; Prism `Theoria` instance'ı). Not tutma biçimi aşağıda.

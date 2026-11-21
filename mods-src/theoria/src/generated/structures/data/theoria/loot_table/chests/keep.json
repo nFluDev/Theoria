@@ -2,15 +2,37 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 4,
-        "max": 6
-      },
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "theoria:mithril_ingot",
+          "name": "theoria:stainless_steel_ingot",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:tungsten_carbide_ingot",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:cobalt_ingot",
           "weight": 5,
           "modifier": {
             "type": "minecraft:set_count",
@@ -23,29 +45,33 @@
         },
         {
           "type": "minecraft:item",
-          "name": "theoria:titanium_ingot",
-          "weight": 5,
+          "name": "theoria:vanadium_steel_ingot",
+          "weight": 3,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 3
+              "max": 2
             }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "theoria:orichalcum_ingot",
+          "name": "theoria:titanium_ingot",
           "weight": 3,
           "modifier": {
             "type": "minecraft:set_count",
-            "count": 1
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "theoria:platinum_ingot",
+          "name": "theoria:mithril_ingot",
           "weight": 2,
           "modifier": {
             "type": "minecraft:set_count",
@@ -55,7 +81,7 @@
         {
           "type": "minecraft:item",
           "name": "theoria:catalyst_core",
-          "weight": 6,
+          "weight": 3,
           "modifier": {
             "type": "minecraft:set_count",
             "count": 1
@@ -69,19 +95,6 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 2,
-              "max": 4
-            }
-          }
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "weight": 8,
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
               "min": 1,
               "max": 3
             }
@@ -89,7 +102,52 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "theoria:stainless_steel_ingot",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:tungsten_carbide_ingot",
           "weight": 4,
           "modifier": {
             "type": "minecraft:set_count",
@@ -102,17 +160,104 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:enchanted_golden_apple",
-          "weight": 1
+          "name": "theoria:cobalt_ingot",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:vanadium_steel_ingot",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:titanium_ingot",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:mithril_ingot",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 1
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:catalyst_core",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 1
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "theoria:catalyst_essence",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 8,
+          "weight": 6,
           "modifier": {
             "type": "minecraft:enchant_randomly",
             "options": "#minecraft:on_random_loot"
           }
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
         }
       ]
     }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/vanadium_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/vanadium_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/vanadium_block"
+    }
+  }
+}

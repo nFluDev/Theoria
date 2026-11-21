@@ -214,6 +214,14 @@ DESC_EN = {
     "gravity": "Pulls the struck target towards you.", "restoration": "Mends the item over time, also while you carry it.",
     "ranged_power": "Extra damage for bows, crossbows, tridents and maces. Made with an ingot: its tier is the catalyst's grade.",
     "erudition": "More experience from kills and mined blocks (adds up over held item and armor, capped).",
+    # Faz 13: öznitelik katalizörlerinin de açıklaması (kullanıcı: "ne etki ettiği üzerinde yazmalı")
+    "power": "Raises attack damage. The amount grows with the weapon's tier and the catalyst's level.", "attack_speed": "Raises attack speed: more swings per second.",
+    "crit_chance": "Adds a chance to land a critical hit.", "crit_damage": "Critical hits deal more damage.", "life_steal": "A share of the damage you deal heals you.",
+    "armor": "Adds armor to the piece; the amount follows the piece's size and tier.", "toughness": "Adds armor toughness: big hits are blunted more.",
+    "max_health": "Adds maximum health, scaled to the tier.", "thorns": "Attackers take damage back when they hit you.",
+    "steadfast": "Resists knockback.", "sprint": "Raises movement speed.", "leap": "Raises jump strength.", "featherfall": "Lets you fall further before taking damage.",
+    "saturation": "Food restores more saturation.", "reach": "Extends reach: weapons hit from further away, tools mine from further away.",
+    "excavation": "Mines faster.", "fortune_luck": "Adds Luck: better loot and drops.",
 }
 DESC_TR = {
     "frost": "Her vuruşa buz hasarı ekler ve hedefi yavaşlatır (3 sn).", "fire": "Her vuruşa ateş hasarı ekler ve hedefi tutuşturur.",
@@ -224,6 +232,14 @@ DESC_TR = {
     "gravity": "Vurulan hedefi sana doğru çeker.", "restoration": "Eşyayı zamanla onarır; üzerinde taşırken de.",
     "ranged_power": "Yay, arbalet, üçlü mızrak ve gürz için ekstra hasar. Bir külçeyle yapılır: külçenin kademesi katalizörün derecesidir.",
     "erudition": "Öldürme ve blok kırma XP'sini artırır (elde tutulan + zırh toplanır, tavanlı).",
+    # Faz 13: öznitelik katalizörlerinin de açıklaması
+    "power": "Saldırı hasarını artırır. Miktar silahın kademesiyle ve katalizörün seviyesiyle büyür.", "attack_speed": "Saldırı hızını artırır: saniyede daha çok vuruş.",
+    "crit_chance": "Kritik vuruş şansı ekler.", "crit_damage": "Kritik vuruşlar daha çok hasar verir.", "life_steal": "Verdiğin hasarın bir kısmı seni iyileştirir.",
+    "armor": "Parçaya zırh ekler; miktar parçanın boyutuna ve kademesine göre değişir.", "toughness": "Zırh sertliği ekler: büyük vuruşlar daha çok kesilir.",
+    "max_health": "Kademeye göre ölçeklenen azami can ekler.", "thorns": "Sana vuran saldırgan hasarın bir kısmını geri yer.",
+    "steadfast": "Geri itilmeye direnç verir.", "sprint": "Hareket hızını artırır.", "leap": "Zıplama gücünü artırır.", "featherfall": "Hasar almadan daha yüksekten düşmeni sağlar.",
+    "saturation": "Yemek daha çok doygunluk verir.", "reach": "Erişimi uzatır: silahlar daha uzaktan vurur, aletler daha uzaktan kazar.",
+    "excavation": "Daha hızlı kazar.", "fortune_luck": "Şans ekler: daha iyi ganimet ve düşüşler.",
 }
 PROBLEM_EN = {
     "no_target": "Put an item to upgrade in the left slot.", "not_host": "This item cannot carry catalysts.", "no_input": "Put catalysts or a Netherite ingot in the input slots.",
@@ -264,6 +280,7 @@ def lang():
         en[f"item.theoria.catalyst.{c[0]}"], tr[f"item.theoria.catalyst.{c[0]}"] = f"{c[3]} Catalyst", f"{c[2]} Katalizörü"
         if c[1] in (C.B, C.R, C.D):
             en[f"enchantment.theoria.{c[0]}"], tr[f"enchantment.theoria.{c[0]}"] = c[3], c[2]
+        if c[0] in DESC_EN:   # Faz 13: her katalizörün açıklaması var (öznitelik katalizörleri dahil)
             en[f"theoria.catalyst.desc.{c[0]}"], tr[f"theoria.catalyst.desc.{c[0]}"] = DESC_EN[c[0]], DESC_TR[c[0]]
     for name, a, b in (("crit_chance", "Critical Chance", "Kritik Şansı"), ("crit_damage", "Critical Damage", "Kritik Hasar"), ("life_steal", "Life Steal", "Yaşam Çalma"),
                        ("thorns", "Thorns", "Diken"), ("food_saturation", "Food Saturation", "Yemek Satürasyonu")):

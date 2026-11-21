@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:cobalt_canyon",
+    "theoria:ash_desert",
+    "theoria:crystal_caves",
+    "#c:is_badlands"
+  ]
+}

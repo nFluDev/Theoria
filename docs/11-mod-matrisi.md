@@ -68,6 +68,6 @@ Kaynak: Modrinth API, `python3 -I tools/modmatrix/matrix.py --md` · **9 Kasım 
 | just-enough-resources-jer | 1.11.0.64 (**alpha**) | JEI'da cevher/mob/loot nerede çıkar; "villager trades" yüklemede uyarı veriyor (zararsız görünüyor) |
 | sophisticated-core / -storage / -backpacks | 1.5.40.2492 / 1.5.134.2242 / 3.26.22.2260 | artık **varsayılan açık** (Faz 5'te opsiyonel-kapalıydı) |
 | ae2 + guideme | 26.3.2-alpha / 26.3.7-alpha | Applied Energistics 2 (**alpha**) |
-| veinminer | 2.14.0 | damarı tek seferde kır (**FTB Ultimine Modrinth'te yok**, yalnız CurseForge; bu onun 26.3 NeoForge alternatifi) |
+| ~~veinminer~~ | — | **KALDIRILDI (2026-11-21, kullanıcı: beğenmedi; FTB Ultimine Modrinth'te 26.3 NeoForge için yok)** — `docs/12 §7` |
 | **YOK:** FTB Ultimine (CurseForge), Create, ExtendedAE, EMI | — | Modrinth'te 26.3 NeoForge sürümü yok (2026-11-20 taraması); çıkınca `modlist.toml`'a satır |
 Doğrulama: `check_pack.py --online` OK; hepsi NeoForge dev istemcisinde Theoria ile birlikte yüklendi: duman senaryosu PASS, `-PdevClient=curios` PASS, günlükte 0 ERROR (IPN: Controlify mixin hedefi yok uyarısı, JER: köylü takasları uyarısı). Prism'de Vulkan+Vitrail altında ve oynanışta (sıralama, AE2…) denenmedi.

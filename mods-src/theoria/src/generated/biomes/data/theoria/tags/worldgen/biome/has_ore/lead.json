@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:iron_uplands",
+    "theoria:steel_steppe",
+    "theoria:tin_marsh",
+    "#c:is_river",
+    "#c:is_swamp",
+    "#minecraft:is_hill"
+  ]
+}

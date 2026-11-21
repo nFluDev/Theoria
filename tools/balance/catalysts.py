@@ -176,7 +176,7 @@ def targets_of(c):
 def host_idx_range(target):
     """Hedef türünün ev sahibi kademeleri: zırh 0-13, silah/alet 0-13 (alet merdiveni TOOLS idx'leri), kademesiz tek 'derece' 0-13."""
     if target in ARMOR4: return [i for i in range(M.N)]
-    if target in ("weapon", "tool"): return sorted({i for i, _ in M.TOOLS})
+    if target in ("weapon", "tool"): return sorted({i // 2 for i, _ in M.TOOLS})
     return list(range(M.N))   # ranged: derece = ingot kademesi
 
 
@@ -303,7 +303,7 @@ def ref_demand(idx):
 def ref_supply(idx):
     c = by_id()
     armor = sum(value("armor", t, idx, REF_LEVEL) for t in ARMOR4) / M.set_armor(idx)
-    dmg = value("power", "weapon", idx, REF_LEVEL) / M.sword(idx) if idx in {i for i, _ in M.TOOLS} else None
+    dmg = value("power", "weapon", idx, REF_LEVEL) / M.sword(idx) if idx in {i // 2 for i, _ in M.TOOLS} else None
     kalp = (sum(value("max_health", t, idx, REF_LEVEL) for t in ARMOR4) / hp_gap(idx)) if hp_gap(idx) > 0 else 0.0
     return armor, dmg, kalp
 
@@ -393,7 +393,7 @@ def checks():
 
     # ref bütçesi (docs/06 §3): armor + hasar yarım ref_bonus, Kalp payı
     lines, ok_ref, slot_ok, worst = [], True, True, 0.0
-    tool_idx = {i for i, _ in M.TOOLS}
+    tool_idx = {i // 2 for i, _ in M.TOOLS}
     for idx in range(M.N):
         da, dd, dk = ref_demand(idx)
         sa, sd, sk = ref_supply(idx)
@@ -466,7 +466,7 @@ def example_lines():
 def report():
     print("Katalizör bütçesi (docs/06 §3; talep = ref_bonus/2 · Kalp %36) — arz = IV katalizör, 4 parça")
     print("  kademe yuva | zırh talep/arz | hasar talep/arz | Kalp talep/arz | gereken seviye (zırh/hasar) | katalizör-maks HTD / ref HTD | maks silah DPS")
-    tool_idx = {i for i, _ in M.TOOLS}
+    tool_idx = {i // 2 for i, _ in M.TOOLS}
     for idx in range(M.N):
         da, dd, dk = ref_demand(idx)
         sa, sd, sk = ref_supply(idx)

@@ -38,7 +38,7 @@ Iris (Vulkan modunda çalışmıyor; Vitrail kullanılır — OpenGL'e düşerse
 ## 5. QoL araştırması (Faz 13, 2026-11-20) — saf artı olanlar
 Kaynak: Modrinth API (NeoForge 26.3 sürümü var mı), ChillCraft instance'ının 26.3'te çalışan mod listesi, Modrinth indirme sayıları. **"Saf artı"** = oynanışı/dengeyi değiştirmez, Theoria'nın HUD'u, Kataliz/Relic ipuçları, Curios Max ve Vitrail ile çakışma riski düşük.
 
-**Pakete eklendi (Faz 13):** Controlling (kontroller arama çubuğu — kullanıcı isteği) · Crafting Tweaks · Enchantment Descriptions · **Mac Input Fixes** (artık temel). Zaten vardı: Jade · Mouse Tweaks · Inventory Profiles Next · Xaero · Waystones · JEI + JER · OK Zoomer · Veinminer · Sophisticated · Lootr · AE2.
+**Pakete eklendi (Faz 13):** Controlling (kontroller arama çubuğu — kullanıcı isteği) · Crafting Tweaks · Enchantment Descriptions · **Mac Input Fixes** (artık temel). Zaten vardı: Jade · Mouse Tweaks · Inventory Profiles Next · Xaero · Waystones · JEI + JER · OK Zoomer · ~~Veinminer~~ (kaldırıldı 2026-11-21, §7) · Sophisticated · Lootr · AE2.
 
 **Önerilen, EKLENMEDİ (onay bekliyor)** — hepsi 26.3 NeoForge'da var:
 | Mod | Ne yapar | Not |
@@ -54,7 +54,7 @@ Kaynak: Modrinth API (NeoForge 26.3 sürümü var mı), ChillCraft instance'ın�
 | Visual Workbench · ItemPhysic Lite | Tezgâhta eşya / yere düşen eşya fiziği | süs; Vulkan altında denenmedi |
 | Client Tweaks 26.3.0.1 | Birçok küçük istemci ayarı | yapılandırması geniş, seçici açılmalı |
 
-**Bilerek önerilmeyen:** FallingTree (Veinminer ile aynı işi yapar — ağaç/damar iki kez) · LambDynamicLights (Vitrail altında dinamik ışık desteği bilinmiyor) · AppleSkin (kendi SAT göstergemiz var) · Controlify (kontrolcü; klavye-fare oyuncusu için gereksiz).
+**Bilerek önerilmeyen:** FallingTree (Tree Harvester ile aynı işi yapar — ağaç iki kez) · LambDynamicLights (Vitrail altında dinamik ışık desteği bilinmiyor) · AppleSkin (kendi SAT göstergemiz var) · Controlify (kontrolcü; klavye-fare oyuncusu için gereksiz).
 
 **26.3 NeoForge'da Modrinth'te YOK** (ChillCraft'ta CurseForge'dan vardı → CurseForge yayınında düşünülebilir): Right-Click-Harvest · cpw'nin Inventory Sorter'ı · Better Ping Display · EMI.
 
@@ -70,7 +70,7 @@ Her mod Modrinth API'siyle (NeoForge 26.3 sürümü, bağımlılıklar) ve Theor
 | AppleSkin | ✅ ama **HUD katmanları kapalı** | Kendi HUD'umuz var; AppleSkin vanilla çubuk konumlarına çizer. Yemek değerleri ipucunda kalır (`config/appleskin-client.toml`) |
 | RightClickHarvest | ✅ 4.7.1 (+ JamLib) | |
 | Carry On | ✅ 2.12.2, tuş **Ctrl+K** | `options.txt key_key.carry.desc:key.keyboard.k:CONTROL`; Prism instance'ına da yazıldı. Varsayılanda bosslar/ender ejderhası/düşman yaratıklar taşınamaz |
-| Tree Harvester | ✅ 26.3.0-11.1 (+ Collective) | Balta + çömelme; Theoria baltaları `#minecraft:axes`'te. Veinminer yalnız cevher (`#c:ores` + kazma) → çakışma yok |
+| Tree Harvester | ✅ 26.3.0-11.1 (+ Collective) | Balta + çömelme; Theoria baltaları `#minecraft:axes`'te. damar kırma modu şu an yok (§7), çakışma yok |
 | Corpse (+ Corpse x Curios compat) | ✅ | Curios yuvaları da cesete girer; kozmetik/istatistik (attachment) ölümde kalır |
 | Easy Anvils · Easy Magic · Trading Post · Clumps | ✅ | Clumps XP küreleri birleştirir; toplam XP `XpChange` ile sayılır → istatistik XP'si etkilenmez |
 | Sound Physics Remastered | ✅ 1.5.4 **BETA** | Performans maliyeti; beta |
@@ -87,3 +87,7 @@ Her mod Modrinth API'siyle (NeoForge 26.3 sürümü, bağımlılıklar) ve Theor
 Oyun dili `lang:tr_tr` seçilince: vanilla + Theoria tamamen Türkçe. Üçüncü taraf modlardan **eksik satırlar** `data/lang_tr/<mod>.json`'dan (`generator/lang_tr.py`) 26 mod için **644 satır** olarak Theoria jar'ına eklenir (modun kendi tr_tr'siyle birleşir; dev istemcisinde doğrulandı). Özel adlar İngilizce bırakıldı: Waystone/Sharestone/Portstone/Warp Plate, Sophisticated …, Trading Post, mod adları, eşya/blok adları.
 **Kapsam dışı (ayar/yönetici metni, oyunda nadir görünür):** Xaero minimap + dünya haritası ayar ekranları (~800 satır), ModernFix, Sodium/Sodium Extra/Reese's, Collective, Sound Physics, JEI ayar açıklamaları, Entity Culling, Dynamic FPS. Oyun dili şu an `en_us` (kullanıcının Prism instance'ı); Türkçe için Ayarlar ▸ Dil.
 
+
+## 7. Veinminer çıkarıldı, /sethome ailesi Theoria'ya alındı (Faz 13, 2026-11-21 — kullanıcı isteği)
+- **Damar kırma:** Kullanıcı Veinminer'ı beğenmedi (FTB Ultimine'deki seçim ekranı/özellikleri yok) ve "FTB Ultimine kurulsun, desteklemiyorsa Veinminer hiç kurulmasın" dedi. **FTB Ultimine'in Modrinth'te Minecraft 26.3 + NeoForge sürümü yok** (yalnız CurseForge; `tools/modmatrix/resolve.py` ile ad araması + sürüm taraması) → **Veinminer paketten çıkarıldı**, damar kırma şimdilik yok (`pack/modlist.toml` `[bilerek-yok]`). CurseForge yayınında FTB Ultimine ayrıca değerlendirilir; Modrinth'e 26.3 sürümü çıkarsa `modlist.toml`'a eklenir (`resolve.py` ile tekrar bakın).
+- **/sethome, /home, /back, /tpa…:** Modrinth'te 26.3 NeoForge için bu komutları veren, küçük ve kararlı bir mod bulunamadı (Essentials-tarzı modların hiçbiri 26.3'e gelmemiş). Kullanıcı kararıyla **Theoria içinde yeniden yazıldı** (`dev.theoria.essentials`, üçüncü taraf bağımlılık yok): `/sethome [ad] /home [ad] /delhome <ad> /homes /back /tpa <oyuncu> /tpahere <oyuncu> /tpaccept /tpdeny /tpcancel`. Herkese açık (operatör gerekmez), sunucu-otoriter; evler `theoria:homes` attachment'ında (kayıtlı, ölümde kalır), `/back` son ölüm/ışınlanma noktasına. Sınırlar `config/theoria-common.toml`: `home_limit` (5), `teleport_cooldown_seconds` (10), `tpa_expiry_seconds` (60). Testler: GameTest `essentials_*`.

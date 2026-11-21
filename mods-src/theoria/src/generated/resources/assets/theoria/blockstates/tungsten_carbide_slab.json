@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/tungsten_carbide_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/tungsten_carbide_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/tungsten_carbide_block"
+    }
+  }
+}

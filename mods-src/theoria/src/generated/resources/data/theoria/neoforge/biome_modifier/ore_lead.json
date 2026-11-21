@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#theoria:has_ore/lead",
+  "features": "theoria:ore_lead",
+  "step": "underground_ores"
+}

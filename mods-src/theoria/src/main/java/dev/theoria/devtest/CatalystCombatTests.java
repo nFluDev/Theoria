@@ -178,8 +178,8 @@ final class CatalystCombatTests {
         double plain = hit(level, player, zombie(h, 4, 1), base);
         h.assertTrue(Math.abs(plain - base) < EPS, "a plain diamond sword adds nothing: " + plain);
 
-        // Buz II (T8): +value damage and slowness
-        double frost = CatalystTests.value("frost", "weapon", 8, 2);
+        // Buz II (T9: elmas, Faz 13): +value damage and slowness
+        double frost = CatalystTests.value("frost", "weapon", 9, 2);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("frost", "2"));
         Zombie victim = zombie(h, 4, 1);
         double lost = hit(level, player, victim, base);
@@ -187,7 +187,7 @@ final class CatalystCombatTests {
         h.assertTrue(victim.hasEffect(MobEffects.SLOWNESS), "Frost slows the target");
 
         // Ateş: damage + ignite
-        double fire = CatalystTests.value("fire", "weapon", 8, 5);
+        double fire = CatalystTests.value("fire", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("fire", "5"));
         Zombie burning = zombie(h, 4, 2);
         double fireLost = hit(level, player, burning, base);
@@ -195,7 +195,7 @@ final class CatalystCombatTests {
         h.assertTrue(burning.isOnFire(), "Fire sets the target ablaze");
 
         // Işık: undead only
-        double radiance = CatalystTests.value("radiance", "weapon", 8, 5);
+        double radiance = CatalystTests.value("radiance", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("radiance", "5"));
         double vsUndead = hit(level, player, zombie(h, 4, 3), base);
         net.minecraft.world.entity.animal.pig.Pig pig = h.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(5, 1, 1));
@@ -203,7 +203,7 @@ final class CatalystCombatTests {
         h.assertTrue(Math.abs(vsUndead - (base + radiance)) < 0.01 && Math.abs(vsPig - base) < 0.01, "Radiance: undead +" + radiance + " (" + vsUndead + "), pig +0 (" + vsPig + ")");
 
         // Gölge: from behind only. The player stands at x≈1.5; a zombie facing +x looks away from it, one facing −x looks at it.
-        double umbra = CatalystTests.value("umbra", "weapon", 8, 5);
+        double umbra = CatalystTests.value("umbra", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("umbra", "5"));
         Zombie away = zombie(h, 5, 1);
         away.setYRot(-90.0F);
@@ -214,7 +214,7 @@ final class CatalystCombatTests {
         h.assertTrue(Math.abs(fromBehind - (base + umbra)) < 0.01 && Math.abs(fromFront - base) < 0.01, "Umbra: behind +" + umbra + " (" + fromBehind + "), front +0 (" + fromFront + ")");
 
         // Fırtına: attacker airborne only
-        double tempest = CatalystTests.value("tempest", "weapon", 8, 5);
+        double tempest = CatalystTests.value("tempest", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("tempest", "5"));
         player.setOnGround(true);
         double grounded = hit(level, player, zombie(h, 5, 4), base);
@@ -225,7 +225,7 @@ final class CatalystCombatTests {
 
         // Yıldırım: the hit target takes the damage, two enemies nearby are struck for the same; Cleave (AoE): all enemies within 2 blocks
         clearMobs(h, level);
-        double lightning = CatalystTests.value("lightning", "weapon", 8, 5);
+        double lightning = CatalystTests.value("lightning", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("lightning", "5"));
         Zombie target = zombie(h, 6, 3);
         Zombie n1 = zombie(h, 7, 3), n2 = zombie(h, 6, 5), n3 = zombie(h, 8, 5), far = zombie(h, 6, 9);
@@ -237,7 +237,7 @@ final class CatalystCombatTests {
         h.assertValueEqual(chained, 2, "Lightning chains to exactly two of the three nearby enemies");
         h.assertTrue(far.getHealth() == before[3], "an enemy out of range is not struck");
         clearMobs(h, level);
-        double cleave = CatalystTests.value("cleave", "weapon", 8, 5);
+        double cleave = CatalystTests.value("cleave", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("cleave", "5"));
         Zombie centre = zombie(h, 3, 8);
         Zombie beside = zombie(h, 4, 8), other = zombie(h, 3, 9), outside = zombie(h, 3, 12);
@@ -273,8 +273,8 @@ final class CatalystCombatTests {
         ServerLevel level = h.getLevel();
         ServerPlayer player = FakePlayers.survival(h, "dev-catalyst-dot");
         ElementEffects.clearDots();
-        double poison = CatalystTests.value("poison", "weapon", 8, 5);
-        double bleed = CatalystTests.value("bleed", "weapon", 8, 5);
+        double poison = CatalystTests.value("poison", "weapon", 9, 5);
+        double bleed = CatalystTests.value("bleed", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("poison", "5", "bleed", "5"));
         Zombie victim = zombie(h, 4, 1);
         victim.setHealth(victim.getMaxHealth());
@@ -302,7 +302,7 @@ final class CatalystCombatTests {
     private static void restoration(GameTestHelper h) {
         Dev.Report r = new Dev.Report("catalyst_restoration");
         ServerPlayer player = FakePlayers.survival(h, "dev-catalyst-restoration");
-        double rate = CatalystTests.value("restoration", "weapon", 8, 5); // fraction of max durability per second
+        double rate = CatalystTests.value("restoration", "weapon", 9, 5); // fraction of max durability per second
         ItemStack sword = weapon("restoration", "5");
         int max = sword.getMaxDamage();
         sword.setDamageValue(max / 2);
@@ -441,7 +441,7 @@ final class CatalystCombatTests {
                 ItemStack result = menu.getSlot(CatalystMenu.TARGET).getItem();
                 h.assertTrue(result.getItem() instanceof dev.theoria.catalyst.CatalystItem c && c.def() == def && dev.theoria.catalyst.CatalystItem.levelOf(result) == step.level(),
                         def.id() + " level " + step.level() + " should be forged from its exact ladder cost, got " + result);
-                if (def.graded()) h.assertValueEqual(dev.theoria.catalyst.CatalystItem.gradeOf(result), 8, "grade = the ingot's tier (diamond = 8)");
+                if (def.graded()) h.assertValueEqual(dev.theoria.catalyst.CatalystItem.gradeOf(result), 9, "grade = the ingot's tier (diamond = 9, Faz 13)");
                 for (int i = 0; i < CatalystMenu.INPUTS; i++) h.assertTrue(menu.getSlot(in + i).getItem().isEmpty(), def.id() + " L" + step.level() + ": exact cost leaves nothing behind (input " + i + ")");
                 forged++;
             }
@@ -469,8 +469,8 @@ final class CatalystCombatTests {
         menu.getSlot(in + 3).set(new ItemStack(Items.DIAMOND, 2));
         menu.clickMenuButton(player, CatalystMenu.BUTTON_APPLY);
         ItemStack ranged = menu.getSlot(CatalystMenu.TARGET).getItem();
-        h.assertTrue(dev.theoria.catalyst.CatalystItem.gradeOf(ranged) == 8 && menu.getSlot(in + 3).getItem().getCount() == 1 && menu.getSlot(in + 2).getItem().getCount() == 2,
-                "Menzil Gücü takes one diamond (grade 8), keeps the tin: " + ranged);
+        h.assertTrue(dev.theoria.catalyst.CatalystItem.gradeOf(ranged) == 9 && menu.getSlot(in + 3).getItem().getCount() == 1 && menu.getSlot(in + 2).getItem().getCount() == 2,
+                "Menzil Gücü takes one diamond (grade 9), keeps the tin: " + ranged);
         menu.removed(player);
         FakePlayers.remove(player);
         r.line("%d catalyst × level forges, each from exactly its ladder cost; refusals take nothing", forged);

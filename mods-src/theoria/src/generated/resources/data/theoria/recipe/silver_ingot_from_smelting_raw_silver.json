@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "silver_ingot",
+  "ingredient": "theoria:raw_silver",
+  "result": {
+    "id": "theoria:silver_ingot"
+  }
+}

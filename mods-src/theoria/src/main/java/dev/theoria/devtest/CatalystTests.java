@@ -119,7 +119,7 @@ final class CatalystTests {
     }
 
     static int idxOf(String tierId) {
-        for (var row : Csv.read("balance/tiers.csv")) if (row.get("id").equals(tierId)) return Integer.parseInt(row.get("idx"));
+        for (var row : Csv.read("balance/gear_steps.csv")) if (row.get("id").equals(tierId)) return Integer.parseInt(row.get("tier"));   // Faz 13: savaş kademesi = adım // 2
         throw new IllegalStateException("unknown tier " + tierId);
     }
 
@@ -233,14 +233,14 @@ final class CatalystTests {
             String prefix = prefix(row.get("tool"));
             String id = (isVanilla(row.get("tool")) ? "minecraft:" : "theoria:") + prefix + "_" + row.get("kind");
             CatalystHosts.Host host = CatalystHosts.of(item(id));
-            h.assertTrue(host != null && host.idx() == Integer.parseInt(row.get("idx")), id + " should be a host at tier " + row.get("idx") + ", got " + host);
+            h.assertTrue(host != null && host.idx() == Integer.parseInt(row.get("idx")) / 2, id + " should be a host at tier " + Integer.parseInt(row.get("idx")) / 2 + " (tool step " + row.get("idx") + "), got " + host);
             hostItems++;
         }
-        for (var row : Csv.read("balance/tiers.csv")) {
+        for (var row : Csv.read("balance/gear_steps.csv")) {
             for (String piece : GearData.ARMOR_PIECES) {
                 String id = (isVanilla(row.get("id")) ? "minecraft:" : "theoria:") + prefix(row.get("id")) + "_" + piece;
                 CatalystHosts.Host host = CatalystHosts.of(item(id));
-                h.assertTrue(host != null && host.idx() == Integer.parseInt(row.get("idx")) && host.armor() != null, id + " should be an armor host at tier " + row.get("idx"));
+                h.assertTrue(host != null && host.idx() == Integer.parseInt(row.get("tier")) && host.armor() != null, id + " should be an armor host at tier " + row.get("tier"));
                 hostItems++;
             }
         }
@@ -348,7 +348,7 @@ final class CatalystTests {
         h.assertTrue(CatalystRules.plan(new ItemStack(Items.IRON_SWORD), List.of(rock)).problem() == CatalystRules.Problem.NOT_A_CATALYST, "a stone is not a catalyst");
 
         // iron sword: 2 slots. Two fit; the third is refused and the whole application (even the valid first two) is undone.
-        ItemStack iron = new ItemStack(Items.IRON_SWORD);
+        ItemStack iron = new ItemStack(item("theoria:steel_sword"));   // Faz 13: demir kılıç artık kademe 2 (1 yuva); 2 yuvalı örnek: çelik kılıç (kademe 4)
         ItemStack a = catalyst("attack_speed", 2), b = catalyst("power", 2), c = catalyst("frost", 1);
         CatalystRules.Plan third = CatalystRules.apply(iron, List.of(a, b, c));
         h.assertTrue(third.problem() == CatalystRules.Problem.NO_SLOT, "third catalyst on an iron sword: " + third.problem());
@@ -394,20 +394,20 @@ final class CatalystTests {
         h.assertValueEqual(Catalysts.of(reloaded), applied, "save/load keeps the catalysts");
 
         // expected numbers from the CSV (Python model), measured on the real stack
-        double wantSpeed = value("attack_speed", "weapon", 8, 4), wantCrit = value("crit_chance", "weapon", 8, 3), wantFrost = value("frost", "weapon", 8, 2);
+        double wantSpeed = value("attack_speed", "weapon", 9, 4), wantCrit = value("crit_chance", "weapon", 9, 3), wantFrost = value("frost", "weapon", 9, 2);   // elmas = kademe 9 (Faz 13)
         double gotSpeed = catalystModifier(reloaded, EquipmentSlotGroup.MAINHAND, "minecraft:attack_speed");
         double gotCrit = catalystModifier(reloaded, EquipmentSlotGroup.MAINHAND, "theoria:crit_chance");
         h.assertTrue(Math.abs(gotSpeed - wantSpeed) < EPS, "attack speed modifier " + gotSpeed + " vs csv " + wantSpeed);
         h.assertTrue(Math.abs(gotCrit - wantCrit) < EPS, "crit chance modifier " + gotCrit + " vs csv " + wantCrit);
         Holder<Enchantment> frostHolder = theoria(level, "frost");
         int p = reloaded.getEnchantmentLevel(frostHolder);
-        h.assertValueEqual(p, CatalystRules.encode(8, 2), "Frost II on a T8 host is virtual enchantment level P = 1 + 5·8 + 1");
+        h.assertValueEqual(p, CatalystRules.encode(9, 2), "Frost II on a T9 host is virtual enchantment level P = 1 + 5·8 + 1");
         h.assertTrue(Math.abs(CatalystData.table().value("frost", "weapon", CatalystRules.decodeTier(p), CatalystRules.decodeLevel(p)) - wantFrost) < EPS, "frost value via P");
         h.assertTrue(EnchantmentHelper.getTagEnchantmentLevel(frostHolder, reloaded) == 0, "the virtual enchantment is not in the real component");
         h.assertTrue(reloaded.getTagEnchantments().isEmpty(), "nothing is written to the vanilla enchantments component");
 
         // expected DPS multiplier (tools/balance/catalysts.py example: ×1.34) from the live numbers
-        double sword8 = swordDamage(8);
+        double sword8 = swordDamage(9);
         double mult = (1 + wantFrost / sword8) * (1 + gotSpeed / 1.6) * (1 + gotCrit * 0.5);
         r.line("T8 diamond sword (%.1f dmg): speed %+.2f, crit chance %.2f, frost %.2f per hit → DPS ×%.3f", sword8, gotSpeed, gotCrit, wantFrost, mult);
         h.assertTrue(mult > 1.30 && mult < 1.38, "expected DPS ×1.34 (catalysts.py --report), got ×" + mult);

@@ -97,9 +97,7 @@ public final class CatalystTooltip {
 
     private static void catalystItem(List<Component> out, CatalystData.Def def, int level, int grade) {
         CatalystData.Table table = CatalystData.table();
-        if (def.kind() != CatalystData.Kind.ATTRIBUTE) {
-            out.add(Component.translatable("theoria.catalyst.desc." + def.id()).withStyle(ChatFormatting.GRAY));
-        }
+        out.add(Component.translatable("theoria.catalyst.desc." + def.id()).withStyle(ChatFormatting.GRAY)); // Faz 13: every catalyst says what it does (attribute ones too)
         List<Component> hosts = new ArrayList<>();
         for (String target : orderedTargets(def)) hosts.add(Component.translatable("theoria.catalyst.host." + target));
         out.add(Component.translatable("theoria.catalyst.tooltip.fits", join(hosts)).withStyle(ChatFormatting.BLUE));

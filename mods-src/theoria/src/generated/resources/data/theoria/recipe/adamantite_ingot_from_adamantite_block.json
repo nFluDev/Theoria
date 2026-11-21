@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:adamantite_block"
+  ],
+  "result": {
+    "id": "theoria:adamantite_ingot",
+    "count": 9
+  },
+  "group": "adamantite_ingot"
+}

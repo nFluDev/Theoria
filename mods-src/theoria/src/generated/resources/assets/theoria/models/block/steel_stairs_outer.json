@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "theoria:block/steel_block",
+    "top": "theoria:block/steel_block",
+    "side": "theoria:block/steel_block"
+  }
+}

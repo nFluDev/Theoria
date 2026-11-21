@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:vanadium_block"
+  ],
+  "result": {
+    "id": "theoria:vanadium_ingot",
+    "count": 9
+  },
+  "group": "vanadium_ingot"
+}

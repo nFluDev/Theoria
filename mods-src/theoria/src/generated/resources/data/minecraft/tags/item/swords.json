@@ -1,9 +1,26 @@
 {
   "values": [
+    "theoria:bronze_sword",
+    "theoria:lead_sword",
+    "theoria:brass_sword",
+    "theoria:steel_sword",
+    "theoria:silver_sword",
+    "theoria:nickel_sword",
+    "theoria:chromium_sword",
+    "theoria:stainless_steel_sword",
+    "theoria:tungsten_sword",
+    "theoria:tungsten_carbide_sword",
     "theoria:cobalt_sword",
+    "theoria:vanadium_sword",
+    "theoria:vanadium_steel_sword",
+    "theoria:titanium_sword",
+    "theoria:adamantite_sword",
     "theoria:lonsdaleit_sword",
+    "theoria:iridium_sword",
     "theoria:mithril_sword",
+    "theoria:osmium_sword",
     "theoria:orichalcum_sword",
+    "theoria:star_steel_sword",
     "theoria:platinum_sword"
   ]
 }

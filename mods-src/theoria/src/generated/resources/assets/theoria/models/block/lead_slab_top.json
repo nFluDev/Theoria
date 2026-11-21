@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "theoria:block/lead_block",
+    "top": "theoria:block/lead_block",
+    "side": "theoria:block/lead_block"
+  }
+}

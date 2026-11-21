@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:osmium"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:osmium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:osmium"
+      }
+    ]
+  }
+}

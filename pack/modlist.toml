@@ -49,7 +49,6 @@ explorers-compass = "3.3.2"
 natures-compass = "3.3.1"
 lootr           = "1.25.42"
 # Faz 11 sonrası (2026-11-20, kullanıcı isteği): envanter QoL + yakınlaştırma. IPN = sıralama (orta tık / düğme), "hepsini taşı/al", kaydır-taşı; Mouse Tweaks ile birlikte çalışır.
-veinminer       = "2.14.0"          # FTB Ultimine Modrinth'te YOK (yalnız CurseForge); aynı işi yapan, 26.3 NeoForge'u olan alternatif (damarı tek seferde kır)
 ok-zoomer       = "19.0.0-beta.3"   # yakınlaştırma (zoomify Fabric API ister; ok-zoomer bağımlılıksız)
 inventory-profiles-next = "neoforge-26.3-2.3.8"
 libipn          = "neoforge-26.3-6.9.0"      # inventory-profiles-next zorunlu bağımlılığı
@@ -126,6 +125,7 @@ distanthorizons = "3.3.4"          # Faz 5: yüklenir ama KAPANIŞTA JVM asılı
 better-combat   = "3.2.2"
 
 [bilerek-yok]
+veinminer   = "Kullanıcı kararı (2026-11-21): seçim ekranı/özellikleri yok, beğenilmedi. FTB Ultimine Modrinth'te 26.3 NeoForge için YOK (yalnız CurseForge) → damar kırma modu şimdilik yok; CurseForge yayınında FTB Ultimine düşünülür"
 moreculling = "Sodium ≥ 0.9.3-beta.2 ister; Vitrail 0.13.0-beta ile bu Sodium'larda görüntü gecikiyor (2026-11-19) → Sodium beta.1'e sabit, MoreCulling yok"
 iris        ="Vulkan modunda çalışmıyor → Vitrail kullanılıyor (OpenGL'e düşersek yedek)"
 colorful-hearts = "kendi HUD'umuzla çakışır (LucidRem dersi)"

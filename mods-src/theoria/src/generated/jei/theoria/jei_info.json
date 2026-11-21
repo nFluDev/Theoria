@@ -1,0 +1,1357 @@
+{
+  "version": 1,
+  "info": [
+    {
+      "items": [
+        "theoria:tin_ore",
+        "theoria:deepslate_tin_ore"
+      ],
+      "key": "jei.theoria.info.ore.tin"
+    },
+    {
+      "items": [
+        "theoria:raw_tin"
+      ],
+      "key": "jei.theoria.info.raw.tin"
+    },
+    {
+      "items": [
+        "theoria:lead_ore",
+        "theoria:deepslate_lead_ore"
+      ],
+      "key": "jei.theoria.info.ore.lead"
+    },
+    {
+      "items": [
+        "theoria:raw_lead"
+      ],
+      "key": "jei.theoria.info.raw.lead"
+    },
+    {
+      "items": [
+        "theoria:zinc_ore",
+        "theoria:deepslate_zinc_ore"
+      ],
+      "key": "jei.theoria.info.ore.zinc"
+    },
+    {
+      "items": [
+        "theoria:raw_zinc"
+      ],
+      "key": "jei.theoria.info.raw.zinc"
+    },
+    {
+      "items": [
+        "theoria:silver_ore",
+        "theoria:deepslate_silver_ore"
+      ],
+      "key": "jei.theoria.info.ore.silver"
+    },
+    {
+      "items": [
+        "theoria:raw_silver"
+      ],
+      "key": "jei.theoria.info.raw.silver"
+    },
+    {
+      "items": [
+        "theoria:nickel_ore",
+        "theoria:deepslate_nickel_ore"
+      ],
+      "key": "jei.theoria.info.ore.nickel"
+    },
+    {
+      "items": [
+        "theoria:raw_nickel"
+      ],
+      "key": "jei.theoria.info.raw.nickel"
+    },
+    {
+      "items": [
+        "theoria:chromium_ore",
+        "theoria:deepslate_chromium_ore"
+      ],
+      "key": "jei.theoria.info.ore.chromium"
+    },
+    {
+      "items": [
+        "theoria:raw_chromium"
+      ],
+      "key": "jei.theoria.info.raw.chromium"
+    },
+    {
+      "items": [
+        "theoria:tungsten_ore",
+        "theoria:deepslate_tungsten_ore"
+      ],
+      "key": "jei.theoria.info.ore.tungsten"
+    },
+    {
+      "items": [
+        "theoria:raw_tungsten"
+      ],
+      "key": "jei.theoria.info.raw.tungsten"
+    },
+    {
+      "items": [
+        "theoria:deepslate_cobalt_ore"
+      ],
+      "key": "jei.theoria.info.ore.cobalt"
+    },
+    {
+      "items": [
+        "theoria:raw_cobalt"
+      ],
+      "key": "jei.theoria.info.raw.cobalt"
+    },
+    {
+      "items": [
+        "theoria:deepslate_vanadium_ore"
+      ],
+      "key": "jei.theoria.info.ore.vanadium"
+    },
+    {
+      "items": [
+        "theoria:raw_vanadium"
+      ],
+      "key": "jei.theoria.info.raw.vanadium"
+    },
+    {
+      "items": [
+        "theoria:titanium_ore"
+      ],
+      "key": "jei.theoria.info.ore.titanium"
+    },
+    {
+      "items": [
+        "theoria:raw_titanium"
+      ],
+      "key": "jei.theoria.info.raw.titanium"
+    },
+    {
+      "items": [
+        "theoria:deepslate_adamantite_ore"
+      ],
+      "key": "jei.theoria.info.ore.adamantite"
+    },
+    {
+      "items": [
+        "theoria:raw_adamantite"
+      ],
+      "key": "jei.theoria.info.raw.adamantite"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit_ore"
+      ],
+      "key": "jei.theoria.info.ore.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit"
+      ],
+      "key": "jei.theoria.info.raw.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:iridium_ore"
+      ],
+      "key": "jei.theoria.info.ore.iridium"
+    },
+    {
+      "items": [
+        "theoria:raw_iridium"
+      ],
+      "key": "jei.theoria.info.raw.iridium"
+    },
+    {
+      "items": [
+        "theoria:deepslate_mithril_ore"
+      ],
+      "key": "jei.theoria.info.ore.mithril"
+    },
+    {
+      "items": [
+        "theoria:raw_mithril"
+      ],
+      "key": "jei.theoria.info.raw.mithril"
+    },
+    {
+      "items": [
+        "theoria:deepslate_osmium_ore"
+      ],
+      "key": "jei.theoria.info.ore.osmium"
+    },
+    {
+      "items": [
+        "theoria:raw_osmium"
+      ],
+      "key": "jei.theoria.info.raw.osmium"
+    },
+    {
+      "items": [
+        "theoria:orichalcum_ore"
+      ],
+      "key": "jei.theoria.info.ore.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:raw_orichalcum"
+      ],
+      "key": "jei.theoria.info.raw.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:deepslate_platinum_ore"
+      ],
+      "key": "jei.theoria.info.ore.platinum"
+    },
+    {
+      "items": [
+        "theoria:raw_platinum"
+      ],
+      "key": "jei.theoria.info.raw.platinum"
+    },
+    {
+      "items": [
+        "minecraft:gold_ore",
+        "minecraft:deepslate_gold_ore"
+      ],
+      "key": "jei.theoria.info.ore.gold"
+    },
+    {
+      "items": [
+        "theoria:tin_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.tin"
+    },
+    {
+      "items": [
+        "theoria:tin_block"
+      ],
+      "key": "jei.theoria.info.block.tin"
+    },
+    {
+      "items": [
+        "theoria:tin_slab",
+        "theoria:tin_stairs",
+        "theoria:tin_door",
+        "theoria:tin_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.tin"
+    },
+    {
+      "items": [
+        "theoria:tin_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.tin"
+    },
+    {
+      "items": [
+        "theoria:bronze_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.bronze"
+    },
+    {
+      "items": [
+        "theoria:bronze_block"
+      ],
+      "key": "jei.theoria.info.block.bronze"
+    },
+    {
+      "items": [
+        "theoria:bronze_slab",
+        "theoria:bronze_stairs",
+        "theoria:bronze_door",
+        "theoria:bronze_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.bronze"
+    },
+    {
+      "items": [
+        "theoria:bronze_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.bronze"
+    },
+    {
+      "items": [
+        "theoria:lead_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.lead"
+    },
+    {
+      "items": [
+        "theoria:lead_block"
+      ],
+      "key": "jei.theoria.info.block.lead"
+    },
+    {
+      "items": [
+        "theoria:lead_slab",
+        "theoria:lead_stairs",
+        "theoria:lead_door",
+        "theoria:lead_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.lead"
+    },
+    {
+      "items": [
+        "theoria:lead_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.lead"
+    },
+    {
+      "items": [
+        "theoria:zinc_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.zinc"
+    },
+    {
+      "items": [
+        "theoria:zinc_block"
+      ],
+      "key": "jei.theoria.info.block.zinc"
+    },
+    {
+      "items": [
+        "theoria:zinc_slab",
+        "theoria:zinc_stairs",
+        "theoria:zinc_door",
+        "theoria:zinc_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.zinc"
+    },
+    {
+      "items": [
+        "theoria:zinc_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.zinc"
+    },
+    {
+      "items": [
+        "theoria:brass_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.brass"
+    },
+    {
+      "items": [
+        "theoria:brass_block"
+      ],
+      "key": "jei.theoria.info.block.brass"
+    },
+    {
+      "items": [
+        "theoria:brass_slab",
+        "theoria:brass_stairs",
+        "theoria:brass_door",
+        "theoria:brass_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.brass"
+    },
+    {
+      "items": [
+        "theoria:brass_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.brass"
+    },
+    {
+      "items": [
+        "theoria:steel_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.steel"
+    },
+    {
+      "items": [
+        "theoria:steel_block"
+      ],
+      "key": "jei.theoria.info.block.steel"
+    },
+    {
+      "items": [
+        "theoria:steel_slab",
+        "theoria:steel_stairs",
+        "theoria:steel_door",
+        "theoria:steel_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.steel"
+    },
+    {
+      "items": [
+        "theoria:steel_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.steel"
+    },
+    {
+      "items": [
+        "theoria:silver_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.silver"
+    },
+    {
+      "items": [
+        "theoria:silver_block"
+      ],
+      "key": "jei.theoria.info.block.silver"
+    },
+    {
+      "items": [
+        "theoria:silver_slab",
+        "theoria:silver_stairs",
+        "theoria:silver_door",
+        "theoria:silver_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.silver"
+    },
+    {
+      "items": [
+        "theoria:silver_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.silver"
+    },
+    {
+      "items": [
+        "theoria:nickel_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.nickel"
+    },
+    {
+      "items": [
+        "theoria:nickel_block"
+      ],
+      "key": "jei.theoria.info.block.nickel"
+    },
+    {
+      "items": [
+        "theoria:nickel_slab",
+        "theoria:nickel_stairs",
+        "theoria:nickel_door",
+        "theoria:nickel_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.nickel"
+    },
+    {
+      "items": [
+        "theoria:nickel_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.nickel"
+    },
+    {
+      "items": [
+        "theoria:chromium_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.chromium"
+    },
+    {
+      "items": [
+        "theoria:chromium_block"
+      ],
+      "key": "jei.theoria.info.block.chromium"
+    },
+    {
+      "items": [
+        "theoria:chromium_slab",
+        "theoria:chromium_stairs",
+        "theoria:chromium_door",
+        "theoria:chromium_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.chromium"
+    },
+    {
+      "items": [
+        "theoria:chromium_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.chromium"
+    },
+    {
+      "items": [
+        "theoria:stainless_steel_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.stainless_steel"
+    },
+    {
+      "items": [
+        "theoria:stainless_steel_block"
+      ],
+      "key": "jei.theoria.info.block.stainless_steel"
+    },
+    {
+      "items": [
+        "theoria:stainless_steel_slab",
+        "theoria:stainless_steel_stairs",
+        "theoria:stainless_steel_door",
+        "theoria:stainless_steel_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.stainless_steel"
+    },
+    {
+      "items": [
+        "theoria:stainless_steel_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.stainless_steel"
+    },
+    {
+      "items": [
+        "theoria:tungsten_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.tungsten"
+    },
+    {
+      "items": [
+        "theoria:tungsten_block"
+      ],
+      "key": "jei.theoria.info.block.tungsten"
+    },
+    {
+      "items": [
+        "theoria:tungsten_slab",
+        "theoria:tungsten_stairs",
+        "theoria:tungsten_door",
+        "theoria:tungsten_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.tungsten"
+    },
+    {
+      "items": [
+        "theoria:tungsten_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.tungsten"
+    },
+    {
+      "items": [
+        "theoria:tungsten_carbide_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.tungsten_carbide"
+    },
+    {
+      "items": [
+        "theoria:tungsten_carbide_block"
+      ],
+      "key": "jei.theoria.info.block.tungsten_carbide"
+    },
+    {
+      "items": [
+        "theoria:tungsten_carbide_slab",
+        "theoria:tungsten_carbide_stairs",
+        "theoria:tungsten_carbide_door",
+        "theoria:tungsten_carbide_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.tungsten_carbide"
+    },
+    {
+      "items": [
+        "theoria:tungsten_carbide_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.tungsten_carbide"
+    },
+    {
+      "items": [
+        "theoria:cobalt_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.cobalt"
+    },
+    {
+      "items": [
+        "theoria:cobalt_block"
+      ],
+      "key": "jei.theoria.info.block.cobalt"
+    },
+    {
+      "items": [
+        "theoria:cobalt_slab",
+        "theoria:cobalt_stairs",
+        "theoria:cobalt_door",
+        "theoria:cobalt_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.cobalt"
+    },
+    {
+      "items": [
+        "theoria:cobalt_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.cobalt"
+    },
+    {
+      "items": [
+        "theoria:vanadium_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.vanadium"
+    },
+    {
+      "items": [
+        "theoria:vanadium_block"
+      ],
+      "key": "jei.theoria.info.block.vanadium"
+    },
+    {
+      "items": [
+        "theoria:vanadium_slab",
+        "theoria:vanadium_stairs",
+        "theoria:vanadium_door",
+        "theoria:vanadium_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.vanadium"
+    },
+    {
+      "items": [
+        "theoria:vanadium_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.vanadium"
+    },
+    {
+      "items": [
+        "theoria:vanadium_steel_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.vanadium_steel"
+    },
+    {
+      "items": [
+        "theoria:vanadium_steel_block"
+      ],
+      "key": "jei.theoria.info.block.vanadium_steel"
+    },
+    {
+      "items": [
+        "theoria:vanadium_steel_slab",
+        "theoria:vanadium_steel_stairs",
+        "theoria:vanadium_steel_door",
+        "theoria:vanadium_steel_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.vanadium_steel"
+    },
+    {
+      "items": [
+        "theoria:vanadium_steel_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.vanadium_steel"
+    },
+    {
+      "items": [
+        "theoria:titanium_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.titanium"
+    },
+    {
+      "items": [
+        "theoria:titanium_block"
+      ],
+      "key": "jei.theoria.info.block.titanium"
+    },
+    {
+      "items": [
+        "theoria:titanium_slab",
+        "theoria:titanium_stairs",
+        "theoria:titanium_door",
+        "theoria:titanium_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.titanium"
+    },
+    {
+      "items": [
+        "theoria:titanium_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.titanium"
+    },
+    {
+      "items": [
+        "theoria:adamantite_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.adamantite"
+    },
+    {
+      "items": [
+        "theoria:adamantite_block"
+      ],
+      "key": "jei.theoria.info.block.adamantite"
+    },
+    {
+      "items": [
+        "theoria:adamantite_slab",
+        "theoria:adamantite_stairs",
+        "theoria:adamantite_door",
+        "theoria:adamantite_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.adamantite"
+    },
+    {
+      "items": [
+        "theoria:adamantite_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.adamantite"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit"
+      ],
+      "key": "jei.theoria.info.ingot.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit_block"
+      ],
+      "key": "jei.theoria.info.block.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit_slab",
+        "theoria:lonsdaleit_stairs",
+        "theoria:lonsdaleit_door",
+        "theoria:lonsdaleit_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:iridium_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.iridium"
+    },
+    {
+      "items": [
+        "theoria:iridium_block"
+      ],
+      "key": "jei.theoria.info.block.iridium"
+    },
+    {
+      "items": [
+        "theoria:iridium_slab",
+        "theoria:iridium_stairs",
+        "theoria:iridium_door",
+        "theoria:iridium_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.iridium"
+    },
+    {
+      "items": [
+        "theoria:iridium_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.iridium"
+    },
+    {
+      "items": [
+        "theoria:mithril_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.mithril"
+    },
+    {
+      "items": [
+        "theoria:mithril_block"
+      ],
+      "key": "jei.theoria.info.block.mithril"
+    },
+    {
+      "items": [
+        "theoria:mithril_slab",
+        "theoria:mithril_stairs",
+        "theoria:mithril_door",
+        "theoria:mithril_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.mithril"
+    },
+    {
+      "items": [
+        "theoria:mithril_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.mithril"
+    },
+    {
+      "items": [
+        "theoria:osmium_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.osmium"
+    },
+    {
+      "items": [
+        "theoria:osmium_block"
+      ],
+      "key": "jei.theoria.info.block.osmium"
+    },
+    {
+      "items": [
+        "theoria:osmium_slab",
+        "theoria:osmium_stairs",
+        "theoria:osmium_door",
+        "theoria:osmium_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.osmium"
+    },
+    {
+      "items": [
+        "theoria:osmium_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.osmium"
+    },
+    {
+      "items": [
+        "theoria:orichalcum_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:orichalcum_block"
+      ],
+      "key": "jei.theoria.info.block.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:orichalcum_slab",
+        "theoria:orichalcum_stairs",
+        "theoria:orichalcum_door",
+        "theoria:orichalcum_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:orichalcum_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:star_steel_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.star_steel"
+    },
+    {
+      "items": [
+        "theoria:star_steel_block"
+      ],
+      "key": "jei.theoria.info.block.star_steel"
+    },
+    {
+      "items": [
+        "theoria:star_steel_slab",
+        "theoria:star_steel_stairs",
+        "theoria:star_steel_door",
+        "theoria:star_steel_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.star_steel"
+    },
+    {
+      "items": [
+        "theoria:star_steel_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.star_steel"
+    },
+    {
+      "items": [
+        "theoria:platinum_ingot"
+      ],
+      "key": "jei.theoria.info.ingot.platinum"
+    },
+    {
+      "items": [
+        "theoria:platinum_block"
+      ],
+      "key": "jei.theoria.info.block.platinum"
+    },
+    {
+      "items": [
+        "theoria:platinum_slab",
+        "theoria:platinum_stairs",
+        "theoria:platinum_door",
+        "theoria:platinum_trapdoor"
+      ],
+      "key": "jei.theoria.info.products.platinum"
+    },
+    {
+      "items": [
+        "theoria:platinum_anvil"
+      ],
+      "key": "jei.theoria.info.anvil.platinum"
+    },
+    {
+      "items": [
+        "theoria:carbon_dust"
+      ],
+      "key": "jei.theoria.info.carbon_dust"
+    },
+    {
+      "items": [
+        "minecraft:leather_helmet",
+        "minecraft:leather_chestplate",
+        "minecraft:leather_leggings",
+        "minecraft:leather_boots"
+      ],
+      "key": "jei.theoria.info.gear.leather"
+    },
+    {
+      "items": [
+        "theoria:tin_helmet",
+        "theoria:tin_chestplate",
+        "theoria:tin_leggings",
+        "theoria:tin_boots"
+      ],
+      "key": "jei.theoria.info.gear.tin"
+    },
+    {
+      "items": [
+        "minecraft:copper_helmet",
+        "minecraft:copper_chestplate",
+        "minecraft:copper_leggings",
+        "minecraft:copper_boots",
+        "minecraft:copper_sword",
+        "minecraft:copper_axe",
+        "minecraft:copper_pickaxe",
+        "minecraft:copper_shovel",
+        "minecraft:copper_hoe",
+        "minecraft:copper_spear"
+      ],
+      "key": "jei.theoria.info.gear.copper"
+    },
+    {
+      "items": [
+        "theoria:bronze_helmet",
+        "theoria:bronze_chestplate",
+        "theoria:bronze_leggings",
+        "theoria:bronze_boots",
+        "theoria:bronze_sword",
+        "theoria:bronze_axe",
+        "theoria:bronze_pickaxe",
+        "theoria:bronze_shovel",
+        "theoria:bronze_hoe",
+        "theoria:bronze_spear"
+      ],
+      "key": "jei.theoria.info.gear.bronze"
+    },
+    {
+      "items": [
+        "theoria:lead_helmet",
+        "theoria:lead_chestplate",
+        "theoria:lead_leggings",
+        "theoria:lead_boots",
+        "theoria:lead_sword",
+        "theoria:lead_axe",
+        "theoria:lead_pickaxe",
+        "theoria:lead_shovel",
+        "theoria:lead_hoe",
+        "theoria:lead_spear"
+      ],
+      "key": "jei.theoria.info.gear.lead"
+    },
+    {
+      "items": [
+        "minecraft:iron_helmet",
+        "minecraft:iron_chestplate",
+        "minecraft:iron_leggings",
+        "minecraft:iron_boots",
+        "minecraft:iron_sword",
+        "minecraft:iron_axe",
+        "minecraft:iron_pickaxe",
+        "minecraft:iron_shovel",
+        "minecraft:iron_hoe",
+        "minecraft:iron_spear"
+      ],
+      "key": "jei.theoria.info.gear.iron"
+    },
+    {
+      "items": [
+        "minecraft:golden_helmet",
+        "minecraft:golden_chestplate",
+        "minecraft:golden_leggings",
+        "minecraft:golden_boots",
+        "minecraft:golden_sword",
+        "minecraft:golden_axe",
+        "minecraft:golden_pickaxe",
+        "minecraft:golden_shovel",
+        "minecraft:golden_hoe",
+        "minecraft:golden_spear"
+      ],
+      "key": "jei.theoria.info.gear.gold"
+    },
+    {
+      "items": [
+        "theoria:brass_helmet",
+        "theoria:brass_chestplate",
+        "theoria:brass_leggings",
+        "theoria:brass_boots",
+        "theoria:brass_sword",
+        "theoria:brass_axe",
+        "theoria:brass_pickaxe",
+        "theoria:brass_shovel",
+        "theoria:brass_hoe",
+        "theoria:brass_spear"
+      ],
+      "key": "jei.theoria.info.gear.brass"
+    },
+    {
+      "items": [
+        "theoria:steel_helmet",
+        "theoria:steel_chestplate",
+        "theoria:steel_leggings",
+        "theoria:steel_boots",
+        "theoria:steel_sword",
+        "theoria:steel_axe",
+        "theoria:steel_pickaxe",
+        "theoria:steel_shovel",
+        "theoria:steel_hoe",
+        "theoria:steel_spear"
+      ],
+      "key": "jei.theoria.info.gear.steel"
+    },
+    {
+      "items": [
+        "theoria:silver_helmet",
+        "theoria:silver_chestplate",
+        "theoria:silver_leggings",
+        "theoria:silver_boots",
+        "theoria:silver_sword",
+        "theoria:silver_axe",
+        "theoria:silver_pickaxe",
+        "theoria:silver_shovel",
+        "theoria:silver_hoe",
+        "theoria:silver_spear"
+      ],
+      "key": "jei.theoria.info.gear.silver"
+    },
+    {
+      "items": [
+        "theoria:nickel_helmet",
+        "theoria:nickel_chestplate",
+        "theoria:nickel_leggings",
+        "theoria:nickel_boots",
+        "theoria:nickel_sword",
+        "theoria:nickel_axe",
+        "theoria:nickel_pickaxe",
+        "theoria:nickel_shovel",
+        "theoria:nickel_hoe",
+        "theoria:nickel_spear"
+      ],
+      "key": "jei.theoria.info.gear.nickel"
+    },
+    {
+      "items": [
+        "theoria:chromium_helmet",
+        "theoria:chromium_chestplate",
+        "theoria:chromium_leggings",
+        "theoria:chromium_boots",
+        "theoria:chromium_sword",
+        "theoria:chromium_axe",
+        "theoria:chromium_pickaxe",
+        "theoria:chromium_shovel",
+        "theoria:chromium_hoe",
+        "theoria:chromium_spear"
+      ],
+      "key": "jei.theoria.info.gear.chromium"
+    },
+    {
+      "items": [
+        "theoria:stainless_steel_helmet",
+        "theoria:stainless_steel_chestplate",
+        "theoria:stainless_steel_leggings",
+        "theoria:stainless_steel_boots",
+        "theoria:stainless_steel_sword",
+        "theoria:stainless_steel_axe",
+        "theoria:stainless_steel_pickaxe",
+        "theoria:stainless_steel_shovel",
+        "theoria:stainless_steel_hoe",
+        "theoria:stainless_steel_spear"
+      ],
+      "key": "jei.theoria.info.gear.stainless_steel"
+    },
+    {
+      "items": [
+        "theoria:tungsten_helmet",
+        "theoria:tungsten_chestplate",
+        "theoria:tungsten_leggings",
+        "theoria:tungsten_boots",
+        "theoria:tungsten_sword",
+        "theoria:tungsten_axe",
+        "theoria:tungsten_pickaxe",
+        "theoria:tungsten_shovel",
+        "theoria:tungsten_hoe",
+        "theoria:tungsten_spear"
+      ],
+      "key": "jei.theoria.info.gear.tungsten"
+    },
+    {
+      "items": [
+        "theoria:tungsten_carbide_helmet",
+        "theoria:tungsten_carbide_chestplate",
+        "theoria:tungsten_carbide_leggings",
+        "theoria:tungsten_carbide_boots",
+        "theoria:tungsten_carbide_sword",
+        "theoria:tungsten_carbide_axe",
+        "theoria:tungsten_carbide_pickaxe",
+        "theoria:tungsten_carbide_shovel",
+        "theoria:tungsten_carbide_hoe",
+        "theoria:tungsten_carbide_spear"
+      ],
+      "key": "jei.theoria.info.gear.tungsten_carbide"
+    },
+    {
+      "items": [
+        "theoria:cobalt_helmet",
+        "theoria:cobalt_chestplate",
+        "theoria:cobalt_leggings",
+        "theoria:cobalt_boots",
+        "theoria:cobalt_sword",
+        "theoria:cobalt_axe",
+        "theoria:cobalt_pickaxe",
+        "theoria:cobalt_shovel",
+        "theoria:cobalt_hoe",
+        "theoria:cobalt_spear"
+      ],
+      "key": "jei.theoria.info.gear.cobalt"
+    },
+    {
+      "items": [
+        "theoria:vanadium_helmet",
+        "theoria:vanadium_chestplate",
+        "theoria:vanadium_leggings",
+        "theoria:vanadium_boots",
+        "theoria:vanadium_sword",
+        "theoria:vanadium_axe",
+        "theoria:vanadium_pickaxe",
+        "theoria:vanadium_shovel",
+        "theoria:vanadium_hoe",
+        "theoria:vanadium_spear"
+      ],
+      "key": "jei.theoria.info.gear.vanadium"
+    },
+    {
+      "items": [
+        "theoria:vanadium_steel_helmet",
+        "theoria:vanadium_steel_chestplate",
+        "theoria:vanadium_steel_leggings",
+        "theoria:vanadium_steel_boots",
+        "theoria:vanadium_steel_sword",
+        "theoria:vanadium_steel_axe",
+        "theoria:vanadium_steel_pickaxe",
+        "theoria:vanadium_steel_shovel",
+        "theoria:vanadium_steel_hoe",
+        "theoria:vanadium_steel_spear"
+      ],
+      "key": "jei.theoria.info.gear.vanadium_steel"
+    },
+    {
+      "items": [
+        "minecraft:diamond_helmet",
+        "minecraft:diamond_chestplate",
+        "minecraft:diamond_leggings",
+        "minecraft:diamond_boots",
+        "minecraft:diamond_sword",
+        "minecraft:diamond_axe",
+        "minecraft:diamond_pickaxe",
+        "minecraft:diamond_shovel",
+        "minecraft:diamond_hoe",
+        "minecraft:diamond_spear"
+      ],
+      "key": "jei.theoria.info.gear.diamond"
+    },
+    {
+      "items": [
+        "theoria:titanium_helmet",
+        "theoria:titanium_chestplate",
+        "theoria:titanium_leggings",
+        "theoria:titanium_boots",
+        "theoria:titanium_sword",
+        "theoria:titanium_axe",
+        "theoria:titanium_pickaxe",
+        "theoria:titanium_shovel",
+        "theoria:titanium_hoe",
+        "theoria:titanium_spear"
+      ],
+      "key": "jei.theoria.info.gear.titanium"
+    },
+    {
+      "items": [
+        "theoria:adamantite_helmet",
+        "theoria:adamantite_chestplate",
+        "theoria:adamantite_leggings",
+        "theoria:adamantite_boots",
+        "theoria:adamantite_sword",
+        "theoria:adamantite_axe",
+        "theoria:adamantite_pickaxe",
+        "theoria:adamantite_shovel",
+        "theoria:adamantite_hoe",
+        "theoria:adamantite_spear"
+      ],
+      "key": "jei.theoria.info.gear.adamantite"
+    },
+    {
+      "items": [
+        "theoria:lonsdaleit_helmet",
+        "theoria:lonsdaleit_chestplate",
+        "theoria:lonsdaleit_leggings",
+        "theoria:lonsdaleit_boots",
+        "theoria:lonsdaleit_sword",
+        "theoria:lonsdaleit_axe",
+        "theoria:lonsdaleit_pickaxe",
+        "theoria:lonsdaleit_shovel",
+        "theoria:lonsdaleit_hoe",
+        "theoria:lonsdaleit_spear"
+      ],
+      "key": "jei.theoria.info.gear.lonsdaleit"
+    },
+    {
+      "items": [
+        "theoria:iridium_helmet",
+        "theoria:iridium_chestplate",
+        "theoria:iridium_leggings",
+        "theoria:iridium_boots",
+        "theoria:iridium_sword",
+        "theoria:iridium_axe",
+        "theoria:iridium_pickaxe",
+        "theoria:iridium_shovel",
+        "theoria:iridium_hoe",
+        "theoria:iridium_spear"
+      ],
+      "key": "jei.theoria.info.gear.iridium"
+    },
+    {
+      "items": [
+        "theoria:mithril_helmet",
+        "theoria:mithril_chestplate",
+        "theoria:mithril_leggings",
+        "theoria:mithril_boots",
+        "theoria:mithril_sword",
+        "theoria:mithril_axe",
+        "theoria:mithril_pickaxe",
+        "theoria:mithril_shovel",
+        "theoria:mithril_hoe",
+        "theoria:mithril_spear"
+      ],
+      "key": "jei.theoria.info.gear.mithril"
+    },
+    {
+      "items": [
+        "theoria:osmium_helmet",
+        "theoria:osmium_chestplate",
+        "theoria:osmium_leggings",
+        "theoria:osmium_boots",
+        "theoria:osmium_sword",
+        "theoria:osmium_axe",
+        "theoria:osmium_pickaxe",
+        "theoria:osmium_shovel",
+        "theoria:osmium_hoe",
+        "theoria:osmium_spear"
+      ],
+      "key": "jei.theoria.info.gear.osmium"
+    },
+    {
+      "items": [
+        "theoria:orichalcum_helmet",
+        "theoria:orichalcum_chestplate",
+        "theoria:orichalcum_leggings",
+        "theoria:orichalcum_boots",
+        "theoria:orichalcum_sword",
+        "theoria:orichalcum_axe",
+        "theoria:orichalcum_pickaxe",
+        "theoria:orichalcum_shovel",
+        "theoria:orichalcum_hoe",
+        "theoria:orichalcum_spear"
+      ],
+      "key": "jei.theoria.info.gear.orichalcum"
+    },
+    {
+      "items": [
+        "theoria:star_steel_helmet",
+        "theoria:star_steel_chestplate",
+        "theoria:star_steel_leggings",
+        "theoria:star_steel_boots",
+        "theoria:star_steel_sword",
+        "theoria:star_steel_axe",
+        "theoria:star_steel_pickaxe",
+        "theoria:star_steel_shovel",
+        "theoria:star_steel_hoe",
+        "theoria:star_steel_spear"
+      ],
+      "key": "jei.theoria.info.gear.star_steel"
+    },
+    {
+      "items": [
+        "theoria:platinum_helmet",
+        "theoria:platinum_chestplate",
+        "theoria:platinum_leggings",
+        "theoria:platinum_boots",
+        "theoria:platinum_sword",
+        "theoria:platinum_axe",
+        "theoria:platinum_pickaxe",
+        "theoria:platinum_shovel",
+        "theoria:platinum_hoe",
+        "theoria:platinum_spear"
+      ],
+      "key": "jei.theoria.info.gear.platinum"
+    },
+    {
+      "items": [
+        "theoria:catalyst/power",
+        "theoria:catalyst/attack_speed",
+        "theoria:catalyst/crit_chance",
+        "theoria:catalyst/crit_damage",
+        "theoria:catalyst/life_steal",
+        "theoria:catalyst/armor",
+        "theoria:catalyst/toughness",
+        "theoria:catalyst/max_health",
+        "theoria:catalyst/thorns",
+        "theoria:catalyst/steadfast",
+        "theoria:catalyst/sprint",
+        "theoria:catalyst/leap",
+        "theoria:catalyst/featherfall",
+        "theoria:catalyst/saturation",
+        "theoria:catalyst/reach",
+        "theoria:catalyst/excavation",
+        "theoria:catalyst/fortune_luck",
+        "theoria:catalyst/frost",
+        "theoria:catalyst/fire",
+        "theoria:catalyst/lightning",
+        "theoria:catalyst/poison",
+        "theoria:catalyst/wither",
+        "theoria:catalyst/cleave",
+        "theoria:catalyst/bleed",
+        "theoria:catalyst/radiance",
+        "theoria:catalyst/umbra",
+        "theoria:catalyst/tempest",
+        "theoria:catalyst/gravity",
+        "theoria:catalyst/restoration",
+        "theoria:catalyst/ranged_power",
+        "theoria:catalyst/erudition"
+      ],
+      "key": "jei.theoria.info.catalyst"
+    },
+    {
+      "items": [
+        "theoria:catalyst_dust"
+      ],
+      "key": "jei.theoria.info.material.catalyst_dust"
+    },
+    {
+      "items": [
+        "theoria:catalyst_essence"
+      ],
+      "key": "jei.theoria.info.material.catalyst_essence"
+    },
+    {
+      "items": [
+        "theoria:catalyst_core"
+      ],
+      "key": "jei.theoria.info.material.catalyst_core"
+    },
+    {
+      "items": [
+        "theoria:catalyst_forge"
+      ],
+      "key": "jei.theoria.info.catalyst_forge"
+    },
+    {
+      "items": [
+        "theoria:heart_crystal"
+      ],
+      "key": "jei.theoria.info.heart_crystal"
+    },
+    {
+      "items": [
+        "theoria:oblivion_orb"
+      ],
+      "key": "jei.theoria.info.oblivion_orb"
+    }
+  ]
+}

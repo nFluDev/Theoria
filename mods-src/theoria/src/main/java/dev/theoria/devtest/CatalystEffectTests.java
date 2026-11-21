@@ -209,7 +209,7 @@ final class CatalystEffectTests {
         // Netherite does not touch virtual levels; the real part is unaffected by catalysts
         ItemStack sword = CatalystTests.withCatalysts(new ItemStack(Items.DIAMOND_SWORD), CatalystTests.slot("frost", 3));
         sword.set(CatalystComponents.CATALYSTS.get(), new Catalysts(Catalysts.of(sword).slots(), 4));
-        h.assertValueEqual(sword.getEnchantmentLevel(CatalystTests.theoria(level, "frost")), CatalystRules.encode(8, 3), "Netherite leaves a virtual P alone");
+        h.assertValueEqual(sword.getEnchantmentLevel(CatalystTests.theoria(level, "frost")), CatalystRules.encode(9, 3), "Netherite leaves a virtual P alone");
 
         // innate traits (innate.csv): every row yields the stated effective level on every item it names
         int innateChecks = 0;

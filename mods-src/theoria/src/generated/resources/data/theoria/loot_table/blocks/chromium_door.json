@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "theoria:blocks/chromium_door",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "theoria:chromium_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "theoria:chromium_door",
+            "state": {
+              "half": "lower"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

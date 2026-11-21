@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:nickel_block"
+  ],
+  "result": {
+    "id": "theoria:nickel_ingot",
+    "count": 9
+  },
+  "group": "nickel_ingot"
+}

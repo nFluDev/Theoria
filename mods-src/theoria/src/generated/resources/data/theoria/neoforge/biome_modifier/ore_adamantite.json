@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#theoria:has_ore/adamantite",
+  "features": "theoria:ore_adamantite",
+  "step": "underground_ores"
+}

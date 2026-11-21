@@ -1,8 +1,15 @@
 {
   "values": [
     "theoria:tin_ore",
+    "theoria:lead_ore",
+    "theoria:zinc_ore",
+    "theoria:silver_ore",
+    "theoria:nickel_ore",
+    "theoria:chromium_ore",
+    "theoria:tungsten_ore",
     "theoria:titanium_ore",
     "theoria:lonsdaleit_ore",
+    "theoria:iridium_ore",
     "theoria:orichalcum_ore"
   ]
 }

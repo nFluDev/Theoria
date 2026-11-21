@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:ice_graveyard",
+    "theoria:shadow_forest",
+    "#c:is_snowy",
+    "#minecraft:is_taiga",
+    "#minecraft:is_forest"
+  ]
+}

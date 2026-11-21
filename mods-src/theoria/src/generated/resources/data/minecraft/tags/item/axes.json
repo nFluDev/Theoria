@@ -1,9 +1,26 @@
 {
   "values": [
+    "theoria:bronze_axe",
+    "theoria:lead_axe",
+    "theoria:brass_axe",
+    "theoria:steel_axe",
+    "theoria:silver_axe",
+    "theoria:nickel_axe",
+    "theoria:chromium_axe",
+    "theoria:stainless_steel_axe",
+    "theoria:tungsten_axe",
+    "theoria:tungsten_carbide_axe",
     "theoria:cobalt_axe",
+    "theoria:vanadium_axe",
+    "theoria:vanadium_steel_axe",
+    "theoria:titanium_axe",
+    "theoria:adamantite_axe",
     "theoria:lonsdaleit_axe",
+    "theoria:iridium_axe",
     "theoria:mithril_axe",
+    "theoria:osmium_axe",
     "theoria:orichalcum_axe",
+    "theoria:star_steel_axe",
     "theoria:platinum_axe"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:adamantite"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:adamantite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:adamantite"
+      }
+    ]
+  }
+}

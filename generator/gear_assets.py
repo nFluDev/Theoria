@@ -6,6 +6,7 @@ import json
 
 import gear_art
 import gear_model as G
+import gear_products as P
 import tiers
 
 NETHERITE_GEAR = [f"minecraft:netherite_{p}" for p in G.PIECES + ("sword", "axe", "pickaxe", "shovel", "hoe", "spear")] + [
@@ -60,6 +61,7 @@ def block_entries(model):
         out.append(dict(id=name, kind="ore", hardness=hardness, resistance=hardness, xp_min=int(o["xp_min"]), xp_max=int(o["xp_max"]), ore=o["id"]))
     for m, name in G.storage_blocks(model):
         out.append(dict(id=name, kind="storage", hardness=5.0, resistance=6.0, material=m["id"]))
+    out.extend(P.block_entries(model))   # Faz 13: yarım blok / merdiven / kapı / tuzak kapısı
     return out
 
 
@@ -68,10 +70,20 @@ def item_entries(model):
     return [dict(id=n) for n in names]
 
 
+def _step(m):
+    """Gear ADIMI: zırhı olan malzemede gear_steps.csv, yalnız aleti olanda tools.csv; ikisi de yoksa (çinko gibi yalnız hammadde) 0."""
+    return int(m["tier"]["step"]) if m["armor"] else int(m["tool"]["idx"]) if m["tools"] else 0
+
+
+def _idx(m):
+    """Savaş kademesi (katalizör ev sahibi kademesi): adım // 2."""
+    return int(m["tier"]["tier"]) if m["armor"] else _step(m) // 2
+
+
 def gear_json(model, spears):
     mats = []
     for m in model["materials"]:
-        mats.append(dict(id=m["id"], vanilla=m["vanilla"], idx=int(m["tier"]["idx"]) if m["armor"] else int(m["tool"]["idx"]), prefix=m["prefix"], enchantability=m["enchantability"], equip_sound=m["equip_sound"],
+        mats.append(dict(id=m["id"], vanilla=m["vanilla"], idx=_idx(m), step=_step(m), prefix=m["prefix"], enchantability=m["enchantability"], equip_sound=m["equip_sound"],
                          ingredient=m["ingredient"], armor=armor_entry(m) if m["armor"] else None,
                          tools=tool_entry(m, spears) if m["tools"] else None))
     gates = [dict(ore=g["ore"], tool_idx=int(g["tool_idx"]),
@@ -103,6 +115,9 @@ def lang(model):
     for o, name, deep in G.ore_blocks(model):
         en[f"block.theoria.{name}"] = ("Deepslate " if deep else "") + f"{o['en']} Ore"
         tr[f"block.theoria.{name}"] = ("Derin " if deep else "") + f"{o['tr']} Cevheri"
+    pen, ptr = P.lang(model)
+    en.update(pen)
+    tr.update(ptr)
     return en, tr
 
 
@@ -163,6 +178,7 @@ def resource_files(model, spears):
             out[f"{root}textures/{path}.png"] = data
     out.update(plain_items(model, root))
     out.update(blocks(model, root))
+    out.update(P.asset_files(model, root, item_definition, flat_model))
     return out
 
 
@@ -185,7 +201,9 @@ def plain_items(model, root):
 
 
 # vanilla cevher dokusu desenleri: yeni cevher → hangi vanilla cevherin beneklerini ödünç alır (görsel çeşitlilik)
-ORE_PATTERN = {"tin": "iron", "cobalt": "lapis", "titanium": "gold", "lonsdaleit": "diamond", "mithril": "emerald", "orichalcum": "copper", "platinum": "redstone"}
+ORE_PATTERN = {"tin": "iron", "cobalt": "lapis", "titanium": "gold", "lonsdaleit": "diamond", "mithril": "emerald", "orichalcum": "copper", "platinum": "redstone",
+               "lead": "coal", "zinc": "lapis", "silver": "redstone", "nickel": "copper", "chromium": "emerald", "tungsten": "iron", "vanadium": "gold",
+               "adamantite": "diamond", "iridium": "lapis", "osmium": "copper"}
 
 
 def blocks(model, root):

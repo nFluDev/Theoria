@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "theoria:block/nickel_door_bottom",
+    "top": "theoria:block/nickel_door_top"
+  }
+}

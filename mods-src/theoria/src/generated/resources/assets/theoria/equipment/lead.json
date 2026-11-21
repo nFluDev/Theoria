@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "theoria:lead"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "theoria:lead"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "theoria:lead"
+      }
+    ]
+  }
+}

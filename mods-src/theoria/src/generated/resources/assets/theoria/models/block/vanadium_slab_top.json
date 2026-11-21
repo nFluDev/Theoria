@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "theoria:block/vanadium_block",
+    "top": "theoria:block/vanadium_block",
+    "side": "theoria:block/vanadium_block"
+  }
+}

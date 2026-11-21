@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "theoria:steel_ingot",
+    "theoria:steel_ingot",
+    "theoria:vanadium_ingot"
+  ],
+  "result": {
+    "id": "theoria:vanadium_steel_ingot",
+    "count": 2
+  }
+}

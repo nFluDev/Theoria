@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/bronze_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/bronze_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/bronze_block"
+    }
+  }
+}

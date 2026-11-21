@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/adamantite_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/adamantite_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/adamantite_block"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Faz 9b worldgen tek kaynağı (generator/biomes.py + generator/structures.py okur). Sayılar ilk deneme değerleridir: Chunky 5×1000 turu (kullanıcı kapısı) sonrası ayarlanıp dondurulur. havens: 16×16 chunk hücresi başına en çok 1 Haven ≈ 1000 chunk'ta 3-4 (S:M:L = 5:3:2).",
+  "_comment": "Faz 9b worldgen tek kaynağı (generator/biomes.py + generator/structures.py okur). Sayılar ilk deneme değerleridir: Chunky 5×1000 turu (kullanıcı kapısı) sonrası ayarlanıp dondurulur. havens: 16×16 chunk hücresi başına en çok 1 Haven ≈ 1000 chunk'ta 3-4 (S:M:L = 5:3:2). Faz 13 (2026-11-21, kullanıcı playtest): yapılar çok sıktı → aralıklar ≈ 2× açıldı (vanilla köy = 34): havens 16→32, vadi 9→18, harabe 20→40, zindan 24→40, kale 44→80. Yalnız yeni dünyalarda geçerli.",
   "region": {
     "name": "overworld",
     "weight": 3,
@@ -7,32 +7,32 @@
   },
   "sets": {
     "havens": {
-      "spacing": 16,
-      "separation": 6,
+      "spacing": 32,
+      "separation": 12,
       "salt": 91400101,
       "spread": "linear"
     },
     "havens_valley": {
-      "spacing": 9,
-      "separation": 3,
+      "spacing": 18,
+      "separation": 7,
       "salt": 91400102,
       "spread": "linear"
     },
     "ruins": {
-      "spacing": 20,
-      "separation": 8,
+      "spacing": 40,
+      "separation": 16,
       "salt": 91400103,
       "spread": "linear"
     },
     "dungeons": {
-      "spacing": 24,
-      "separation": 9,
+      "spacing": 40,
+      "separation": 16,
       "salt": 91400104,
       "spread": "linear"
     },
     "keeps": {
-      "spacing": 44,
-      "separation": 18,
+      "spacing": 80,
+      "separation": 32,
       "salt": 91400105,
       "spread": "linear"
     }
@@ -54,5 +54,25 @@
       9,
       13
     ]
+  },
+  "gold": {
+    "_comment": "Faz 13 (2026-11-21, kullanıcı: 'altın çok kolay bulunuyor ve çok güçlü'): vanilla Overworld altın damarları (ore_gold, ore_gold_lower, ore_gold_extra) kaldırılır; yerine seyrek yabani damar + kıyamet/kül/alev biyomlarında ev damarı. Yalnız yeni chunk'larda geçerli. Nether altın cevheri (nugget) dokunulmaz.",
+    "sparse": {
+      "rarity": 3,
+      "size": 6,
+      "min_y": -64,
+      "max_y": 16
+    },
+    "home": {
+      "count": 2,
+      "size": 8,
+      "min_y": -32,
+      "max_y": 48,
+      "biomes": [
+        "#c:is_badlands",
+        "ember_rift",
+        "ash_desert"
+      ]
+    }
   }
 }

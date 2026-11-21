@@ -22,6 +22,17 @@ public final class TheoriaConfig {
             .translation("theoria.configuration.curios_max_screen")
             .define("curios_max_screen", true);
 
+    /** Faz 13 essentials (/sethome /home /back /tpa): limits and cooldowns. */
+    public static final ModConfigSpec.IntValue HOME_LIMIT = LOCAL_BUILDER
+            .comment("How many named homes each player may set (/sethome).")
+            .defineInRange("home_limit", 5, 1, 100);
+    public static final ModConfigSpec.IntValue TELEPORT_COOLDOWN = LOCAL_BUILDER
+            .comment("Seconds between two /home, /back or accepted /tpa teleports (operators are exempt).")
+            .defineInRange("teleport_cooldown_seconds", 10, 0, 3600);
+    public static final ModConfigSpec.IntValue TPA_EXPIRY = LOCAL_BUILDER
+            .comment("Seconds a /tpa or /tpahere request stays open.")
+            .defineInRange("tpa_expiry_seconds", 60, 5, 3600);
+
     public static final ModConfigSpec LOCAL = LOCAL_BUILDER.build();
 
     private TheoriaConfig() {}
@@ -32,6 +43,18 @@ public final class TheoriaConfig {
 
     public static boolean curiosMax() {
         return !LOCAL.isLoaded() || CURIOS_MAX.get();
+    }
+
+    public static int homeLimit() {
+        return !LOCAL.isLoaded() ? 5 : HOME_LIMIT.get();
+    }
+
+    public static int teleportCooldownSeconds() {
+        return !LOCAL.isLoaded() ? 10 : TELEPORT_COOLDOWN.get();
+    }
+
+    public static int tpaExpirySeconds() {
+        return !LOCAL.isLoaded() ? 60 : TPA_EXPIRY.get();
     }
 
     public static boolean verbose() {

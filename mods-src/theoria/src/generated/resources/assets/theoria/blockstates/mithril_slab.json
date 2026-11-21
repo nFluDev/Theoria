@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "theoria:block/mithril_slab"
+    },
+    "type=top": {
+      "model": "theoria:block/mithril_slab_top"
+    },
+    "type=double": {
+      "model": "theoria:block/mithril_block"
+    }
+  }
+}

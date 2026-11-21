@@ -3,6 +3,46 @@
 Hepsi **taslak öneri**; isimler/dağılımlar senin onayınla değişir. Hepsi veri-güdümlü: bir satır = bir içerik.
 
 ## 1. Kademeler, madenler, öntanımlı özellikler
+
+### 1.0 GÜNCEL merdiven (Faz 13, 2026-11-21 — ADR-008 yol B uygulandı)
+Kullanıcı isteği (playtest sonrası): "altın çok kolay bulunuyor ve çok güçlü, ara madenler eklenmeli; 1 (deri), 3, 5, 7, 9, 11, 14, 17, 21, 24, 27, 29, 33, 38 gibi kısa aralıklarla artan zırh/silah ve uygun adlı yeni madenler." **14 savaş kademesi (mob/XP/katalizör ev sahibi) × 2 gear adımı = 28 adım.** Savaş dengesi (`sim.py`) kademe başına aynı kalır; çift adımlar kademenin ara basamağıdır (kılıç/dayanıklılık/kazı hızı kesirli `p = adım/2` ile).
+Zırh göğüslük dizisi **1, 3, 5, 7, 9, 11, 14, 17, 20, 24, 29, 33, 38, 41, 45, 49, 54, 59, 67, 74, 82, 90, 98, 107, 118, 130, 142** (kullanıcının dizisiyle aynı; tek sapma 21 yerine **20**: kademe-4 referans oyuncusunun "ölme süresi" bandı `sim.py`'de 21'de bozuluyordu). Altın artık **adım 6** (göğüs 14, demir 11'in hemen üstü) ve nadir; vanilla altın damarı kaldırıldı, yerine seyrek yabani damar + badlands/kül çölü/ember rift'te ev damarı (`data/worldgen.json` `gold`).
+**Yeni cevherler ve alaşımlar:** Kurşun, Çinko (yalnız alaşım hammaddesi), Pirinç (Bakır+Çinko), Gümüş, Nikel, Krom, Paslanmaz Çelik (Çelik+Krom+Nikel), Tungsten, Tungsten Karbür, Vanadyum, Vanadyum Çeliği, Adamantit, İridyum, Osmiyum, Yıldız Çeliği (Platin+Lonsdaleit+İridyum) — tam liste ve her birinin nerede çıktığı oyun içi JEI bilgi sayfasında (`generator/jei_info.py`).
+**Her malzemeden beş yapı ürünü (saf artı, 24 malzeme × 5 = 120 blok):** yarım blok, merdiven, kapı, tuzak kapısı, **örs** — `generator/gear_products.py`, `materials.csv` satırı eklemek yeter. Kapı/tuzak kapısı elle açılır (bakır seti), kazı kapısı depolama bloğuyla aynıdır. **Örs** çatlamaz (`#minecraft:anvil`'de bilerek değil); her kullanımda küçük bir yok olma şansı vardır, şans `tiers.py` `anvil_break_chance(adım) = 0,04 × 0,85^adım` (vanilla 3 aşama ≈ 25 kullanım; adım 0 ≈ aynı ömür, adım 27'de ≈ 2000 kullanım), patlama direnci 1200 (vanilla örs).
+Güncel adım tablosu (`python3 -I tools/balance/tiers.py --gear`; tek kaynak `data/balance/gear_steps.csv`):
+
+| adim | Malzeme | Kademe | Kask | Gogus | Pantolon | Bot | Takim | Sertlik | Zirh dayan. | Kilic | Alet dayan. | Kaynak |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|
+| 0 | Deri | 0 | 1 | 1 | 1 | 1 | 4 | 0 | 80 | 4.0 | 80 | inek/at derisi |
+| 1 | Kalay | 0 | 1 | 3 | 2 | 1 | 7 | 0 | 98 | 4.6 | 98 | cevher: Kalay |
+| 2 | Bakir | 1 | 2 | 5 | 4 | 2 | 13 | 0 | 120 | 5.2 | 120 | vanilla bakir |
+| 3 | Bronz | 1 | 3 | 7 | 5 | 3 | 18 | 0 | 147 | 5.9 | 147 | alasim: Kalay + Bakir |
+| 4 | Kursun | 2 | 3 | 9 | 7 | 3 | 22 | 0 | 180 | 6.8 | 180 | cevher: Kursun (YENI) |
+| 5 | Demir | 2 | 4 | 11 | 8 | 4 | 27 | 0 | 220 | 7.7 | 220 | vanilla demir |
+| 6 | Altin | 3 | 5 | 14 | 10 | 5 | 34 | 0 | 270 | 8.8 | 270 | vanilla altin (artik nadir + zayif) |
+| 7 | Pirinc | 3 | 6 | 17 | 13 | 6 | 42 | 0 | 331 | 10.0 | 331 | alasim: Bakir + Cinko (YENI) |
+| 8 | Celik | 4 | 8 | 20 | 15 | 8 | 51 | 0 | 405 | 11.4 | 405 | alasim: Demir + Karbon Tozu |
+| 9 | Gumus | 4 | 9 | 24 | 18 | 9 | 60 | 0 | 496 | 13.0 | 496 | cevher: Gumus (YENI) |
+| 10 | Nikel | 5 | 10 | 27 | 20 | 10 | 67 | 0 | 608 | 14.9 | 608 | cevher: Nikel (YENI) |
+| 11 | Krom | 5 | 11 | 29 | 22 | 11 | 73 | 0 | 744 | 16.9 | 744 | cevher: Krom (YENI) |
+| 12 | Paslanmaz Celik | 6 | 12 | 33 | 25 | 12 | 82 | 0 | 911 | 19.3 | 911 | alasim: Celik + Krom + Nikel (YENI) |
+| 13 | Tungsten | 6 | 14 | 38 | 28 | 14 | 94 | 0 | 1116 | 22.0 | 1116 | cevher: Tungsten (YENI) |
+| 14 | Tungsten Karbur | 7 | 15 | 41 | 31 | 15 | 102 | 0 | 1367 | 25.1 | 1367 | alasim: Tungsten + Karbon Tozu (YENI) |
+| 15 | Kobalt | 7 | 17 | 45 | 34 | 17 | 113 | 0 | 1674 | 28.6 | 1674 | cevher: Kobalt |
+| 16 | Vanadyum | 8 | 18 | 49 | 37 | 18 | 122 | 0 | 2050 | 32.6 | 2050 | cevher: Vanadyum (YENI) |
+| 17 | Vanadyum Celigi | 8 | 20 | 54 | 40 | 20 | 134 | 1 | 2511 | 37.2 | 2511 | alasim: Celik + Vanadyum (YENI) |
+| 18 | Elmas | 9 | 22 | 59 | 44 | 22 | 147 | 2 | 3075 | 42.4 | 3075 | vanilla elmas |
+| 19 | Titanyum | 9 | 25 | 67 | 50 | 25 | 167 | 3 | 3767 | 48.4 | 3767 | cevher: Titanyum |
+| 20 | Adamantit | 10 | 28 | 74 | 56 | 28 | 186 | 4 | 4613 | 55.1 | 4613 | cevher: Adamantit (YENI) |
+| 21 | Lonsdaleit | 10 | 31 | 82 | 62 | 31 | 206 | 5 | 5650 | 62.9 | 5650 | sikistirilmis karbon: Elmas + Karbon Tozu |
+| 22 | Iridyum | 11 | 34 | 90 | 68 | 34 | 226 | 6 | 6920 | 71.7 | 6920 | cevher: Iridyum (YENI) |
+| 23 | Mitril | 11 | 37 | 98 | 74 | 37 | 246 | 7 | 8475 | 81.7 | 8475 | cevher: Mitril |
+| 24 | Osmiyum | 12 | 40 | 107 | 80 | 40 | 267 | 8 | 10380 | 93.2 | 10380 | cevher: Osmiyum (YENI) |
+| 25 | Orikalkum | 12 | 44 | 118 | 88 | 44 | 294 | 9 | 12712 | 106.3 | 12712 | cevher: Orikalkum |
+| 26 | Yildiz Celigi | 13 | 49 | 130 | 98 | 49 | 326 | 10 | 15570 | 121.2 | 15570 | alasim: Platin + Lonsdaleit + Iridyum (YENI) |
+| 27 | Platin | 13 | 53 | 142 | 106 | 53 | 354 | 10 | 19069 | 138.1 | 19069 | cevher: Platin |
+
+### 1.1 Faz 6'nın ilk 14 kademelik taslağı (tarihsel — yukarıdaki merdivenle değiştirildi)
 `idx` zırh merdiveni (14); alet/silah kolonu: ✓ = var. Sayılar `docs/06`.
 
 | idx | Kademe | Kaynak (maden/ham madde) | Alet/Silah | Öntanımlı özellik (taslak) |

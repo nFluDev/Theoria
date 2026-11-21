@@ -4,14 +4,29 @@ stone,stone,1,0,1,Stone,Taş,,,5,,
 leather,leather,1,1,0,Leather,Deri,,minecraft:leather,15,leather,speed=0.02
 tin,tin,0,1,0,Tin,Kalay,#b4c3cf,theoria:tin_ingot,10,chain,
 copper,copper,1,1,1,Copper,Bakır,,minecraft:copper_ingot,13,copper,
-bronze,bronze,0,1,0,Bronze,Bronz,#b8743a,theoria:bronze_ingot,12,copper,
+bronze,bronze,0,1,1,Bronze,Bronz,#b8743a,theoria:bronze_ingot,12,copper,
+lead,lead,0,1,1,Lead,Kurşun,#6b7a8f,theoria:lead_ingot,8,iron,kb=0.1
 iron,iron,1,1,1,Iron,Demir,,minecraft:iron_ingot,14,iron,
-steel,steel,0,1,0,Steel,Çelik,#66738c,theoria:steel_ingot,14,iron,
 gold,golden,1,1,1,Gold,Altın,,minecraft:gold_ingot,40,gold,
+zinc,zinc,0,0,0,Zinc,Çinko,#a9c4c9,theoria:zinc_ingot,10,iron,
+brass,brass,0,1,1,Brass,Pirinç,#d9b34a,theoria:brass_ingot,12,gold,
+steel,steel,0,1,1,Steel,Çelik,#66738c,theoria:steel_ingot,14,iron,
+silver,silver,0,1,1,Silver,Gümüş,#dfe6ee,theoria:silver_ingot,20,gold,
+nickel,nickel,0,1,1,Nickel,Nikel,#a9b8a4,theoria:nickel_ingot,14,iron,
+chromium,chromium,0,1,1,Chromium,Krom,#7fd1d9,theoria:chromium_ingot,16,diamond,
+stainless_steel,stainless_steel,0,1,1,Stainless Steel,Paslanmaz Çelik,#c3cbd1,theoria:stainless_steel_ingot,16,iron,
+tungsten,tungsten,0,1,1,Tungsten,Tungsten,#4a4f5a,theoria:tungsten_ingot,10,iron,kb=0.1
+tungsten_carbide,tungsten_carbide,0,1,1,Tungsten Carbide,Tungsten Karbür,#2d3340,theoria:tungsten_carbide_ingot,12,netherite,kb=0.15
 cobalt,cobalt,0,1,1,Cobalt,Kobalt,#2a5ee0,theoria:cobalt_ingot,16,diamond,
+vanadium,vanadium,0,1,1,Vanadium,Vanadyum,#7a5aa6,theoria:vanadium_ingot,18,diamond,
+vanadium_steel,vanadium_steel,0,1,1,Vanadium Steel,Vanadyum Çeliği,#9c7fbf,theoria:vanadium_steel_ingot,18,netherite,
 diamond,diamond,1,1,1,Diamond,Elmas,,minecraft:diamond,10,diamond,
-titanium,titanium,0,1,0,Titanium,Titanyum,#7ba3a8,theoria:titanium_ingot,12,netherite,kb=0.2
+titanium,titanium,0,1,1,Titanium,Titanyum,#7ba3a8,theoria:titanium_ingot,12,netherite,kb=0.2
+adamantite,adamantite,0,1,1,Adamantite,Adamantit,#b0303a,theoria:adamantite_ingot,20,netherite,kb=0.2
 lonsdaleit,lonsdaleit,0,1,1,Lonsdaleit,Lonsdaleit,#e6cdfa,theoria:lonsdaleit,18,diamond,
+iridium,iridium,0,1,1,Iridium,İridyum,#e8f0ff,theoria:iridium_ingot,24,diamond,
 mithril,mithril,0,1,1,Mithril,Mitril,#8fc6ee,theoria:mithril_ingot,22,netherite,speed=0.04
+osmium,osmium,0,1,1,Osmium,Osmiyum,#4aa3c8,theoria:osmium_ingot,22,netherite,kb=0.25
 orichalcum,orichalcum,0,1,1,Orichalcum,Orikalkum,#f0825a,theoria:orichalcum_ingot,25,gold,
+star_steel,star_steel,0,1,1,Star Steel,Yıldız Çeliği,#ffe7a0,theoria:star_steel_ingot,28,gold,speed=0.03
 platinum,platinum,0,1,1,Platinum,Platin,#eceef6,theoria:platinum_ingot,30,netherite,
