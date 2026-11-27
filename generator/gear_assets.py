@@ -55,7 +55,7 @@ def resolved_hardness(base, block_id, siblings=()):
 def block_entries(model):
     gates = {b: (float(g["hardness"]), g["blocks"].split()) for g in model["gates"] if g["hardness"] for b in g["blocks"].split()}
     out = []
-    for o, name, deep in G.ore_blocks(model):
+    for o, name, _ in G.ore_blocks(model):
         base, siblings = gates[f"theoria:{name}"]
         hardness = resolved_hardness(base, f"theoria:{name}", siblings)
         out.append(dict(id=name, kind="ore", hardness=hardness, resistance=hardness, xp_min=int(o["xp_min"]), xp_max=int(o["xp_max"]), ore=o["id"]))
@@ -112,9 +112,10 @@ def lang(model):
         o = next(o for o in model["ores"].values() if o["drop"] == raw)
         en[f"item.theoria.{raw}"], tr[f"item.theoria.{raw}"] = f"Raw {o['en']}", f"Ham {o['tr']}"
     en["item.theoria.carbon_dust"], tr["item.theoria.carbon_dust"] = "Carbon Dust", "Karbon Tozu"
-    for o, name, deep in G.ore_blocks(model):
-        en[f"block.theoria.{name}"] = ("Deepslate " if deep else "") + f"{o['en']} Ore"
-        tr[f"block.theoria.{name}"] = ("Derin " if deep else "") + f"{o['tr']} Cevheri"
+    prefixes = {"stone": ("", ""), "deepslate": ("Deepslate ", "Derin "), "nether": ("Nether ", "Nether "), "end": ("End ", "End ")}
+    for o, name, variant in G.ore_blocks(model):
+        en[f"block.theoria.{name}"] = prefixes[variant][0] + f"{o['en']} Ore"
+        tr[f"block.theoria.{name}"] = prefixes[variant][1] + f"{o['tr']} Cevheri"
     pen, ptr = P.lang(model)
     en.update(pen)
     tr.update(ptr)
@@ -215,9 +216,12 @@ def blocks(model, root):
         out[f"{root}models/block/{name}.json"] = dumps({"parent": "minecraft:block/cube_all", "textures": {"all": f"theoria:block/{name}"}})
         out[f"{root}items/{name}.json"] = item_definition(f"theoria:block/{name}")
 
-    for o, name, deep in G.ore_blocks(model):
+    bases = {"stone": "block/stone", "deepslate": "block/deepslate", "nether": "block/netherrack", "end": "block/end_stone"}
+    for o, name, variant in G.ore_blocks(model):
         pattern = ORE_PATTERN[o["id"]]
-        block_files(name, gear_art.ore_block(f"block/{'deepslate_' if deep else ''}{pattern}_ore", "block/deepslate" if deep else "block/stone", gear_art.hex_rgb(o["color"])))
+        deep = variant == "deepslate"
+        block_files(name, gear_art.ore_block(f"block/{'deepslate_' if deep else ''}{pattern}_ore", bases[variant], gear_art.hex_rgb(o["color"]),
+                                             mask_base=None if variant in ("stone", "deepslate") else "block/stone"))
     for m, name in G.storage_blocks(model):
         block_files(name, gear_art.metal_icon("block/iron_block", gear_art.hex_rgb(m["color"])))
     return out

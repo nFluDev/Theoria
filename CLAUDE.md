@@ -5,6 +5,9 @@ Kararlar: `docs/10-acik-sorular.md` §A (D1-D7).
 Tek oyuncu önceliği; sunucu-otoriter mimari (çok oyunculu uyumluluğu bedava gelsin diye).
 Dil: dokümanlar ve oyun içi metin Türkçe + İngilizce lang dosyası; kod yorumları İngilizce/Türkçe karışık olabilir ama kısa.
 
+## Durum: proje bitti, bakım modu (2026-11-26)
+Aşağıdaki faz protokolü (faz prompt'u okuma, devir bildirimi) artık UYGULANMAZ. Geri bildirim gelince: işi yap, doğrula, `docs/journal/f13.md` ve gerekiyorsa `STATUS/PROGRESS.md`'ye kısaca yaz.
+
 ## Her oturumun başında (sırayla)
 1. `STATUS/PROGRESS.md` oku — şu an hangi fazdayız, son durum, bir sonraki adım.
 2. O fazın prompt'unu oku: `prompts/faz-NN-*.md`.

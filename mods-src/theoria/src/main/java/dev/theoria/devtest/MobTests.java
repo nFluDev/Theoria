@@ -194,7 +194,7 @@ final class MobTests {
                 got[i] = i;
             }
             h.runAfterDelay(2, () -> {
-                int total = level.getEntitiesOfClass(ExperienceOrb.class, new AABB(h.absoluteVec(new Vec3(8, 1, 10)), h.absoluteVec(new Vec3(8, 1, 10))).inflate(6)).stream().mapToInt(ExperienceOrb::getValue).sum();
+                int total = level.getEntitiesOfClass(ExperienceOrb.class, new AABB(h.absoluteVec(new Vec3(8, 1, 10)), h.absoluteVec(new Vec3(8, 1, 10))).inflate(6)).stream().mapToInt(o -> o.getValue() * o.count).sum(); // vanilla merges equal orbs into one with a count (access transformer)
                 int expected = 5 + MobHooks.scaledExperience(5, 4);
                 r.line("tier 0 zombie (5 XP) + tier 4 zombie (%d XP) → %d XP in orbs", MobHooks.scaledExperience(5, 4), total);
                 r.write();
@@ -208,7 +208,8 @@ final class MobTests {
         }
     }
 
-    /** A vanilla monster is born at its zone's tier; /summon (COMMAND) is left alone; a Theoria species keeps its own tier wherever it spawns. */
+    /** 2026-11-26 (user: "a zombie must never get stronger"): with mob_zones.csv vanilla_scaling = 0 a vanilla monster is born vanilla everywhere and an old
+     *  zone-scaled one is reset when it joins the world; a Theoria species keeps its own tier wherever it spawns. (vanilla_scaling = 1 restores the zone rule.) */
     private static void zoneVanilla(GameTestHelper h) {
         Dev.Report r = new Dev.Report("mobs_zone_vanilla");
         ServerLevel level = h.getLevel();
@@ -220,7 +221,7 @@ final class MobTests {
             z.setPos(spawn.getX() + c[0], c[1], spawn.getZ() + c[2]);
             EventHooks.finalizeMobSpawn(z, level, diff, EntitySpawnReason.NATURAL, null);
             double dist = Math.sqrt((double) c[0] * c[0] + (double) c[2] * c[2]);
-            int expected = c[3];
+            int expected = MobData.balance().zone().vanillaScaling() ? c[3] : 0;
             r.line("zombie born at dist %.0f, y %d → tier %d (expected %d)", dist, c[1], MobScaling.tierOf(z), expected);
             h.assertTrue(MobScaling.tierOf(z) == expected, "zone tier at " + java.util.Arrays.toString(c) + " is " + MobScaling.tierOf(z) + ", expected " + expected);
         }
@@ -236,6 +237,25 @@ final class MobTests {
         cow.setPos(spawn.getX() + 9000, 70, spawn.getZ());
         EventHooks.finalizeMobSpawn(cow, level, diff, EntitySpawnReason.NATURAL, null);
         h.assertTrue(MobScaling.tierOf(cow) == 0, "animals are not zone-scaled");
+        if (MobData.balance().zone().freezeTime()) {   // "no mob gets stronger over time": a late-game spawn sees the world's first-moment difficulty
+            var late = new net.minecraft.world.DifficultyInstance(level.getDifficulty(), 3_000_000L, 3_600_000L, 1.0F);
+            Zombie lz = EntityTypes.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+            var event = new net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent(lz, level, 0, 70, 0, late, EntitySpawnReason.NATURAL, null, null);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);
+            float start = new net.minecraft.world.DifficultyInstance(level.getDifficulty(), 0L, 0L, 0.0F).getEffectiveDifficulty();
+            r.line("late-game spawn difficulty %.2f (special %.2f) → %.2f (special %.2f), world start = %.2f", late.getEffectiveDifficulty(), late.getSpecialMultiplier(),
+                    event.getDifficulty().getEffectiveDifficulty(), event.getDifficulty().getSpecialMultiplier(), start);
+            h.assertTrue(event.getDifficulty().getEffectiveDifficulty() == start && event.getDifficulty().getSpecialMultiplier() == new net.minecraft.world.DifficultyInstance(level.getDifficulty(), 0L, 0L, 0.0F).getSpecialMultiplier(),
+                    "local difficulty must stay at the world's first moment");
+        }
+        if (!MobData.balance().zone().vanillaScaling()) {   // a zombie saved by an older version (tier 3) comes back vanilla
+            Zombie old = EntityTypes.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+            MobScaling.assign(old, 3);
+            double scaledHp = old.getMaxHealth();
+            dev.theoria.mobs.MobHooks.stripVanillaZoneTier(old);
+            r.line("saved tier-3 zombie (max hp %.1f) → tier %d, max hp %.1f after joining", scaledHp, MobScaling.tierOf(old), old.getMaxHealth());
+            h.assertTrue(MobScaling.tierOf(old) == 0 && old.getMaxHealth() == 20.0F, "an old zone-scaled zombie must be reset to vanilla");
+        }
         r.write();
         h.succeed();
     }

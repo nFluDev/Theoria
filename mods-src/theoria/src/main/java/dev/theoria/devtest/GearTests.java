@@ -422,7 +422,9 @@ final class GearTests {
             for (String kind : List.of("slab", "stairs", "door", "trapdoor", "anvil")) {
                 String name = id + "_" + kind;
                 Block b = block("theoria:" + name);
-                h.assertTrue(item("theoria:" + name) != null, name + " item");
+                // the item must place OUR block: mods that swap anvils for their own copy (Easy Anvils) would drop the menu and the break chance
+                h.assertTrue(item("theoria:" + name) instanceof net.minecraft.world.item.BlockItem bi && bi.getBlock() == b, name + " item must place theoria:" + name
+                        + ", places " + (item("theoria:" + name) instanceof net.minecraft.world.item.BlockItem other ? BuiltInRegistries.BLOCK.getKey(other.getBlock()) : "nothing"));
                 h.assertTrue(manager.byKey(ResourceKey.create(Registries.RECIPE, Theoria.id(name))).isPresent(), "recipe theoria:" + name + " missing");
                 h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), name + " must be pickaxe-mineable");
                 h.assertTrue(b.defaultBlockState().requiresCorrectToolForDrops(), name + " must need the right tool");
@@ -472,6 +474,36 @@ final class GearTests {
         }
     }
 
+    /** A Nether / End ore: its one vein is carried by every biome of that dimension, no Overworld biome, and really turns that dimension's rock into the new block. */
+    private static void dimensionOre(GameTestHelper h, Dev.Report r, Map<String, String> ore, BlockPos base) {
+        ServerLevel level = h.getLevel();
+        String id = ore.get("id"), dimension = ore.get("dimension");
+        var featureKey = ResourceKey.create(Registries.FEATURE, Theoria.id("ore_" + id + "_wild"));
+        var placedKey = ResourceKey.create(Registries.PLACED_FEATURE, Theoria.id("ore_" + id + "_wild"));
+        var features = level.registryAccess().lookupOrThrow(Registries.FEATURE);
+        h.assertTrue(features.get(featureKey).isPresent() && level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).get(placedKey).isPresent(), "feature theoria:ore_" + id + "_wild missing");
+        var tag = dimension.equals("nether") ? net.minecraft.tags.BiomeTags.IS_NETHER : net.minecraft.tags.BiomeTags.IS_END;
+        int carriers = 0;
+        for (var biome : level.registryAccess().lookupOrThrow(Registries.BIOME).listElements().toList()) {
+            boolean carries = biome.value().getGenerationSettings().features().stream().anyMatch(set -> set.stream().anyMatch(p -> p.is(placedKey)));
+            if (biome.is(tag)) h.assertTrue(carries, id + " is missing from " + biome.getRegisteredName());
+            if (biome.is(net.minecraft.tags.BiomeTags.IS_OVERWORLD)) h.assertTrue(!carries, id + " must not generate in the Overworld: " + biome.getRegisteredName());
+            if (carries) carriers++;
+        }
+        Block host = dimension.equals("nether") ? Blocks.NETHERRACK : Blocks.END_STONE;
+        Block expected = block("theoria:" + dimension + "_" + id + "_ore");
+        for (BlockPos p : BlockPos.betweenClosed(base.offset(-8, -8, -8), base.offset(8, 8, 8))) level.setBlock(p, host.defaultBlockState(), 2);
+        RandomSource random = RandomSource.create(7);
+        int made = 0;
+        for (int i = 0; i < 60 && made == 0; i++) {
+            features.getValueOrThrow(featureKey).place(level, level.getChunkSource().getGenerator(), random, base);
+            for (BlockPos p : BlockPos.betweenClosed(base.offset(-8, -8, -8), base.offset(8, 8, 8))) if (level.getBlockState(p).is(expected)) made++;
+        }
+        for (BlockPos p : BlockPos.betweenClosed(base.offset(-8, -8, -8), base.offset(8, 8, 8))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+        h.assertTrue(made > 0, "the " + dimension + " vein of " + id + " placed no theoria:" + dimension + "_" + id + "_ore");
+        r.line("%-11s %s: %d biomes, %d blocks in %s", id, dimension, carriers, made, BuiltInRegistries.BLOCK.getKey(host));
+    }
+
     private static List<ItemStack> items(Item... items) {
         List<ItemStack> out = new ArrayList<>();
         for (Item i : items) out.add(new ItemStack(i));
@@ -497,7 +529,11 @@ final class GearTests {
         List<Map<String, String>> ores = csv("ores.csv");
         BlockPos base = h.absolutePos(new BlockPos(0, 70, 0)); // far above the test floor: nobody else builds here
         for (Map<String, String> ore : ores) {
-            String id = ore.get("id");
+            String id = ore.get("id"), dimension = ore.get("dimension");
+            if (!dimension.equals("overworld")) {
+                dimensionOre(h, r, ore, base);
+                continue;
+            }
             var featureKey = ResourceKey.create(Registries.FEATURE, Theoria.id("ore_" + id));
             var placedKey = ResourceKey.create(Registries.PLACED_FEATURE, Theoria.id("ore_" + id));
             h.assertTrue(features.get(featureKey).isPresent(), "feature theoria:ore_" + id + " missing");

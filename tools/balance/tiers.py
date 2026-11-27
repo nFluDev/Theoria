@@ -85,6 +85,11 @@ SLOT = {"helmet":0.15,"chestplate":0.40,"leggings":0.30,"boots":0.15}
 ARMOR_K1 = 30          # küçük vuruşlara karşı yarı-nokta (H → 0 iken A = 30 → %50)
 ARMOR_K2 = 8           # vuruş büyüklüğü terimi: kabaca "zırh, yenen vuruşun 8 katıysa ≈ %50"
 ARMOR_CAP = 0.90       # zırh azaltması tavanı
+# 2026-11-27 (kullanıcı: "26 zırhla zombi/creeper/iskelet hiç zırh yokmuş gibi"): VANILLA saldırgan (oyuncu olmayan ve kademesiz: vanilla canavarlar, creeper, oklar,
+# lav…) aynı formülü bu katsayılarla görür. Vanilla mob'lar hiç güçlenmediği için zırh onlara karşı belirgin korumalı: her takım en az vanilla'daki karşılığı kadar
+# (sim.py denetler). Theoria'nın kademeli yaratıkları ve oyuncunun mob'lara vuruşu yukarıdaki eğride kalır.
+ARMOR_K1_VANILLA = 4
+ARMOR_K2_VANILLA = 2.5
 TOUGHNESS_HALF = 8     # T = 8 büyük-vuruş cezasını yarılar (vanilla'daki 2 + T/4 ile aynı biçim)
 # Büyü koruması: vanilla EPF puanı başına %4 (≤ 20 puan = %80). Bizde vanilla azaltması bu çarpanla ölçeklenir → %2/puan, ≤ %40.
 ENCH_SCALE = 0.5
@@ -133,22 +138,23 @@ def pieces(p):
 def set_armor(p): return sum(pieces(p))
 
 
-def dr(armor, hit, toughness=0.0):
-    """Zırh azaltma oranı. armor: oyundaki getArmorValue() gibi aşağı yuvarlanır."""
+def dr(armor, hit, toughness=0.0, vanilla=False):
+    """Zırh azaltma oranı. armor: oyundaki getArmorValue() gibi aşağı yuvarlanır. vanilla: saldıran vanilla (kademesiz, oyuncu değil)."""
     armor = math.floor(armor)
     if armor <= 0 or hit <= 0:
         return 0.0
     tau = TOUGHNESS_HALF / (TOUGHNESS_HALF + max(0.0, toughness))
-    return min(ARMOR_CAP, armor / (armor + ARMOR_K1 + ARMOR_K2 * hit * tau))
+    k1, k2 = (ARMOR_K1_VANILLA, ARMOR_K2_VANILLA) if vanilla else (ARMOR_K1, ARMOR_K2)
+    return min(ARMOR_CAP, armor / (armor + k1 + k2 * hit * tau))
 
 
 def ench_factor(epf):       return 1.0 - min(max(epf, 0), EPF_MAX) * EPF_STEP * ENCH_SCALE
 def resist_factor(level):   return max(0.0, 1.0 - RESIST_STEP * level)
 
 
-def damage_taken(hit, armor=0, toughness=0.0, epf=0, resistance=0, bypass_armor=False):
+def damage_taken(hit, armor=0, toughness=0.0, epf=0, resistance=0, bypass_armor=False, vanilla=False):
     """Oyundaki sırayla: zırh → Direnç → büyü koruması. (after_armor, final) döndürür."""
-    after_armor = hit if bypass_armor else hit * (1.0 - dr(armor, hit, toughness))
+    after_armor = hit if bypass_armor else hit * (1.0 - dr(armor, hit, toughness, vanilla))
     return after_armor, after_armor * resist_factor(resistance) * ench_factor(epf)
 
 
@@ -167,8 +173,8 @@ def loadout(p, kind="ref"):
     return base
 
 
-def hits_to_die(player, hit, bypass_armor=False):
-    return player["hp"] / damage_taken(hit, player["armor"], player["toughness"], player["epf"], 0, bypass_armor)[1]
+def hits_to_die(player, hit, bypass_armor=False, vanilla=False):
+    return player["hp"] / damage_taken(hit, player["armor"], player["toughness"], player["epf"], 0, bypass_armor, vanilla)[1]
 
 
 def hits_to_kill(player, p, hp_base=MOB_BASE_HP, armor_base=MOB_BASE_ARMOR):
@@ -200,14 +206,14 @@ ORES = [
     ("diamond", "Elmas", 15, 1.8, ("minecraft:diamond_ore", "minecraft:deepslate_diamond_ore")),
     ("obsidian", "Obsidyen", 18, None, ("minecraft:obsidian",)),
     ("ancient_debris", "Antik Enkaz", 18, None, ("minecraft:ancient_debris",)),
-    ("titanium", "Titanyum", 18, 2.2, ("theoria:titanium_ore",)),
-    ("adamantite", "Adamantit", 18, 2.4, ("theoria:deepslate_adamantite_ore",)),
-    ("lonsdaleit", "Lonsdaleit", 19, 2.6, ("theoria:lonsdaleit_ore",)),
-    ("iridium", "Iridyum", 20, 2.9, ("theoria:iridium_ore",)),
-    ("mithril", "Mitril", 21, 3.2, ("theoria:deepslate_mithril_ore",)),
-    ("osmium", "Osmiyum", 22, 3.5, ("theoria:deepslate_osmium_ore",)),
-    ("orichalcum", "Orikalkum", 23, 3.8, ("theoria:orichalcum_ore",)),
-    ("platinum", "Platin", 25, 4.5, ("theoria:deepslate_platinum_ore",)),
+    ("titanium", "Titanyum", 18, 2.2, ("theoria:titanium_ore", "theoria:nether_titanium_ore")),
+    ("adamantite", "Adamantit", 18, 2.4, ("theoria:deepslate_adamantite_ore", "theoria:nether_adamantite_ore")),
+    ("lonsdaleit", "Lonsdaleit", 19, 2.6, ("theoria:lonsdaleit_ore", "theoria:nether_lonsdaleit_ore")),
+    ("iridium", "Iridyum", 20, 2.9, ("theoria:iridium_ore", "theoria:nether_iridium_ore")),
+    ("mithril", "Mitril", 21, 3.2, ("theoria:deepslate_mithril_ore", "theoria:nether_mithril_ore")),
+    ("osmium", "Osmiyum", 22, 3.5, ("theoria:deepslate_osmium_ore", "theoria:end_osmium_ore")),
+    ("orichalcum", "Orikalkum", 23, 3.8, ("theoria:orichalcum_ore", "theoria:end_orichalcum_ore")),
+    ("platinum", "Platin", 25, 4.5, ("theoria:deepslate_platinum_ore", "theoria:end_platinum_ore")),
 ]
 DEEPSLATE_HARDNESS = 1.5   # vanilla: deepslate cevheri 4,5 = tas cevheri 3,0 x 1,5
 def tool_speed(idx): return round(2.0 * 1.28 ** idx, 1)   # kazi hizi (vanilla odun 2, elmas 8)
@@ -327,6 +333,8 @@ COMBAT = [  # key, value, açıklama
     ("armor_k1", ARMOR_K1, "oran = min(cap, A / (A + k1 + k2*H*tau))"),
     ("armor_k2", ARMOR_K2, "H = zirh oncesi hasar (ADR-003 tanimi)"),
     ("armor_cap", ARMOR_CAP, "zirh azaltma tavani"),
+    ("armor_k1_vanilla", ARMOR_K1_VANILLA, "k1: vanilla (kademesiz, oyuncu olmayan) saldirgana karsi"),
+    ("armor_k2_vanilla", ARMOR_K2_VANILLA, "k2: vanilla (kademesiz, oyuncu olmayan) saldirgana karsi"),
     ("toughness_half", TOUGHNESS_HALF, "tau = half / (half + armor_toughness)"),
     ("ench_scale", ENCH_SCALE, "Reduction.ENCHANTMENTS: vanilla azaltma * bu carpan (EPF basi %2; en cok %40)"),
     ("attr_max_armor", ATTR_MAX["armor"], "teknik tavan (denge degeri degil)"),

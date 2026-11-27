@@ -118,6 +118,7 @@
     },
     {
       "items": [
+        "theoria:nether_titanium_ore",
         "theoria:titanium_ore"
       ],
       "key": "jei.theoria.info.ore.titanium"
@@ -130,6 +131,7 @@
     },
     {
       "items": [
+        "theoria:nether_adamantite_ore",
         "theoria:deepslate_adamantite_ore"
       ],
       "key": "jei.theoria.info.ore.adamantite"
@@ -142,6 +144,7 @@
     },
     {
       "items": [
+        "theoria:nether_lonsdaleit_ore",
         "theoria:lonsdaleit_ore"
       ],
       "key": "jei.theoria.info.ore.lonsdaleit"
@@ -154,6 +157,7 @@
     },
     {
       "items": [
+        "theoria:nether_iridium_ore",
         "theoria:iridium_ore"
       ],
       "key": "jei.theoria.info.ore.iridium"
@@ -166,6 +170,7 @@
     },
     {
       "items": [
+        "theoria:nether_mithril_ore",
         "theoria:deepslate_mithril_ore"
       ],
       "key": "jei.theoria.info.ore.mithril"
@@ -178,6 +183,7 @@
     },
     {
       "items": [
+        "theoria:end_osmium_ore",
         "theoria:deepslate_osmium_ore"
       ],
       "key": "jei.theoria.info.ore.osmium"
@@ -190,6 +196,7 @@
     },
     {
       "items": [
+        "theoria:end_orichalcum_ore",
         "theoria:orichalcum_ore"
       ],
       "key": "jei.theoria.info.ore.orichalcum"
@@ -202,6 +209,7 @@
     },
     {
       "items": [
+        "theoria:end_platinum_ore",
         "theoria:deepslate_platinum_ore"
       ],
       "key": "jei.theoria.info.ore.platinum"

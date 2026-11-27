@@ -29,13 +29,17 @@ MIN_HTD, MAX_HTD = 2.0, 30.0 # min arketip en az / max arketip en çok
 STRONG_HTD = 1.5             # ref, enderman sınıfı: tam candan en az 2 vuruş
 UP2_BAND, DOWN2_MIN = (2.5, 5.0), 10.0   # ref, 2 kademe üstü / altı mob
 HARD_HTD = 3.5               # ref, Zor zorluk (hedefin yarısı; paketin referans zorluğu Normal)
+# Vanilla saldırgana karşı: takım (gear_steps.csv adımı) en az vanilla'daki karşılık takımı kadar korur. (adım id, vanilla takım zırhı, vanilla sertlik)
+VANILLA_EQUIV = (("leather", 7, 0), ("iron", 15, 0), ("diamond", 20, 8))
+VANILLA_HITS = (3.0, 4.5, 12.0, 22.0)   # zombi Normal/Zor, orta menzil patlama, yakın creeper
 DUEL_MAX = 0.60              # ref, yerinde durarak bir eşit-kademe mob öldürmenin can bedeli
 UPGRADE_MIN = 1.04           # bir üst takımı giymek (bonussuz) en az +%4 dayanma
 BREAK_MIN = 80               # göğüslük: eşit kademe vuruşla en az bu kadar vuruş (vanilla deri = 80)
 
 
 def htd(p, kind="ref", mob=None, mult=1.0):
-    return M.hits_to_die(M.loadout(p, kind), M.mob_dmg(p if mob is None else mob) * mult)
+    attacker = p if mob is None else mob
+    return M.hits_to_die(M.loadout(p, kind), M.mob_dmg(attacker) * mult, vanilla=attacker == 0)   # kademe 0 = vanilla saldırgan
 
 
 def htk(p, kind="ref"):
@@ -47,13 +51,25 @@ def duel(p, kind="ref"):
     player = M.loadout(p, kind)
     kill_time = (math.ceil(htk(p, kind) - 1e-9) - 1) * ATTACK_PERIOD
     taken = 0 if kill_time <= MOB_FIRST else math.floor((kill_time - MOB_FIRST) / MOB_PERIOD - 1e-9) + 1
-    per_hit = M.damage_taken(M.mob_dmg(p), player["armor"], player["toughness"], player["epf"])[1]
+    per_hit = M.damage_taken(M.mob_dmg(p), player["armor"], player["toughness"], player["epf"], vanilla=p == 0)[1]
     cost = taken * per_hit / player["hp"]
     return cost, (math.inf if cost == 0 else math.ceil(1 / cost - 1e-9) - 1)
 
 
 def set_dr(p, mob=None):       # yalnızca kademe takımı (bonussuz)
-    return M.dr(M.set_armor(p), M.mob_dmg(p if mob is None else mob), M.tough(p))
+    attacker = p if mob is None else mob
+    return M.dr(M.set_armor(p), M.mob_dmg(attacker), M.tough(p), vanilla=attacker == 0)
+
+
+def vanilla_dr(points, hit, toughness):   # vanilla CombatRules.getDamageAfterAbsorb
+    return min(20.0, max(points / 5.0, points - hit / (2.0 + toughness / 4.0))) / 25.0
+
+
+def vanilla_protection():
+    """En dar pay (bizim oran − vanilla oranı) üç karşılık takımı × vuruş büyüklükleri üzerinde."""
+    sets = {r["id"]: r for r in M.gear_rows()}
+    return min(M.dr(sets[gid]["total"], hit, sets[gid]["tough"], vanilla=True) - vanilla_dr(points, hit, tough)
+               for gid, points, tough in VANILLA_EQUIV for hit in VANILLA_HITS)
 
 
 def upgrade(p):                # kademe p mob'una karşı: p takımı / p-1 takımı (aynı can, bonussuz)
@@ -78,10 +94,12 @@ def checks():
         vals = [v for _, v in values]
         out.append((name, not bad, f"{fmt.format(min(vals))} … {fmt.format(max(vals))}" + (f"  ✗ {', '.join(bad)}" if bad else "")))
 
-    add(f"ref HTD {HTD_BAND[0]:g}–{HTD_BAND[1]:g}", [(p, htd(p)) for p in TIERS], lambda v: HTD_BAND[0] <= v <= HTD_BAND[1])
+    add(f"ref HTD {HTD_BAND[0]:g}–{HTD_BAND[1]:g} (T1+; T0 vanilla saldırgan)", [(p, htd(p)) for p in TIERS if p >= 1], lambda v: HTD_BAND[0] <= v <= HTD_BAND[1])
+    margin = vanilla_protection()
+    out.append(("vanilla saldırgana karşı koruma ≥ vanilla karşılık takımı (deri/demir/elmas)", margin >= 0, f"en dar pay %{margin * 100:+.1f}"))
     add(f"ref HTK {HTK_BAND[0]:g}–{HTK_BAND[1]:g}", [(p, htk(p)) for p in TIERS], lambda v: HTK_BAND[0] <= v <= HTK_BAND[1])
     add(f"min HTD ≥ {MIN_HTD:g}", [(p, htd(p, "min")) for p in TIERS], lambda v: v >= MIN_HTD)
-    add(f"max HTD ≤ {MAX_HTD:g}", [(p, htd(p, "max")) for p in TIERS], lambda v: v <= MAX_HTD)
+    add(f"max HTD ≤ {MAX_HTD:g} (T1+; T0 vanilla saldırgan: vanilla'da da ≈ 35)", [(p, htd(p, "max")) for p in TIERS if p >= 1], lambda v: v <= MAX_HTD)
     add(f"ref güçlü mob (×{STRONG:.2f}) HTD ≥ {STRONG_HTD:g}", [(p, htd(p, mult=STRONG)) for p in TIERS], lambda v: v >= STRONG_HTD)
     add(f"ref +2 kademe HTD {UP2_BAND[0]:g}–{UP2_BAND[1]:g}", [(p, htd(p, mob=p + 2)) for p in TIERS if p + 2 < M.N],
         lambda v: UP2_BAND[0] <= v <= UP2_BAND[1])
@@ -94,21 +112,21 @@ def checks():
     # Formül özellikleri (ızgara üzerinde): tekdüzelik ve tavan
     grid_a, grid_h, grid_t = (0, 1, 4, 34, 147, 309, 1002, 5000), (0.5, 1, 3, 27.7, 110.8, 500, 5000), (0, 2, 8, 20, 100)
     mono = True
-    for t in grid_t:
+    for vanilla, t in itertools.product((False, True), grid_t):
         for a in grid_a:
-            taken = [M.damage_taken(h, a, t)[0] for h in grid_h]
+            taken = [M.damage_taken(h, a, t, vanilla=vanilla)[0] for h in grid_h]
             mono &= all(x < y for x, y in zip(taken, taken[1:]))                       # büyük vuruş asla daha az vurmaz
-            mono &= all(M.dr(a, h, t) <= M.ARMOR_CAP + 1e-12 for h in grid_h)
+            mono &= all(M.dr(a, h, t, vanilla) <= M.ARMOR_CAP + 1e-12 for h in grid_h)
         for h in grid_h:
-            ratios = [M.dr(a, h, t) for a in grid_a]
+            ratios = [M.dr(a, h, t, vanilla) for a in grid_a]
             mono &= all(x <= y for x, y in zip(ratios, ratios[1:]))                    # daha çok zırh asla daha kötü değil
-    for a, h in itertools.product(grid_a, grid_h):
-        ratios = [M.dr(a, h, t) for t in grid_t]
+    for vanilla, a, h in itertools.product((False, True), grid_a, grid_h):
+        ratios = [M.dr(a, h, t, vanilla) for t in grid_t]
         mono &= all(x <= y for x, y in zip(ratios, ratios[1:]))                        # daha çok sertlik asla daha kötü değil
     out.append(("formül tekdüze + tavan ≤ %90", mono, f"{len(grid_a) * len(grid_h) * len(grid_t)} nokta"))
     top = M.loadout(M.N - 1)
-    out.append(("alt kademe mob'da tavan (T13 ref ↔ T0 zombi)", M.dr(top["armor"], M.mob_dmg(0), top["toughness"]) >= 0.85,
-                f"%{M.dr(top['armor'], M.mob_dmg(0), top['toughness']) * 100:.0f}"))
+    out.append(("alt kademe mob'da tavan (T13 ref ↔ T0 zombi)", M.dr(top["armor"], M.mob_dmg(0), top["toughness"], vanilla=True) >= 0.85,
+                f"%{M.dr(top['armor'], M.mob_dmg(0), top['toughness'], vanilla=True) * 100:.0f}"))
     stacked = (1 - M.ARMOR_CAP) * M.ench_factor(M.EPF_MAX)
     out.append(("zırh tavanı × EPF tavanı: en az %5 hasar geçer", stacked >= 0.05, f"%{stacked * 100:.1f}"))
     return out
@@ -135,7 +153,7 @@ def report():
     table("1) Dövüş — eşit kademe zombi sınıfı (Normal). HTD: min/ref/max; HTK ve düello: ref",
           ["kademe", "H", "ref can", "ref zırh", "sert", "EPF", "ref DR", "HTD min", "HTD ref", "HTD max", "HTK", "düello", "zincir"],
           [[name(p), f"{M.mob_dmg(p):.1f}", f"{r['hp']:.0f}", r["armor"], r["toughness"], r["epf"],
-            f"%{M.dr(r['armor'], M.mob_dmg(p), r['toughness']) * 100:.0f}", f"{htd(p, 'min'):.1f}", f"{htd(p):.1f}", f"{htd(p, 'max'):.1f}",
+            f"%{M.dr(r['armor'], M.mob_dmg(p), r['toughness'], vanilla=p == 0) * 100:.0f}", f"{htd(p, 'min'):.1f}", f"{htd(p):.1f}", f"{htd(p, 'max'):.1f}",
             f"{htk(p):.1f}", f"%{duel(p)[0] * 100:.0f}", duel(p)[1]] for p in TIERS for r in [M.loadout(p)]])
     table(f"2) Kademe eğimi ve zor mob'lar — ref HTD (güçlü ×{STRONG:.2f} enderman, elit ×{ELITE:g} ravager, Zor ×{HARD})",
           ["kademe", "−2 kad.", "eşit", "+2 kad.", "güçlü", "elit", "Zor", "Zor+güçlü"],
@@ -263,14 +281,15 @@ def cases():
         # tier > 0: saldıran o kademede vanilla zombi sınıfı; oyuna taban hasar (MOB_BASE_DMG) verilir, çarpan boru hattından gelir.
         # tier = 0: oyuna doğrudan `raw` verilir (kademesiz saldıran). İkisinde de zırh öncesi H = raw.
         hit = M.MOB_BASE_DMG if tier else raw
-        after, final = M.damage_taken(raw, armor, toughness, epf, resistance, bypass)
+        after, final = M.damage_taken(raw, armor, toughness, epf, resistance, bypass, vanilla=tier == 0)   # tier 0: kademesiz saldırgan = vanilla katsayıları
         rows.append(dict(case=name, tier=tier, hit=f"{hit:.4f}", armor=armor, toughness=toughness, epf=epf, resistance=resistance, bypass_armor=str(bypass).lower(),
                          raw=f"{raw:.4f}", after_armor=f"{after:.4f}", final=f"{final:.4f}", note=note))
 
     t8 = M.mob_dmg(8)
     add("armor300_vs_t8", t8, armor=300, tier=8, note="Faz 2 DoD: /theoria test balance (zirh 300 oyuncu, kademe 8 zombi sinifi)")
     add("no_armor", t8, tier=8, note="zirh 0: azaltma yok")
-    add("vanilla_zombie_armor", 4.0, armor=2, note="vanilla zombi (2 zirh) tahta kilica karsi")
+    add("vanilla_zombie_armor", 4.0, armor=2, note="dusuk zirh, kademesiz (vanilla) saldirgan")
+    add("vanilla_iron_set_hard", 4.5, armor=27, note="2026-11-27: demir takim, Zor zombi - belirgin koruma")
     add("small_hit_cap", 1.0, armor=1000, note="tavan %90")
     add("big_hit", 200.0, armor=300, note="buyuk vurus daha az azalir")
     add("toughness_8", 200.0, armor=300, toughness=8, note="T=8 buyuk-vurus cezasini yarilar")

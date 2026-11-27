@@ -9,6 +9,7 @@ biyomu). Bu araç, oyuna girmeden üretilmiş chunk'lardan şunu söyler:
   - her biyomun palet girişi sayısı (bölüm sayısı ≈ alan; 16×16×16'lık bölüm başına bir giriş ya da birkaç), ad alanına göre toplam, Theoria biyomları ayrıca
   - `structures.starts` içindeki geçerli yapı başlangıçları (Haven S/M/L, Harabe, Zindan, Kale → bulunabilirlik/sıklık, en yakın spawn'a uzaklık)
   - `theoria:*_ore` bloklarını içeren bölüm sayısı (cevher bulunurluğu; blok sayısı değil, bölümde var/yok)
+  - `--blocks` (2026-11-26): her cevher türünün (vanilla + Theoria, taş+derin birleşik) TAM chunk başına GERÇEK blok sayısı — tools/balance/ore_freq.py modelinin sağlaması
 Bağımlılıksız (zlib; LZ4 sıkıştırmalı bölge dosyası varsa o chunk'ı atlar ve sayar). Oyun açıkken de okunur (yazılan chunk yarım olabilir → bitince tekrar koş).
 """
 import argparse, collections, gzip, json, pathlib, struct, sys, zlib
@@ -126,6 +127,40 @@ def surface_biomes(nbt):
     return out
 
 
+def ore_kind(name):
+    """minecraft:deepslate_iron_ore → iron, theoria:tin_ore → tin; cevher değilse None."""
+    if not name or not name.endswith("_ore") or name.startswith("minecraft:nether"):
+        return None
+    return name.split(":")[1].removeprefix("deepslate_").removesuffix("_ore")
+
+
+def count_blocks(sec, counter):
+    """Bölümün blok paletinden cevher olanları sayar (paketli uzun dizisini yalnız cevher varsa açar; 1.16+ biçimi: girişler uzunlar arasında bölünmez)."""
+    bs = sec.get("block_states") or {}
+    pal = bs.get("palette") or []
+    names = [(e if isinstance(e, str) else (e.get("id") or e.get("Name"))) if isinstance(e, (str, dict)) else None for e in pal]
+    kinds = {i: ore_kind(nm) for i, nm in enumerate(names)}
+    wanted = {i: k for i, k in kinds.items() if k}
+    if not wanted:
+        return
+    data = bs.get("data")
+    if len(pal) == 1 or data is None:
+        counter[wanted.get(0)] += 4096 if 0 in wanted else 0
+        return
+    bits = max(4, (len(pal) - 1).bit_length())
+    per = 64 // bits
+    mask = (1 << bits) - 1
+    for li in range(data.n):
+        v = data.get(li) & 0xFFFFFFFFFFFFFFFF
+        for j in range(per):
+            idx = li * per + j
+            if idx >= 4096:
+                break
+            k = wanted.get((v >> (j * bits)) & mask)
+            if k:
+                counter[k] += 1
+
+
 def find_region_dir(arg, dim):
     p = pathlib.Path(arg)
     if (p / "region").is_dir():
@@ -143,11 +178,12 @@ def main():
     ap.add_argument("world")
     ap.add_argument("--dim", default="overworld")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--blocks", action="store_true", help="cevher bloklarını say (yavaş)")
     a = ap.parse_args()
     rdir = find_region_dir(a.world, a.dim)
 
     biome = collections.Counter(); ores = collections.Counter(); starts = collections.defaultdict(list); surface = collections.Counter()
-    n = 0; err = collections.Counter(); status = collections.Counter()
+    n = 0; err = collections.Counter(); status = collections.Counter(); ore_blocks = collections.Counter(); full = 0
     for f in sorted(rdir.glob("r.*.mca")):
         for nbt, e in chunks(f):
             if e:
@@ -155,8 +191,12 @@ def main():
             n += 1
             status[str(nbt.get("Status"))] += 1
             if nbt.get("Status") == "minecraft:full":
+                full += 1
                 for sb in surface_biomes(nbt):
                     surface[sb] += 1
+                if a.blocks:
+                    for sec in nbt.get("sections", []):
+                        count_blocks(sec, ore_blocks)
             for sec in nbt.get("sections", []):
                 for b in (sec.get("biomes") or {}).get("palette", []) or []:
                     biome[b] += 1
@@ -183,6 +223,8 @@ def main():
         "theoria_structure_nearest_to_origin": {
             k: min(v, key=lambda c: c[0] ** 2 + c[1] ** 2) for k, v in sorted(starts.items()) if k.startswith("theoria:")},
         "theoria_ore_sections": dict(ores),
+        "full_chunks": full,
+        "ore_blocks_per_full_chunk": {k: round(v / (full or 1), 2) for k, v in ore_blocks.most_common()} if a.blocks else None,
         "surface_samples": sum(surface.values()),
         "surface_share_percent": {k: round(100 * v / (sum(surface.values()) or 1), 2) for k, v in surface.most_common()},
     }
@@ -201,6 +243,8 @@ def main():
         near = out["theoria_structure_nearest_to_origin"].get(k)
         print(f"    {v:5d}  {k}{mark}" + (f"  en yakın (x,z)={near}" if near else ""))
     print("  theoria cevher bölümleri:", out["theoria_ore_sections"] or "yok")
+    if a.blocks:
+        print(f"  cevher bloğu / tam chunk ({full} tam chunk):", " · ".join(f"{k} {v}" for k, v in out["ore_blocks_per_full_chunk"].items()))
     print(f"  YÜZEY (tam chunk'lar, {out['surface_samples']} örnek sütun): Theoria %{out['theoria_surface_percent']}")
     for k, v in list(out["surface_share_percent"].items())[:30]:
         print(f"    %{v:5.2f}  {k}" + ("  ←" if k.startswith("theoria:") else ""))

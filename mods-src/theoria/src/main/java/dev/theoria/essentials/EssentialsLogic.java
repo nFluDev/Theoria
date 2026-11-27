@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /** The rules of homes, back and teleport requests, with no command syntax in sight (the commands and the tests both call these). */
@@ -11,7 +12,7 @@ public final class EssentialsLogic {
     public static final String DEFAULT_HOME = "home";
     public static final int MAX_NAME = 24;
 
-    public enum Result { OK, TOO_MANY_HOMES, BAD_NAME, NO_SUCH_HOME, COOLDOWN, DIMENSION_GONE, NO_BACK, NO_REQUEST, SELF, EXPIRED }
+    public enum Result { OK, TOO_MANY_HOMES, BAD_NAME, NO_SUCH_HOME, COOLDOWN, DIMENSION_GONE, NO_BACK, NO_REQUEST, SELF, EXPIRED, BAD_NICK, NAME_TAKEN, NAMES_LOCKED }
 
     /** A pending teleport request, keyed by the player who must answer it. {@code here}: the target comes to the sender (/tpahere); otherwise the sender goes to the target (/tpa). */
     record Request(UUID sender, boolean here, long expiresTick) {}
@@ -95,16 +96,30 @@ public final class EssentialsLogic {
     public static Result accept(ServerPlayer answerer) {
         Request r = pending(answerer);
         if (r == null) return Result.NO_REQUEST;
-        REQUESTS.remove(answerer.getUUID());
         ServerPlayer sender = answerer.level().getServer().getPlayerList().getPlayer(r.sender());
-        if (sender == null) return Result.EXPIRED;
+        if (sender == null) {
+            REQUESTS.remove(answerer.getUUID());
+            return Result.EXPIRED;
+        }
         ServerPlayer mover = r.here() ? answerer : sender;
         ServerPlayer goal = r.here() ? sender : answerer;
-        return teleport(mover, Home.of(goal));
+        Result result = teleport(mover, Home.of(goal));
+        // a refused teleport (cooldown) keeps the request, so it can be accepted again
+        if (result == Result.OK) {
+            REQUESTS.remove(answerer.getUUID());
+            sender.sendSystemMessage(Component.translatable("commands.theoria.tpa.accepted_by", answerer.getDisplayName()));
+        } else if (mover == sender) {
+            sender.sendSystemMessage(Component.translatable("commands.theoria.error." + result.name().toLowerCase(java.util.Locale.ROOT), "", homeLimit(), cooldownTicks() / 20));
+        }
+        return result;
     }
 
     public static Result deny(ServerPlayer answerer) {
-        return REQUESTS.remove(answerer.getUUID()) == null ? Result.NO_REQUEST : Result.OK;
+        Request r = REQUESTS.remove(answerer.getUUID());
+        if (r == null) return Result.NO_REQUEST;
+        ServerPlayer sender = answerer.level().getServer().getPlayerList().getPlayer(r.sender());
+        if (sender != null) sender.sendSystemMessage(Component.translatable("commands.theoria.tpa.denied_by", answerer.getDisplayName()));
+        return Result.OK;
     }
 
     /** The sender takes their own request back. */

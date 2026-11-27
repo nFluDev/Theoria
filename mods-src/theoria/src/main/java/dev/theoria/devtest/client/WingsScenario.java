@@ -169,7 +169,9 @@ final class WingsScenario {
             columnBottom = Math.max(columnBottom, other.bottom());
         }
         note = "gui " + screen.width + "x" + screen.height + ", vanilla column ends y=" + columnBottom + ", Wings button " + r.x() + "," + r.y() + " " + r.w() + "x" + r.h();
-        return r.y() >= columnBottom ? null : "button is not below the vanilla column (column ends " + columnBottom + ", button at " + r.y() + ")";
+        net.minecraft.client.gui.components.Button exit = ((PauseScreen) screen).disconnectButton;
+        return exit != null && exit.getY() >= r.y() + r.h() && exit.getY() + exit.getHeight() >= columnBottom ? null
+                : "Save and Quit must be the lowest entry, right under our row (exit y=" + (exit == null ? null : exit.getY()) + ", column ends " + columnBottom + ", our row " + r.y() + ")";
     }
 
     /** Every widget of the current screen is inside it and no two buttons / cards overlap. */

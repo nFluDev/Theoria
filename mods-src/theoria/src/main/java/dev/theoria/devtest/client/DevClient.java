@@ -40,7 +40,7 @@ public final class DevClient {
     private static final int PING = 1234;
 
     static final Dev.Report REPORT = new Dev.Report(
-            (Dev.CLIENT_MODE.equals("fps") ? "fps" : Dev.CLIENT_MODE.equals("move") ? "move" : Dev.CLIENT_MODE.equals("hud") ? "client_hud" : Dev.CLIENT_MODE.equals("wings") ? "client_wings" : Dev.CLIENT_MODE.equals("catalyst") ? "client_catalyst" : Dev.CLIENT_MODE.equals("worldgen") ? "client_worldgen" : Dev.CLIENT_MODE.equals("haven") ? "client_haven" : Dev.CLIENT_MODE.equals("stats") ? "client_stats" : Dev.CLIENT_MODE.equals("curios") ? "client_curios" : Dev.CLIENT_MODE.equals("sort") ? "client_sort" : "client_smoke") + System.getProperty("theoria.dev.label", ""));
+            (Dev.CLIENT_MODE.equals("fps") ? "fps" : Dev.CLIENT_MODE.equals("move") ? "move" : Dev.CLIENT_MODE.equals("hud") ? "client_hud" : Dev.CLIENT_MODE.equals("wings") ? "client_wings" : Dev.CLIENT_MODE.equals("catalyst") ? "client_catalyst" : Dev.CLIENT_MODE.equals("worldgen") ? "client_worldgen" : Dev.CLIENT_MODE.equals("haven") ? "client_haven" : Dev.CLIENT_MODE.equals("stats") ? "client_stats" : Dev.CLIENT_MODE.equals("curios") ? "client_curios" : Dev.CLIENT_MODE.equals("sort") ? "client_sort" : Dev.CLIENT_MODE.equals("quests") ? "client_quests" : Dev.CLIENT_MODE.equals("name") ? "client_name" : Dev.CLIENT_MODE.equals("armor") ? "client_armor" : Dev.CLIENT_MODE.equals("font") ? "client_font" : Dev.CLIENT_MODE.equals("oremeasure") ? "client_oremeasure" : "client_smoke") + System.getProperty("theoria.dev.label", ""));
     private static boolean worldRequested;
     private static int ticks = -1;
     private static int pong = -1;
@@ -93,7 +93,7 @@ public final class DevClient {
                     info.backendName(), info.driverInfo(), info.name(), mc.getWindow().getWidth(), mc.getWindow().getHeight(),
                     mc.getWindow().isWindowFullscreen());
         }
-        if (Dev.CLIENT_MODE.equals("fps") || Dev.CLIENT_MODE.equals("move") || Dev.CLIENT_MODE.equals("hud") || Dev.CLIENT_MODE.equals("wings") || Dev.CLIENT_MODE.equals("catalyst") || Dev.CLIENT_MODE.equals("worldgen") || Dev.CLIENT_MODE.equals("haven") || Dev.CLIENT_MODE.equals("stats") || Dev.CLIENT_MODE.equals("curios") || Dev.CLIENT_MODE.equals("sort")) {
+        if (Dev.CLIENT_MODE.equals("fps") || Dev.CLIENT_MODE.equals("move") || Dev.CLIENT_MODE.equals("hud") || Dev.CLIENT_MODE.equals("wings") || Dev.CLIENT_MODE.equals("catalyst") || Dev.CLIENT_MODE.equals("worldgen") || Dev.CLIENT_MODE.equals("haven") || Dev.CLIENT_MODE.equals("stats") || Dev.CLIENT_MODE.equals("curios") || Dev.CLIENT_MODE.equals("sort") || Dev.CLIENT_MODE.equals("quests") || Dev.CLIENT_MODE.equals("name") || Dev.CLIENT_MODE.equals("armor") || Dev.CLIENT_MODE.equals("font") || Dev.CLIENT_MODE.equals("oremeasure")) {
             if (!renderReady(mc)) return;
             int t = ticks - readyAt; // scenario time starts when the world is on screen and frames flow
             if (Dev.CLIENT_MODE.equals("fps")) FpsBench.tick(mc, t);
@@ -105,6 +105,11 @@ public final class DevClient {
             else if (Dev.CLIENT_MODE.equals("stats")) StatsScenario.tick(mc, t);
             else if (Dev.CLIENT_MODE.equals("curios")) CuriosScenario.tick(mc, t);
             else if (Dev.CLIENT_MODE.equals("sort")) SortScenario.tick(mc, t);
+            else if (Dev.CLIENT_MODE.equals("quests")) QuestScenario.tick(mc, t);
+            else if (Dev.CLIENT_MODE.equals("name")) NameScenario.tick(mc, t);
+            else if (Dev.CLIENT_MODE.equals("armor")) ArmorScenario.tick(mc, t);
+            else if (Dev.CLIENT_MODE.equals("font")) FontScenario.tick(mc, t);
+            else if (Dev.CLIENT_MODE.equals("oremeasure")) OreMeasureScenario.tick(mc, t);
             else WingsScenario.tick(mc, t);
         } else {
             smokeTick(mc);

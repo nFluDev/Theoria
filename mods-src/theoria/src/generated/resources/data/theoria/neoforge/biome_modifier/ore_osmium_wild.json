@@ -1,6 +1,12 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_overworld",
+  "biomes": {
+    "type": "neoforge:or",
+    "values": [
+      "#minecraft:is_end",
+      "#c:is_end"
+    ]
+  },
   "features": "theoria:ore_osmium_wild",
   "step": "underground_ores"
 }

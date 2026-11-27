@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -25,8 +26,9 @@ public final class EssentialsModule {
 
     private EssentialsModule() {}
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
         HOMES = Attachments.register("homes", () -> Homes.NONE, b -> b.serialize(Homes.CODEC).copyOnDeath());
+        Nicknames.init(modBus);
         EssentialsCommands.init();
         NeoForge.EVENT_BUS.addListener((LivingDeathEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer player) EssentialsLogic.rememberBack(player); // /back after dying

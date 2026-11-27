@@ -387,7 +387,7 @@ final class BalanceTests {
         h.assertTrue(source.getWeaponItem() == mace || (source.getWeaponItem() != null && ItemStack.matches(source.getWeaponItem(), mace)),
                 "the mob's main hand must be the damage source's weapon");
         float delta = EnchantmentHelper.modifyArmorEffectiveness(level, mace, victim, source, 0.5f) - 0.5f; // what Breach IV does to the fraction
-        double fraction = BalanceMath.armorFraction(c, 2000, 0, 50);
+        double fraction = BalanceMath.armorFraction(c, 2000, 0, 50, true); // an untiered zombie: the vanilla-attacker constants
         double expectedBreach = 50 * (1 - Math.max(0, Math.min(1, fraction + delta)));
         double expectedPlain = 50 * (1 - fraction);
         double withBreach = hit(level, victim, source, 50f);
@@ -424,8 +424,8 @@ final class BalanceTests {
         float h2 = victim.getHealth();
         victim.hurtServer(level, source, 20f);          // weaker than the 25 already taken: ignored
         double third = h2 - victim.getHealth();
-        double e1 = 10 * (1 - BalanceMath.armorFraction(c, 100, 0, 10));
-        double e2 = 15 * (1 - BalanceMath.armorFraction(c, 100, 0, 15));
+        double e1 = 10 * (1 - BalanceMath.armorFraction(c, 100, 0, 10, true));
+        double e2 = 15 * (1 - BalanceMath.armorFraction(c, 100, 0, 15, true));
         r.line("armor 100: hit 10 -> %.4f (expect %.4f); then hit 25 inside i-frames -> %.4f (expect %.4f = armor on the 15 above); then hit 20 -> %.4f (expect 0)",
                 first, e1, second, e2, third);
         r.write();

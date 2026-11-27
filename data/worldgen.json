@@ -58,8 +58,8 @@
   "gold": {
     "_comment": "Faz 13 (2026-11-21, kullanıcı: 'altın çok kolay bulunuyor ve çok güçlü'): vanilla Overworld altın damarları (ore_gold, ore_gold_lower, ore_gold_extra) kaldırılır; yerine seyrek yabani damar + kıyamet/kül/alev biyomlarında ev damarı. Yalnız yeni chunk'larda geçerli. Nether altın cevheri (nugget) dokunulmaz.",
     "sparse": {
-      "rarity": 3,
-      "size": 6,
+      "count": 12,
+      "size": 7,
       "min_y": -64,
       "max_y": 16
     },
@@ -74,5 +74,10 @@
         "ash_desert"
       ]
     }
+  },
+  "end_ore_depth": {
+    "_comment": "2026-11-27: End cevher damarı ada yüzeyinin bu kadar altına yerleşir (rastgele Y'nin çoğu boşluğa düşüyordu).",
+    "min": 2,
+    "max": 14
   }
 }

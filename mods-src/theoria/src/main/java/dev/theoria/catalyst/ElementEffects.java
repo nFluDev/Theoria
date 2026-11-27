@@ -198,7 +198,11 @@ public final class ElementEffects {
 
     private static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
-        if (DOTS.isEmpty() || server.getTickCount() % 20 != 0) return;
+        if (!DOTS.isEmpty() && server.getTickCount() % 20 == 0) tickDots(server);
+    }
+
+    /** One second of every damage-over-time effect (the server tick calls it once a second; the tests call it directly). */
+    public static void tickDots(MinecraftServer server) {
         for (var entry : new ArrayList<>(DOTS.entrySet())) {
             String key = entry.getKey();
             Dot dot = entry.getValue();
@@ -211,9 +215,16 @@ public final class ElementEffects {
             }
             Entity attacker = dot.attacker() == null ? null : level.getEntity(dot.attacker());
             secondary = true;
+            // Damage over time is outside the hit cooldown (26.x: damageCooldownTime + lastHurt, not invulnerableTime): otherwise the second effect of the same
+            // second (bleed after poison) and ticks right after a hit were swallowed. Both are put back, so the next real hit is judged as before.
+            int cooldown = victim.damageCooldownTime;
+            float lastHurt = victim.lastHurt;
+            victim.damageCooldownTime = 0;
             try {
                 victim.hurtServer(level, level.damageSources().indirectMagic(attacker == null ? victim : attacker, attacker), (float) dot.perSecond());
             } finally {
+                victim.damageCooldownTime = cooldown;
+                victim.lastHurt = lastHurt; // access transformer
                 secondary = false;
             }
             if (dot.secondsLeft() <= 1) DOTS.remove(key);

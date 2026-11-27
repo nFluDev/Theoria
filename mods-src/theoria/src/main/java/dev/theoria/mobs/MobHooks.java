@@ -38,6 +38,7 @@ public final class MobHooks {
     private MobHooks() {}
 
     static void init() {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, MobHooks::freezeDifficulty);
         NeoForge.EVENT_BUS.addListener(MobHooks::onFinalize);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MobHooks::onExperience);
         NeoForge.EVENT_BUS.addListener(MobHooks::onEquipment);
@@ -45,11 +46,26 @@ public final class MobHooks {
         NeoForge.EVENT_BUS.addListener(MobHooks::onDamaged);
     }
 
+    // ------------------------------------------------------------------------------------------------ no strength over time (2026-11-26)
+    /**
+     * Vanilla's local difficulty grows with world age, the time spent in the chunk and the moon; it raises the chance that a mob spawns in armor, with an enchanted
+     * weapon, as a "leader" zombie with extra health, able to pick up loot. User decision: no mob ever gets stronger over time → every spawn sees the difficulty of the
+     * world's first moment (Normal 1.5, special multiplier 0). The difficulty setting itself (Easy/Normal/Hard) still applies. mob_zones.csv freeze_time.
+     */
+    private static void freezeDifficulty(FinalizeSpawnEvent event) {
+        if (!MobData.balance().zone().freezeTime()) return;
+        event.setDifficulty(startDifficulty(event.getLevel()));
+    }
+
+    public static net.minecraft.world.DifficultyInstance startDifficulty(net.minecraft.world.level.ServerLevelAccessor level) {
+        return new net.minecraft.world.DifficultyInstance(level.getDifficulty(), 0L, 0L, 0.0F);
+    }
+
     // ------------------------------------------------------------------------------------------------ zone tier
     private static void onFinalize(FinalizeSpawnEvent event) {
         Mob mob = event.getEntity();
         if (mob instanceof TheoriaMob || event.getSpawnType() == EntitySpawnReason.COMMAND || !TierRegistry.loaded()) return;
-        if (mob.getType().getCategory() != MobCategory.MONSTER) return;
+        if (mob.getType().getCategory() != MobCategory.MONSTER || !MobData.balance().zone().vanillaScaling()) return;   // 2026-11-26: vanilla mob'lar asla güçlenmez
         int zone = MobZones.tierAt(event.getLevel(), net.minecraft.core.BlockPos.containing(event.getX(), event.getY(), event.getZ()));
         if (zone > 0 && !MobScaling.isTiered(mob)) MobScaling.assign(mob, zone);
     }
@@ -72,7 +88,16 @@ public final class MobHooks {
     }
 
     private static void onJoin(EntityJoinLevelEvent event) {
-        if (!event.getLevel().isClientSide() && event.getEntity() instanceof Mob mob) normalizeWeapon(mob);
+        if (!event.getLevel().isClientSide() && event.getEntity() instanceof Mob mob) {
+            stripVanillaZoneTier(mob);
+            normalizeWeapon(mob);
+        }
+    }
+
+    /** A vanilla monster saved by an older Theoria (zone-scaled zombie, skeleton…) goes back to vanilla stats once vanilla scaling is off (mob_zones.csv vanilla_scaling). */
+    public static void stripVanillaZoneTier(Mob mob) {
+        if (mob instanceof TheoriaMob || !TierRegistry.loaded() || MobData.balance().zone().vanillaScaling()) return;
+        if (mob.getType().getCategory() == MobCategory.MONSTER && MobScaling.isTiered(mob)) MobScaling.assign(mob, 0);
     }
 
     /** Brings the mob's attack damage back to "base + vanilla weapon": a transient modifier of (vanilla bonus − actual item bonus). */

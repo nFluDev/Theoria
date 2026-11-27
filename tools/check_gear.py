@@ -83,12 +83,21 @@ def check_schema(model, errs=None):
     gate_blocks = {b for g in model["gates"] for b in g["blocks"].split()}
     for o in model["ores"].values():
         variants = set(o["variants"].split("+"))
-        if not variants <= {"stone", "deepslate"} or not variants:
+        dimension = o.get("dimension", "")
+        if not variants <= {"stone", "deepslate", "nether", "end"} or not variants:
             errs.append(f"ores.csv {o['id']}: variants '{o['variants']}'")
+        if dimension not in ("overworld", "nether", "end") or (dimension != "overworld" and dimension not in variants) or (dimension == "overworld" and variants & {"nether", "end"}):
+            errs.append(f"ores.csv {o['id']}: dimension '{dimension}' ile variants '{o['variants']}' uyuşmuyor")
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", o["color"]):
             errs.append(f"ores.csv {o['id']}: renk")
         if o["id"] not in mats:
             errs.append(f"ores.csv {o['id']}: aynı id'li malzeme yok (eritme sonucu ondan gelir)")
+        if dimension != "overworld":   # Nether / End: yalnız boyut damarı (wild_*); ev damarı sütunları boş, End'de yükseklik yüzeye göre (worldgen.json)
+            if any(o[k] for k in ("min_y", "max_y", "count", "size", "rarity", "biomes")):
+                errs.append(f"ores.csv {o['id']}: {dimension} cevherinde ev damarı sütunları boş olmalı")
+            if int(o["wild_size"]) < 3 or int(o["wild_count"]) <= 0 and int(o["wild_rarity"]) <= 0 or (dimension == "nether" and not 0 <= int(o["wild_min_y"]) < int(o["wild_max_y"]) <= 128):
+                errs.append(f"ores.csv {o['id']}: {dimension} damarı geçersiz")
+            continue
         if int(o["min_y"]) >= int(o["max_y"]) or int(o["size"]) < 3:
             errs.append(f"ores.csv {o['id']}: yükseklik aralığı ters ya da damar < 3 (boyut 2 damarlar hiç blok koymayabiliyor)")
         if int(o["rarity"]) == 0 and int(o["count"]) <= 0:
@@ -135,6 +144,15 @@ def strings(node):
     elif isinstance(node, list):
         for v in node:
             yield from strings(v)
+
+
+def check_anvil_exemption(gear, gen, errs):
+    """Her Theoria örsü `easyanvils:unaltered_anvils` etiketinde olmalı, yoksa Easy Anvils onu kendi bloğuyla değiştirir (örs menüsü/yok olma şansı kaybolur)."""
+    anvils = {f"theoria:{b['id']}" for b in gear["blocks"] if b["kind"] == "anvil"}
+    path = gen / "data/easyanvils/tags/block/unaltered_anvils.json"
+    listed = set(json.loads(path.read_text(encoding="utf-8"))["values"]) if path.exists() else set()
+    if anvils - listed:
+        errs.append(f"unaltered_anvils.json: {len(anvils - listed)} örs eksik (python3 -I generator/gear.py)")
 
 
 def check_assets(gen, gear, errs):
@@ -417,6 +435,7 @@ def run_checks():
         notes.append("generator/gear.py --check: depodaki dosyalar üreteçle özdeş" + ("" if vanilla.available() else " (vanilla jar yok: PNG'ler atlandı)"))
     gear = json.loads((GEN / "theoria/gear.json").read_text(encoding="utf-8"))
     check_assets(GEN, gear, errors)
+    check_anvil_exemption(gear, GEN, errors)
     langs = {n: json.loads((LANG / f"{n}.json").read_text(encoding="utf-8")) for n in ("en_us", "tr_tr")}
     check_lang(gear, langs, errors)
     check_refs(GEN, gear, errors)
@@ -478,6 +497,9 @@ def break_tests():
     broken["gates"] = [dict(g, tool_idx="99") if g["ore"] == "cobalt" else g for g in broken["gates"]]     # kobalt cevheri imkânsız bir kazma ister
     climb(broken, GEN, e)
     expect("kobalt cevheri imkânsız kazma isterse zincir kırılır", e)
+    e = []
+    check_anvil_exemption({"blocks": [{"id": "yok_anvil", "kind": "anvil"}]}, GEN, e)
+    expect("örs Easy Anvils muafiyet etiketinde yok", e)
     for name, ok in results:
         print(f"  {'PASS' if ok else 'FAIL'}  {name}: {'kırmızı verdi' if ok else 'YEŞİL KALDI (denetleyici kör)'}")
     return all(ok for _, ok in results), len(results)

@@ -126,15 +126,15 @@ public final class GearRegistry {
 
     // ------------------------------------------------------------------------------------------------ blocks
     private static void registerBlock(GearData.Block b) {
-        boolean deepslate = b.id().startsWith("deepslate_");
+        boolean deepslate = b.id().startsWith("deepslate_"), nether = b.id().startsWith("nether_"), end = b.id().startsWith("end_");
         DeferredBlock<? extends Block> block;
         boolean door = false;
         switch (b.kind()) {
             case "ore" -> {
                 var xp = b.xpMax() == 0 ? ConstantInt.of(0) : UniformInt.of(b.xpMin(), b.xpMax());
                 block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), p -> new DropExperienceBlock(xp, p), () -> BlockBehaviour.Properties.of()
-                        .mapColor(deepslate ? MapColor.DEEPSLATE : MapColor.STONE).requiresCorrectToolForDrops()
-                        .strength((float) b.hardness(), (float) b.resistance()).sound(deepslate ? SoundType.DEEPSLATE : SoundType.STONE));
+                        .mapColor(deepslate ? MapColor.DEEPSLATE : nether ? MapColor.NETHER : end ? MapColor.SAND : MapColor.STONE).requiresCorrectToolForDrops()
+                        .strength((float) b.hardness(), (float) b.resistance()).sound(deepslate ? SoundType.DEEPSLATE : nether ? SoundType.NETHER_ORE : SoundType.STONE));
             }
             case "storage" -> block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), Block::new, () -> metal(b));
             case "slab" -> block = TheoriaRegistries.BLOCKS.registerBlock(b.id(), SlabBlock::new, () -> metal(b));

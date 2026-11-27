@@ -267,9 +267,10 @@ def tags(biomes, ores, world):
         members = [f"{NS}:{b['id']}" for b in biomes if (int(b["tier_lo"]), int(b["tier_hi"])) == (lo, hi)]
         out[f"data/{NS}/tags/worldgen/biome/band/{name}.json"] = tag(members)
     for o in ores:
-        for v in o["biomes"].split("|"):
+        for v in filter(None, o["biomes"].split("|")):
             assert v.startswith("#") or v in known, f"ores.csv {o['id']}: bilinmeyen biyom '{v}'"
-        out[f"data/{NS}/tags/worldgen/biome/has_ore/{o['id']}.json"] = tag(ore_tag_values(o["biomes"]))
+        if o["biomes"]:   # Nether/End cevherlerinin ev biyomu yok
+            out[f"data/{NS}/tags/worldgen/biome/has_ore/{o['id']}.json"] = tag(ore_tag_values(o["biomes"]))
     joins = {"minecraft:is_overworld": list(ids)}
     for b in biomes:
         for j in b["joins"].split("|"):

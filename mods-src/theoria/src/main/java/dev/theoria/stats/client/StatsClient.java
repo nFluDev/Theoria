@@ -7,9 +7,7 @@ import dev.theoria.wings.WingsLayout;
 import dev.theoria.wings.client.WingsClient;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -51,20 +49,11 @@ public final class StatsClient {
         }
     }
 
-    /** Same measuring as WingsClient: only the vanilla centre column counts, the row goes under it, our button is the second of two. */
+    /** The second button of Theoria's ESC row (see WingsClient#pauseSlot). */
     private static void onScreenInit(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof PauseScreen screen)) return;
-        int top = Integer.MAX_VALUE;
-        int bottom = Integer.MIN_VALUE;
-        for (GuiEventListener child : screen.children()) {
-            if (!(child instanceof AbstractButton button) || WingsClient.isOurs(button)) continue;
-            int centre = button.getX() + button.getWidth() / 2;
-            if (Math.abs(centre - screen.width / 2) > WingsLayout.PAUSE_CENTRE_TOLERANCE) continue;
-            top = Math.min(top, button.getY());
-            bottom = Math.max(bottom, button.getY() + button.getHeight());
-        }
-        if (bottom == Integer.MIN_VALUE) return;
-        WingsLayout.Rect r = WingsLayout.pauseRow(top, bottom, screen.width, screen.height, WingsClient.PAUSE_BUTTONS).get(1);
+        WingsLayout.Rect r = WingsClient.pauseSlot(screen, 1);
+        if (r == null) return;
         event.addListener(WingsClient.ours(Button.builder(Component.translatable(BUTTON_KEY), button -> Minecraft.getInstance().gui.setScreen(new StatsScreen(screen)))
                 .bounds(r.x(), r.y(), r.w(), r.h()).build()));
     }

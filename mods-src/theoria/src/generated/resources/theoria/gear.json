@@ -2125,7 +2125,25 @@
       "ore": "titanium"
     },
     {
+      "id": "nether_titanium_ore",
+      "kind": "ore",
+      "hardness": 6.6,
+      "resistance": 6.6,
+      "xp_min": 2,
+      "xp_max": 4,
+      "ore": "titanium"
+    },
+    {
       "id": "deepslate_adamantite_ore",
+      "kind": "ore",
+      "hardness": 7.2,
+      "resistance": 7.2,
+      "xp_min": 3,
+      "xp_max": 6,
+      "ore": "adamantite"
+    },
+    {
+      "id": "nether_adamantite_ore",
       "kind": "ore",
       "hardness": 7.2,
       "resistance": 7.2,
@@ -2143,7 +2161,25 @@
       "ore": "lonsdaleit"
     },
     {
+      "id": "nether_lonsdaleit_ore",
+      "kind": "ore",
+      "hardness": 7.8,
+      "resistance": 7.8,
+      "xp_min": 3,
+      "xp_max": 5,
+      "ore": "lonsdaleit"
+    },
+    {
       "id": "iridium_ore",
+      "kind": "ore",
+      "hardness": 8.7,
+      "resistance": 8.7,
+      "xp_min": 3,
+      "xp_max": 7,
+      "ore": "iridium"
+    },
+    {
+      "id": "nether_iridium_ore",
       "kind": "ore",
       "hardness": 8.7,
       "resistance": 8.7,
@@ -2161,7 +2197,25 @@
       "ore": "mithril"
     },
     {
+      "id": "nether_mithril_ore",
+      "kind": "ore",
+      "hardness": 9.6,
+      "resistance": 9.6,
+      "xp_min": 3,
+      "xp_max": 6,
+      "ore": "mithril"
+    },
+    {
       "id": "deepslate_osmium_ore",
+      "kind": "ore",
+      "hardness": 10.5,
+      "resistance": 10.5,
+      "xp_min": 4,
+      "xp_max": 8,
+      "ore": "osmium"
+    },
+    {
+      "id": "end_osmium_ore",
       "kind": "ore",
       "hardness": 10.5,
       "resistance": 10.5,
@@ -2179,7 +2233,25 @@
       "ore": "orichalcum"
     },
     {
+      "id": "end_orichalcum_ore",
+      "kind": "ore",
+      "hardness": 11.4,
+      "resistance": 11.4,
+      "xp_min": 4,
+      "xp_max": 7,
+      "ore": "orichalcum"
+    },
+    {
       "id": "deepslate_platinum_ore",
+      "kind": "ore",
+      "hardness": 13.5,
+      "resistance": 13.5,
+      "xp_min": 5,
+      "xp_max": 9,
+      "ore": "platinum"
+    },
+    {
+      "id": "end_platinum_ore",
       "kind": "ore",
       "hardness": 13.5,
       "resistance": 13.5,
@@ -3709,6 +3781,10 @@
         {
           "id": "theoria:titanium_ore",
           "hardness": 6.6
+        },
+        {
+          "id": "theoria:nether_titanium_ore",
+          "hardness": 6.6
         }
       ]
     },
@@ -3718,6 +3794,10 @@
       "blocks": [
         {
           "id": "theoria:deepslate_adamantite_ore",
+          "hardness": 7.2
+        },
+        {
+          "id": "theoria:nether_adamantite_ore",
           "hardness": 7.2
         }
       ]
@@ -3729,6 +3809,10 @@
         {
           "id": "theoria:lonsdaleit_ore",
           "hardness": 7.8
+        },
+        {
+          "id": "theoria:nether_lonsdaleit_ore",
+          "hardness": 7.8
         }
       ]
     },
@@ -3738,6 +3822,10 @@
       "blocks": [
         {
           "id": "theoria:iridium_ore",
+          "hardness": 8.7
+        },
+        {
+          "id": "theoria:nether_iridium_ore",
           "hardness": 8.7
         }
       ]
@@ -3749,6 +3837,10 @@
         {
           "id": "theoria:deepslate_mithril_ore",
           "hardness": 9.6
+        },
+        {
+          "id": "theoria:nether_mithril_ore",
+          "hardness": 9.6
         }
       ]
     },
@@ -3758,6 +3850,10 @@
       "blocks": [
         {
           "id": "theoria:deepslate_osmium_ore",
+          "hardness": 10.5
+        },
+        {
+          "id": "theoria:end_osmium_ore",
           "hardness": 10.5
         }
       ]
@@ -3769,6 +3865,10 @@
         {
           "id": "theoria:orichalcum_ore",
           "hardness": 11.4
+        },
+        {
+          "id": "theoria:end_orichalcum_ore",
+          "hardness": 11.4
         }
       ]
     },
@@ -3778,6 +3878,10 @@
       "blocks": [
         {
           "id": "theoria:deepslate_platinum_ore",
+          "hardness": 13.5
+        },
+        {
+          "id": "theoria:end_platinum_ore",
           "hardness": 13.5
         }
       ]

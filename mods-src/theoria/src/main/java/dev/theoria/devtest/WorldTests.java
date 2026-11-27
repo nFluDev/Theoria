@@ -144,6 +144,11 @@ final class WorldTests {
         for (Map<String, String> ore : csv("ores.csv")) {
             String oid = ore.get("id");
             TagKey<Biome> tag = TagKey.create(Registries.BIOME, id("has_ore/" + oid));
+            if (!ore.get("dimension").equals("overworld")) { // Nether / End ores have no home biomes
+                h.assertTrue(biomes.get(tag).isEmpty(), oid + " lives in the " + ore.get("dimension") + ": it must not have a has_ore tag");
+                r.line("%-11s %s only", oid, ore.get("dimension"));
+                continue;
+            }
             Set<String> members = names(biomes.get(tag).orElseThrow(() -> new IllegalStateException("tag missing: " + tag)));
             tags.put(oid, members);
             int listed = 0;
@@ -158,10 +163,6 @@ final class WorldTests {
                 }
             }
             r.line("%-11s %3d biomes (%d Theoria-listed), y %s…%s", oid, members.size(), listed, ore.get("min_y"), ore.get("max_y"));
-        }
-        // tier ladder sanity: the deep-metal ores never reach vanilla biomes (orichalcum/titanium also use the vanilla mountain tag: y >= 140 rock exists only on peaks)
-        for (String deep : List.of("platinum", "mithril", "lonsdaleit")) {
-            h.assertTrue(tags.get(deep).stream().allMatch(n -> n.startsWith("theoria:")), deep + " must only be placed in Theoria biomes");
         }
         r.write();
         h.succeed();

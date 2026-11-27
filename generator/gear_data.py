@@ -71,7 +71,7 @@ def recipes(model):
         out[f"{base}{name}.json"] = shaped(["###", "###", "###"], {"#": ing}, f"theoria:{name}", category="building")
         out[f"{base}{ing.split(':')[1]}_from_{name}.json"] = shapeless([f"theoria:{name}"], ing, 9, group=ing.split(":")[1])
     out.update(P.recipes(model, base))   # Faz 13: yarım blok / merdiven / kapı / tuzak kapısı
-    for o, name, deep in G.ore_blocks(model):
+    for o, name, _ in G.ore_blocks(model):
         result = _smelts_to(model, o)
         group = result.split(":")[1]
         out[f"{base}{group}_from_smelting_{name}.json"] = cooking("smelting", f"theoria:{name}", result, group)
@@ -109,7 +109,7 @@ def _smelts_to(model, ore):
 def loot_tables(model):
     out = {}
     base = "data/theoria/loot_table/"
-    for o, name, deep in G.ore_blocks(model):
+    for o, name, _ in G.ore_blocks(model):
         drop = "theoria:" + o["drop"]
         out[f"{base}blocks/{name}.json"] = dumps({
             "type": "minecraft:block", "random_sequence": f"theoria:blocks/{name}",
@@ -180,11 +180,11 @@ def block_tags(model):
         remove = ["minecraft:redstone_ore", "minecraft:deepslate_redstone_ore"] if vanilla == "needs_iron_tool" else None
         if names or remove:
             out[f"data/minecraft/tags/block/{vanilla}.json"] = tag(names, remove=remove)
-    for o, name, deep in ores:
+    for o, name, _ in ores:
         out[f"data/c/tags/block/ores/{o['id']}.json"] = tag([f"theoria:{n}" for oo, n, _ in ores if oo is o])
     out["data/c/tags/block/ores.json"] = tag([f"#c:ores/{i}" for i in sorted({o['id'] for o, _, _ in ores})])
-    out["data/c/tags/block/ores_in_ground/stone.json"] = tag([f"theoria:{n}" for _, n, deep in ores if not deep])
-    out["data/c/tags/block/ores_in_ground/deepslate.json"] = tag([f"theoria:{n}" for _, n, deep in ores if deep])
+    for group, variant in (("stone", "stone"), ("deepslate", "deepslate"), ("netherrack", "nether"), ("end_stone", "end")):
+        out[f"data/c/tags/block/ores_in_ground/{group}.json"] = tag([f"theoria:{n}" for _, n, v in ores if v == variant])
     for m, name in storage:
         out[f"data/c/tags/block/storage_blocks/{m['id']}.json"] = tag([f"theoria:{name}"])
     out["data/c/tags/block/storage_blocks.json"] = tag([f"#c:storage_blocks/{m['id']}" for m, _ in storage])
@@ -235,14 +235,17 @@ def item_tags(model):
 def worldgen(model):
     out = {}
     seen = set()
-    for o, name, deep in G.ore_blocks(model):
+    for o, _, _ in G.ore_blocks(model):
         if o["id"] in seen:
             continue
         seen.add(o["id"])
+        if o["dimension"] != "overworld":
+            out.update(dimension_worldgen(o))
+            continue
         targets = []
-        for variant, tag_name, deepslate in (("stone", "minecraft:stone_ore_replaceables", False), ("deepslate", "minecraft:deepslate_ore_replaceables", True)):
+        for variant, tag_name in (("stone", "minecraft:stone_ore_replaceables"), ("deepslate", "minecraft:deepslate_ore_replaceables")):
             if variant in o["variants"].split("+"):
-                block = f"theoria:{'deepslate_' if deepslate else ''}{o['id']}_ore"
+                block = f"theoria:{G.VARIANTS[variant]}{o['id']}_ore"
                 targets.append({"state": block, "target": {"predicate_type": "minecraft:tag_match", "tag": tag_name}})
         out[f"data/theoria/worldgen/feature/ore_{o['id']}.json"] = dumps({
             "type": "minecraft:ore", "size": int(o["size"]), "discard_chance_on_air_exposure": 0.0, "targets": targets})
@@ -257,9 +260,35 @@ def worldgen(model):
         out[f"data/theoria/worldgen/placed_feature/ore_{o['id']}.json"] = dumps({"feature": f"theoria:ore_{o['id']}", "placement": placement})
         out[f"data/theoria/neoforge/biome_modifier/ore_{o['id']}.json"] = dumps({
             "type": "neoforge:add_features", "biomes": f"#theoria:has_ore/{o['id']}", "features": f"theoria:ore_{o['id']}", "step": "underground_ores"})
-        out.update(wild_worldgen(o, targets))
+        out.update(wild_worldgen(o, targets, OVERWORLD_AND_CAVES))
     out.update(vanilla_gold_worldgen())
     return out
+
+
+# 2026-11-27 (kullanıcı: elmasa kadar Overworld, Mitril'e kadar Nether, sonrası End): Nether/End cevherlerinin tek damarı `ore_<id>_wild` (o boyutun her biyomunda;
+# `wild_*` sütunları, tools/balance/ore_freq.py). Ev biyomu damarı ve has_ore etiketi yoktur.
+DIMENSIONS = {
+    "nether": ({"type": "neoforge:or", "values": ["#minecraft:is_nether", "#c:is_nether"]}, {"predicate_type": "minecraft:tag_match", "tag": "minecraft:base_stone_nether"}),
+    "end": ({"type": "neoforge:or", "values": ["#minecraft:is_end", "#c:is_end"]}, {"predicate_type": "minecraft:block_match", "block": "minecraft:end_stone"}),
+}
+
+
+def dimension_worldgen(o):
+    biomes, target = DIMENSIONS[o["dimension"]]
+    where = None
+    if o["dimension"] == "end":   # under the island surface: a plain height range mostly lands in the void
+        import json as _json
+        depth = _json.loads((G.DATA / "worldgen.json").read_text(encoding="utf-8"))["end_ore_depth"]
+        where = [{"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+                 {"type": "minecraft:offset", "x": 0, "y": {"type": "minecraft:uniform", "min_inclusive": -int(depth["max"]), "max_inclusive": -int(depth["min"])}, "z": 0},
+                 {"type": "minecraft:biome"}]
+    return wild_worldgen(o, [{"state": f"theoria:{G.VARIANTS[o['dimension']]}{o['id']}_ore", "target": target}], biomes, where)
+
+
+# 2026-11-26 (ölçüm: tools/scan_world.py --blocks, seed 90202): Terralith'in 11 mağara biyomu (#c:is_cave / #c:is_underground) #minecraft:is_overworld'de DEĞİL;
+# yer altının büyük kısmı onlar → yabani damar yerleşimlerinin ≈ %85'i boşa gidiyordu (vanilla cevherleri Terralith o biyomlara kendisi ekliyor) ve vanilla altın orada
+# kaldırılmıyordu. Yabani damarlar + altın kaldırma ikisinin birleşimine bağlanır (NeoForge `neoforge:or` biyom kümesi).
+OVERWORLD_AND_CAVES = {"type": "neoforge:or", "values": ["#minecraft:is_overworld", "#c:is_cave", "#c:is_underground"]}
 
 
 def vanilla_gold_worldgen():
@@ -269,8 +298,8 @@ def vanilla_gold_worldgen():
     targets = [{"state": "minecraft:gold_ore", "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"}},
                {"state": "minecraft:deepslate_gold_ore", "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"}}]
     out = {"data/theoria/neoforge/biome_modifier/remove_vanilla_gold.json": dumps({
-        "type": "neoforge:remove_features", "biomes": "#minecraft:is_overworld", "features": ["minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_gold_extra"], "steps": "underground_ores"})}
-    for key, tag_name in (("sparse", "#minecraft:is_overworld"), ("home", "#theoria:has_ore/gold")):
+        "type": "neoforge:remove_features", "biomes": OVERWORLD_AND_CAVES, "features": ["minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_gold_extra"], "steps": "underground_ores"})}
+    for key, tag_name in (("sparse", OVERWORLD_AND_CAVES), ("home", "#theoria:has_ore/gold")):
         g = gold[key]
         cid = "ore_gold" if key == "home" else "ore_gold_wild"   # adlandırma diğer cevherlerle aynı: ev damarı ore_<id>, yabani ore_<id>_wild (WorldChecks)
         placement = [{"type": "minecraft:rarity_filter", "chance": int(g["rarity"])}] if "rarity" in g else [{"type": "minecraft:count", "count": int(g["count"])}]
@@ -287,8 +316,8 @@ def vanilla_gold_worldgen():
 # Hibrit (Faz 9b kapısı, docs/10 Q63): her cevherin "yabani" damarı TÜM Overworld biyomlarına (vanilla, Terralith, Theoria) eklenir, ev biyomundaki damardan çok daha seyrek ve
 # genellikle daha alçak yükseklikte. Neden: yüksek kademe cevheri yalnız ev biyomunda + y ≥ 140'ta olunca dünyada neredeyse hiç yoktu (ölçüm: Terralith'li dünyada yüzey y ≥ 140
 # sütunların %0,83'ü, y ≥ 160 %0,14; titanyum 1 bölüm, orikalkum 0). Ev biyomu (`theoria:ore_<id>`, `has_ore` etiketi) bol/yüksek kademe kimliğini korur.
-def wild_worldgen(o, targets):
-    if not o.get("wild_min_y"):
+def wild_worldgen(o, targets, biomes, where=None):
+    if where is None and not o.get("wild_min_y"):
         return {}
     cid = f"ore_{o['id']}_wild"
     placement = []
@@ -296,12 +325,12 @@ def wild_worldgen(o, targets):
         placement.append({"type": "minecraft:rarity_filter", "chance": int(o["wild_rarity"])})
     else:
         placement.append({"type": "minecraft:count", "count": int(o["wild_count"])})
-    placement += [{"type": "minecraft:in_square"},
-                  {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": int(o["wild_min_y"])}, "max_inclusive": {"absolute": int(o["wild_max_y"])}}},
-                  {"type": "minecraft:biome"}]
+    placement += where or [{"type": "minecraft:in_square"},
+                           {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": int(o["wild_min_y"])}, "max_inclusive": {"absolute": int(o["wild_max_y"])}}},
+                           {"type": "minecraft:biome"}]
     return {
         f"data/theoria/worldgen/feature/{cid}.json": dumps({"type": "minecraft:ore", "size": int(o["wild_size"]), "discard_chance_on_air_exposure": 0.0, "targets": targets}),
         f"data/theoria/worldgen/placed_feature/{cid}.json": dumps({"feature": f"theoria:{cid}", "placement": placement}),
         f"data/theoria/neoforge/biome_modifier/{cid}.json": dumps({
-            "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld", "features": f"theoria:{cid}", "step": "underground_ores"}),
+            "type": "neoforge:add_features", "biomes": biomes, "features": f"theoria:{cid}", "step": "underground_ores"}),
     }

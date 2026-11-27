@@ -11,10 +11,13 @@ public final class BalanceMath {
      * @param armor     {@code LivingEntity#getArmorValue()} (already rounded down)
      * @param toughness the {@code armor_toughness} attribute
      * @param hit       H = damage before armor (ADR-003: after shield/helmet/freeze, only the part above i-frame damage)
+     * @param vanillaAttacker the hit comes from something that is neither a player nor a tiered mob (vanilla monsters, creepers, arrows, lava): gentler k1/k2, so
+     *                        armor protects at least as much as in vanilla — vanilla mobs never grow stronger in this pack (docs/06 §6)
      */
-    public static double armorFraction(CombatParams c, int armor, double toughness, double hit) {
+    public static double armorFraction(CombatParams c, int armor, double toughness, double hit, boolean vanillaAttacker) {
         if (armor <= 0 || hit <= 0) return 0.0;
         double tau = c.toughnessHalf() / (c.toughnessHalf() + Math.max(0.0, toughness));
-        return Math.min(c.armorCap(), armor / (armor + c.armorK1() + c.armorK2() * hit * tau));
+        double k1 = vanillaAttacker ? c.armorK1Vanilla() : c.armorK1(), k2 = vanillaAttacker ? c.armorK2Vanilla() : c.armorK2();
+        return Math.min(c.armorCap(), armor / (armor + k1 + k2 * hit * tau));
     }
 }

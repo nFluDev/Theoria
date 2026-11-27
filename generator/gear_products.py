@@ -170,4 +170,7 @@ def block_tags(model):
     for kind, group in (("slab", "slabs"), ("stairs", "stairs"), ("door", "doors"), ("trapdoor", "trapdoors")):
         out[f"data/minecraft/tags/block/{group}.json"] = tag([f"theoria:{name}" for _, k, name, _ in product_list(model) if k == kind])
         out[f"data/minecraft/tags/item/{group}.json"] = tag([f"theoria:{name}" for _, k, name, _ in product_list(model) if k == kind])
+    # Easy Anvils (pakette) her AnvilBlock alt sınıfını kendi kopyasıyla değiştirir → bizim menü ve yok olma şansı hiç çalışmazdı. Bu etiket örslerimizi muaf tutar
+    # (yalnız veri: mod yokken etkisiz).
+    out["data/easyanvils/tags/block/unaltered_anvils.json"] = dumps({"replace": False, "values": [f"theoria:{name}" for _, k, name, _ in product_list(model) if k == "anvil"]})
     return out

@@ -1,6 +1,13 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_overworld",
+  "biomes": {
+    "type": "neoforge:or",
+    "values": [
+      "#minecraft:is_overworld",
+      "#c:is_cave",
+      "#c:is_underground"
+    ]
+  },
   "features": "theoria:ore_nickel_wild",
   "step": "underground_ores"
 }

@@ -121,7 +121,7 @@ def check_tiers():
         if not (ROOT / "data/balance" / extra).exists():
             err(f"data/balance/{extra} yok → python3 -I tools/balance/tiers.py")
     combat = ROOT / "data/balance/combat.csv"
-    needed = {"armor_k1", "armor_k2", "armor_cap", "toughness_half", "ench_scale",
+    needed = {"armor_k1", "armor_k2", "armor_k1_vanilla", "armor_k2_vanilla", "armor_cap", "toughness_half", "ench_scale",
               "attr_max_armor", "attr_max_armor_toughness", "attr_max_health", "attr_max_attack_damage"}
     with open(combat, newline="", encoding="utf-8") as f:
         values = {r["key"]: r["value"] for r in csv.DictReader(f)}
@@ -146,6 +146,11 @@ def check_tiers():
     if not cat_ok:
         for line in lines[:-1] or lines:
             err("catalysts.py: " + line.strip())
+    ore_ok, lines = run_tool("ore_freq.py", "--check")      # 2026-11-26: elmastan değersiz her cevher elmastan kolay bulunur; yabani damarlar türetilmiş
+    if not ore_ok:
+        for line in lines[:-1] or lines:
+            err("ore_freq.py: " + line.strip())
+    notes.append("cevher bulunurluğu (ore_freq.py): " + ("kapı sırası ≡ bulunurluk sırası, elmastan önceki her cevher ≥ elmas × 1,5" if ore_ok else "KIRMIZI"))
     balanced, lines = run_tool("sim.py", "--check")
     if not balanced:
         for line in lines[:-1] or lines:
@@ -198,6 +203,18 @@ def check_relics():
 
 def check_lang_tr():
     """Faz 13: generator/lang_tr.py --check — üçüncü taraf modların eksik Türkçe satırları (data/lang_tr) ↔ üretilen tr_tr.json dosyaları."""
+    quests = subprocess.run([sys.executable, "-I", str(ROOT / "generator/quests.py"), "--check"], capture_output=True, text=True)   # 2026-11-26: görev kitabı güncel + kurallar
+    if quests.returncode != 0:
+        for line in (quests.stdout + quests.stderr).strip().splitlines():
+            err("quests.py: " + line.strip())
+    else:
+        notes.append("görev kitabı: " + quests.stdout.strip().splitlines()[-1])
+    jei = subprocess.run([sys.executable, "-I", str(ROOT / "generator/jei_info.py"), "--check"], capture_output=True, text=True)   # JEI sayfaları veriyle güncel mi
+    if jei.returncode != 0:
+        for line in (jei.stdout + jei.stderr).strip().splitlines():
+            err("jei_info.py: " + line.strip())
+    else:
+        notes.append("JEI: " + jei.stdout.strip().splitlines()[-1])
     result = subprocess.run([sys.executable, "-I", str(ROOT / "generator/lang_tr.py"), "--check"], capture_output=True, text=True)
     lines = (result.stdout + result.stderr).strip().splitlines()
     if result.returncode != 0:

@@ -9,6 +9,7 @@ import java.util.TreeSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -119,7 +120,28 @@ public final class WorldChecks {
             ores++;
         }
         Checks.require(ores >= 7, "expected >= 7 has_ore tags, found " + ores);
-        return ores + " ore features: home vein in exactly the biomes of its has_ore tag (" + pairs + " pairs), wild vein in all " + overworld.size() + " Overworld biomes (" + wildPairs + " pairs)";
+        int elsewhere = dimensionOres(biomes, placed, "nether_", BiomeTags.IS_NETHER) + dimensionOres(biomes, placed, "end_", BiomeTags.IS_END);
+        Checks.require(elsewhere >= 8, "expected >= 8 Nether / End ores, found " + elsewhere);
+        return ores + " ore features: home vein in exactly the biomes of its has_ore tag (" + pairs + " pairs), wild vein in all " + overworld.size() + " Overworld biomes (" + wildPairs
+                + " pairs); " + elsewhere + " Nether/End ores in every biome of their dimension and no Overworld biome";
+    }
+
+    /** 2026-11-27: the ores that live in another dimension (a block theoria:{@code prefix}X_ore): their vein is in every biome of that dimension and nowhere in the Overworld. */
+    private static int dimensionOres(Registry<Biome> biomes, Registry<PlacedFeature> placed, String prefix, TagKey<Biome> dimension) {
+        int count = 0;
+        for (var id : BuiltInRegistries.BLOCK.keySet()) {
+            if (!id.getNamespace().equals(Theoria.MODID) || !id.getPath().startsWith(prefix) || !id.getPath().endsWith("_ore")) continue;
+            String ore = id.getPath().substring(prefix.length(), id.getPath().length() - "_ore".length());
+            ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE, Theoria.id("ore_" + ore + "_wild"));
+            Checks.require(placed.get(key).isPresent(), "placed feature theoria:ore_" + ore + "_wild missing");
+            for (Holder<Biome> biome : biomes.listElements().toList()) {
+                boolean carries = biome.value().getGenerationSettings().features().stream().anyMatch(step -> step.stream().anyMatch(p -> p.is(key)));
+                if (biome.is(dimension)) Checks.require(carries, "ore_" + ore + " is missing from " + biome.getRegisteredName());
+                if (biome.is(BiomeTags.IS_OVERWORLD)) Checks.require(!carries, "ore_" + ore + " must not generate in the Overworld: " + biome.getRegisteredName());
+            }
+            count++;
+        }
+        return count;
     }
 
     private static String structures(MinecraftServer server) {

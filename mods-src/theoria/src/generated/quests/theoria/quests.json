@@ -1,0 +1,3117 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "start",
+      "icon": "minecraft:oak_log"
+    },
+    {
+      "id": "ladder",
+      "icon": "minecraft:iron_pickaxe"
+    },
+    {
+      "id": "gear",
+      "icon": "minecraft:iron_chestplate"
+    },
+    {
+      "id": "explore",
+      "icon": "minecraft:compass"
+    },
+    {
+      "id": "character",
+      "icon": "minecraft:experience_bottle"
+    },
+    {
+      "id": "catalyst",
+      "icon": "theoria:catalyst_forge"
+    },
+    {
+      "id": "bosses",
+      "icon": "theoria:heart_crystal"
+    }
+  ],
+  "quests": [
+    {
+      "id": "start_wood",
+      "chapter": "start",
+      "icon": "minecraft:oak_log",
+      "task": {
+        "type": "tag",
+        "tag": "minecraft:logs",
+        "count": 4
+      },
+      "requires": [],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "start_table",
+      "chapter": "start",
+      "icon": "minecraft:crafting_table",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:crafting_table"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_wood"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "start_bed",
+      "chapter": "start",
+      "icon": "minecraft:red_bed",
+      "task": {
+        "type": "tag",
+        "tag": "minecraft:beds",
+        "count": 1
+      },
+      "requires": [
+        "start_table"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "start_chest",
+      "chapter": "start",
+      "icon": "minecraft:chest",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:chest"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_table"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "start_wooden_pickaxe",
+      "chapter": "start",
+      "icon": "minecraft:wooden_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:wooden_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_table"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "start_coal",
+      "chapter": "start",
+      "icon": "minecraft:coal",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:coal"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_wooden_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "start_stone_pickaxe",
+      "chapter": "start",
+      "icon": "minecraft:stone_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:stone_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_wooden_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "start_furnace",
+      "chapter": "start",
+      "icon": "minecraft:furnace",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:furnace"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_stone_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "ore_tin",
+      "chapter": "ladder",
+      "icon": "theoria:tin_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tin_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_stone_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 7
+    },
+    {
+      "id": "ore_copper",
+      "chapter": "ladder",
+      "icon": "minecraft:copper_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:copper_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_stone_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "pick_copper",
+      "chapter": "ladder",
+      "icon": "minecraft:copper_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:copper_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_copper"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "alloy_bronze",
+      "chapter": "ladder",
+      "icon": "theoria:bronze_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:bronze_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_copper",
+        "ore_tin"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 6
+    },
+    {
+      "id": "pick_bronze",
+      "chapter": "ladder",
+      "icon": "theoria:bronze_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:bronze_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_bronze"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 6
+    },
+    {
+      "id": "carbon_dust",
+      "chapter": "ladder",
+      "icon": "theoria:carbon_dust",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:carbon_dust"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_furnace"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 8
+    },
+    {
+      "id": "ore_lead",
+      "chapter": "ladder",
+      "icon": "theoria:lead_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:lead_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_copper"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 5
+    },
+    {
+      "id": "ore_zinc",
+      "chapter": "ladder",
+      "icon": "theoria:zinc_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:zinc_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_bronze"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 3,
+      "y": 6
+    },
+    {
+      "id": "ore_iron",
+      "chapter": "ladder",
+      "icon": "minecraft:iron_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:iron_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_copper"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "pick_iron",
+      "chapter": "ladder",
+      "icon": "minecraft:iron_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:iron_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_iron"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "ore_gold",
+      "chapter": "ladder",
+      "icon": "minecraft:gold_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:gold_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_iron"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "pick_gold",
+      "chapter": "ladder",
+      "icon": "minecraft:golden_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:golden_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_gold"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 5,
+      "y": 0
+    },
+    {
+      "id": "alloy_brass",
+      "chapter": "ladder",
+      "icon": "theoria:brass_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:brass_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_copper",
+        "ore_zinc"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 4,
+      "y": 6
+    },
+    {
+      "id": "alloy_steel",
+      "chapter": "ladder",
+      "icon": "theoria:steel_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:steel_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "carbon_dust",
+        "ore_iron"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 3,
+      "y": 4
+    },
+    {
+      "id": "pick_steel",
+      "chapter": "ladder",
+      "icon": "theoria:steel_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:steel_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_steel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 4,
+      "y": 4
+    },
+    {
+      "id": "ore_silver",
+      "chapter": "ladder",
+      "icon": "theoria:silver_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:silver_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_gold"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "pick_silver",
+      "chapter": "ladder",
+      "icon": "theoria:silver_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:silver_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_silver"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 7,
+      "y": 0
+    },
+    {
+      "id": "ore_nickel",
+      "chapter": "ladder",
+      "icon": "theoria:nickel_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:nickel_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_steel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 5,
+      "y": 4
+    },
+    {
+      "id": "ore_chromium",
+      "chapter": "ladder",
+      "icon": "theoria:chromium_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:chromium_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_silver"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 8,
+      "y": 0
+    },
+    {
+      "id": "pick_chromium",
+      "chapter": "ladder",
+      "icon": "theoria:chromium_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:chromium_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_chromium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 9,
+      "y": 0
+    },
+    {
+      "id": "alloy_stainless_steel",
+      "chapter": "ladder",
+      "icon": "theoria:stainless_steel_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:stainless_steel_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_steel",
+        "ore_chromium",
+        "ore_nickel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 9,
+      "y": 3
+    },
+    {
+      "id": "ore_tungsten",
+      "chapter": "ladder",
+      "icon": "theoria:tungsten_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tungsten_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_chromium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 10,
+      "y": 0
+    },
+    {
+      "id": "pick_tungsten",
+      "chapter": "ladder",
+      "icon": "theoria:tungsten_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tungsten_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_tungsten"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 11,
+      "y": 0
+    },
+    {
+      "id": "alloy_tungsten_carbide",
+      "chapter": "ladder",
+      "icon": "theoria:tungsten_carbide_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tungsten_carbide_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "carbon_dust",
+        "ore_tungsten"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 11,
+      "y": 2
+    },
+    {
+      "id": "pick_tungsten_carbide",
+      "chapter": "ladder",
+      "icon": "theoria:tungsten_carbide_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tungsten_carbide_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_tungsten_carbide"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 12,
+      "y": 2
+    },
+    {
+      "id": "ore_cobalt",
+      "chapter": "ladder",
+      "icon": "theoria:cobalt_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:cobalt_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_tungsten"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 12,
+      "y": 0
+    },
+    {
+      "id": "pick_cobalt",
+      "chapter": "ladder",
+      "icon": "theoria:cobalt_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:cobalt_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_cobalt"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 13,
+      "y": 0
+    },
+    {
+      "id": "ore_vanadium",
+      "chapter": "ladder",
+      "icon": "theoria:vanadium_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:vanadium_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_tungsten_carbide"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 13,
+      "y": 2
+    },
+    {
+      "id": "alloy_vanadium_steel",
+      "chapter": "ladder",
+      "icon": "theoria:vanadium_steel_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:vanadium_steel_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_steel",
+        "ore_vanadium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 14,
+      "y": 2
+    },
+    {
+      "id": "ore_diamond",
+      "chapter": "ladder",
+      "icon": "minecraft:diamond",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:diamond"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_cobalt"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 14,
+      "y": 0
+    },
+    {
+      "id": "pick_diamond",
+      "chapter": "ladder",
+      "icon": "minecraft:diamond_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:diamond_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_diamond"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 15,
+      "y": 0
+    },
+    {
+      "id": "ore_titanium",
+      "chapter": "ladder",
+      "icon": "theoria:titanium_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:titanium_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_diamond",
+        "explore_nether"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 16,
+      "y": 0
+    },
+    {
+      "id": "pick_titanium",
+      "chapter": "ladder",
+      "icon": "theoria:titanium_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:titanium_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_titanium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 17,
+      "y": 0
+    },
+    {
+      "id": "ore_adamantite",
+      "chapter": "ladder",
+      "icon": "theoria:adamantite_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:adamantite_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_diamond",
+        "explore_nether"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 16,
+      "y": 1
+    },
+    {
+      "id": "pick_adamantite",
+      "chapter": "ladder",
+      "icon": "theoria:adamantite_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:adamantite_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_adamantite"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 17,
+      "y": 1
+    },
+    {
+      "id": "ore_lonsdaleit",
+      "chapter": "ladder",
+      "icon": "theoria:lonsdaleit",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:lonsdaleit"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_titanium",
+        "explore_nether"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 18,
+      "y": 0
+    },
+    {
+      "id": "pick_lonsdaleit",
+      "chapter": "ladder",
+      "icon": "theoria:lonsdaleit_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:lonsdaleit_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_lonsdaleit"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 19,
+      "y": 0
+    },
+    {
+      "id": "ore_iridium",
+      "chapter": "ladder",
+      "icon": "theoria:iridium_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:iridium_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_adamantite",
+        "explore_nether"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 18,
+      "y": 1
+    },
+    {
+      "id": "pick_iridium",
+      "chapter": "ladder",
+      "icon": "theoria:iridium_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:iridium_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_iridium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 19,
+      "y": 1
+    },
+    {
+      "id": "ore_mithril",
+      "chapter": "ladder",
+      "icon": "theoria:mithril_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:mithril_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_lonsdaleit",
+        "explore_nether"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 20,
+      "y": 0
+    },
+    {
+      "id": "pick_mithril",
+      "chapter": "ladder",
+      "icon": "theoria:mithril_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:mithril_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_mithril"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 21,
+      "y": 0
+    },
+    {
+      "id": "ore_osmium",
+      "chapter": "ladder",
+      "icon": "theoria:osmium_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:osmium_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_iridium",
+        "explore_end"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 20,
+      "y": 1
+    },
+    {
+      "id": "ore_orichalcum",
+      "chapter": "ladder",
+      "icon": "theoria:orichalcum_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:orichalcum_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_mithril",
+        "explore_end"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 22,
+      "y": 0
+    },
+    {
+      "id": "pick_orichalcum",
+      "chapter": "ladder",
+      "icon": "theoria:orichalcum_pickaxe",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:orichalcum_pickaxe"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_orichalcum"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 23,
+      "y": 0
+    },
+    {
+      "id": "ore_platinum",
+      "chapter": "ladder",
+      "icon": "theoria:platinum_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:platinum_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "pick_orichalcum",
+        "explore_end"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 24,
+      "y": 0
+    },
+    {
+      "id": "alloy_star_steel",
+      "chapter": "ladder",
+      "icon": "theoria:star_steel_ingot",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:star_steel_ingot"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "carbon_dust",
+        "ore_iridium",
+        "ore_lonsdaleit",
+        "ore_platinum"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 25,
+      "y": 0
+    },
+    {
+      "id": "gear_leather",
+      "chapter": "gear",
+      "icon": "minecraft:leather_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:leather_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_table"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "gear_tin",
+      "chapter": "gear",
+      "icon": "theoria:tin_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tin_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_tin"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "gear_copper",
+      "chapter": "gear",
+      "icon": "minecraft:copper_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:copper_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_copper"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "gear_bronze",
+      "chapter": "gear",
+      "icon": "theoria:bronze_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:bronze_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_bronze"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "gear_lead",
+      "chapter": "gear",
+      "icon": "theoria:lead_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:lead_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_lead"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "gear_iron",
+      "chapter": "gear",
+      "icon": "minecraft:iron_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:iron_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_iron"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 5,
+      "y": 0
+    },
+    {
+      "id": "gear_gold",
+      "chapter": "gear",
+      "icon": "minecraft:golden_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:golden_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_gold"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 6,
+      "y": 0
+    },
+    {
+      "id": "gear_brass",
+      "chapter": "gear",
+      "icon": "theoria:brass_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:brass_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_brass"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 6,
+      "y": 1
+    },
+    {
+      "id": "gear_steel",
+      "chapter": "gear",
+      "icon": "theoria:steel_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:steel_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_steel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "gear_silver",
+      "chapter": "gear",
+      "icon": "theoria:silver_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:silver_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_silver"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": "gear_nickel",
+      "chapter": "gear",
+      "icon": "theoria:nickel_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:nickel_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_nickel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "gear_chromium",
+      "chapter": "gear",
+      "icon": "theoria:chromium_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:chromium_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_chromium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "gear_stainless_steel",
+      "chapter": "gear",
+      "icon": "theoria:stainless_steel_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:stainless_steel_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_stainless_steel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "gear_tungsten",
+      "chapter": "gear",
+      "icon": "theoria:tungsten_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tungsten_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_tungsten"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "gear_tungsten_carbide",
+      "chapter": "gear",
+      "icon": "theoria:tungsten_carbide_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:tungsten_carbide_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_tungsten_carbide"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "gear_cobalt",
+      "chapter": "gear",
+      "icon": "theoria:cobalt_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:cobalt_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_cobalt"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "gear_vanadium",
+      "chapter": "gear",
+      "icon": "theoria:vanadium_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:vanadium_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_vanadium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "gear_vanadium_steel",
+      "chapter": "gear",
+      "icon": "theoria:vanadium_steel_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:vanadium_steel_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_vanadium_steel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 13
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "gear_diamond",
+      "chapter": "gear",
+      "icon": "minecraft:diamond_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "minecraft:diamond_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_diamond"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "gear_titanium",
+      "chapter": "gear",
+      "icon": "theoria:titanium_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:titanium_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_titanium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "gear_adamantite",
+      "chapter": "gear",
+      "icon": "theoria:adamantite_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:adamantite_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_adamantite"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "gear_lonsdaleit",
+      "chapter": "gear",
+      "icon": "theoria:lonsdaleit_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:lonsdaleit_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_lonsdaleit"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 6,
+      "y": 3
+    },
+    {
+      "id": "gear_iridium",
+      "chapter": "gear",
+      "icon": "theoria:iridium_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:iridium_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_iridium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "gear_mithril",
+      "chapter": "gear",
+      "icon": "theoria:mithril_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:mithril_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_mithril"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "gear_osmium",
+      "chapter": "gear",
+      "icon": "theoria:osmium_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:osmium_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_osmium"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "gear_orichalcum",
+      "chapter": "gear",
+      "icon": "theoria:orichalcum_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:orichalcum_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_orichalcum"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "gear_star_steel",
+      "chapter": "gear",
+      "icon": "theoria:star_steel_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:star_steel_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_star_steel"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "gear_platinum",
+      "chapter": "gear",
+      "icon": "theoria:platinum_chestplate",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:platinum_chestplate"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_platinum"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "explore_haven",
+      "chapter": "explore",
+      "icon": "minecraft:oak_door",
+      "task": {
+        "type": "visit",
+        "where": "structure",
+        "items": [
+          "theoria:haven_s",
+          "theoria:haven_m",
+          "theoria:haven_l",
+          "theoria:haven_valley_s",
+          "theoria:haven_valley_m",
+          "theoria:haven_valley_l"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_stone_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "explore_nether",
+      "chapter": "explore",
+      "icon": "minecraft:netherrack",
+      "task": {
+        "type": "visit",
+        "where": "dimension",
+        "items": [
+          "minecraft:the_nether"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "ore_diamond"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "explore_end",
+      "chapter": "explore",
+      "icon": "minecraft:end_stone",
+      "task": {
+        "type": "visit",
+        "where": "dimension",
+        "items": [
+          "minecraft:the_end"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_nether"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "explore_ruin",
+      "chapter": "explore",
+      "icon": "minecraft:mossy_cobblestone",
+      "task": {
+        "type": "visit",
+        "where": "structure",
+        "items": [
+          "theoria:ruin"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_haven"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "explore_dungeon",
+      "chapter": "explore",
+      "icon": "minecraft:iron_bars",
+      "task": {
+        "type": "visit",
+        "where": "structure",
+        "items": [
+          "theoria:dungeon"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_ruin"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "explore_keep",
+      "chapter": "explore",
+      "icon": "minecraft:chiseled_stone_bricks",
+      "task": {
+        "type": "visit",
+        "where": "structure",
+        "items": [
+          "theoria:keep_mud",
+          "theoria:keep_storm",
+          "theoria:keep_ancient"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_dungeon"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "explore_shadow_forest",
+      "chapter": "explore",
+      "icon": "minecraft:dark_oak_sapling",
+      "task": {
+        "type": "visit",
+        "where": "biome",
+        "items": [
+          "theoria:shadow_forest"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_stone_pickaxe"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "explore_ash_desert",
+      "chapter": "explore",
+      "icon": "minecraft:soul_sand",
+      "task": {
+        "type": "visit",
+        "where": "biome",
+        "items": [
+          "theoria:ash_desert"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_shadow_forest"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "explore_crystal_caves",
+      "chapter": "explore",
+      "icon": "minecraft:amethyst_cluster",
+      "task": {
+        "type": "visit",
+        "where": "biome",
+        "items": [
+          "theoria:crystal_caves"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_ash_desert"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "explore_meteor_crater",
+      "chapter": "explore",
+      "icon": "minecraft:crying_obsidian",
+      "task": {
+        "type": "visit",
+        "where": "biome",
+        "items": [
+          "theoria:meteor_crater"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_crystal_caves"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "explore_mithril_rift",
+      "chapter": "explore",
+      "icon": "minecraft:prismarine_shard",
+      "task": {
+        "type": "visit",
+        "where": "biome",
+        "items": [
+          "theoria:mithril_rift"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_meteor_crater"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "explore_platinum_depths",
+      "chapter": "explore",
+      "icon": "minecraft:sculk",
+      "task": {
+        "type": "visit",
+        "where": "biome",
+        "items": [
+          "theoria:platinum_depths"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "explore_mithril_rift"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 5,
+      "y": 0
+    },
+    {
+      "id": "char_level_5",
+      "chapter": "character",
+      "icon": "minecraft:experience_bottle",
+      "task": {
+        "type": "level",
+        "count": 5
+      },
+      "requires": [
+        "start_wood"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "char_level_10",
+      "chapter": "character",
+      "icon": "minecraft:book",
+      "task": {
+        "type": "level",
+        "count": 10
+      },
+      "requires": [
+        "char_level_5"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "char_level_25",
+      "chapter": "character",
+      "icon": "minecraft:bookshelf",
+      "task": {
+        "type": "level",
+        "count": 25
+      },
+      "requires": [
+        "char_level_10"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "char_level_50",
+      "chapter": "character",
+      "icon": "minecraft:enchanting_table",
+      "task": {
+        "type": "level",
+        "count": 50
+      },
+      "requires": [
+        "char_level_25"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "char_level_100",
+      "chapter": "character",
+      "icon": "minecraft:nether_star",
+      "task": {
+        "type": "level",
+        "count": 100
+      },
+      "requires": [
+        "char_level_50"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "char_spend",
+      "chapter": "character",
+      "icon": "minecraft:enchanted_book",
+      "task": {
+        "type": "spent",
+        "count": 1
+      },
+      "requires": [
+        "char_level_5"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "cat_dust",
+      "chapter": "catalyst",
+      "icon": "theoria:catalyst_dust",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:catalyst_dust"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_furnace"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "cat_essence",
+      "chapter": "catalyst",
+      "icon": "theoria:catalyst_essence",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:catalyst_essence"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "cat_dust"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "cat_core",
+      "chapter": "catalyst",
+      "icon": "theoria:catalyst_core",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:catalyst_core"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "cat_essence"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "cat_forge",
+      "chapter": "catalyst",
+      "icon": "theoria:catalyst_forge",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:catalyst_forge"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "start_furnace"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "cat_make",
+      "chapter": "catalyst",
+      "icon": "theoria:catalyst/power",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:catalyst/power",
+          "theoria:catalyst/attack_speed",
+          "theoria:catalyst/crit_chance",
+          "theoria:catalyst/crit_damage",
+          "theoria:catalyst/life_steal",
+          "theoria:catalyst/armor",
+          "theoria:catalyst/toughness",
+          "theoria:catalyst/max_health",
+          "theoria:catalyst/thorns",
+          "theoria:catalyst/steadfast",
+          "theoria:catalyst/sprint",
+          "theoria:catalyst/leap",
+          "theoria:catalyst/featherfall",
+          "theoria:catalyst/saturation",
+          "theoria:catalyst/reach",
+          "theoria:catalyst/excavation",
+          "theoria:catalyst/fortune_luck",
+          "theoria:catalyst/frost",
+          "theoria:catalyst/fire",
+          "theoria:catalyst/lightning",
+          "theoria:catalyst/poison",
+          "theoria:catalyst/wither",
+          "theoria:catalyst/cleave",
+          "theoria:catalyst/bleed",
+          "theoria:catalyst/radiance",
+          "theoria:catalyst/umbra",
+          "theoria:catalyst/tempest",
+          "theoria:catalyst/gravity",
+          "theoria:catalyst/restoration",
+          "theoria:catalyst/ranged_power",
+          "theoria:catalyst/erudition"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "cat_forge",
+        "cat_dust"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 9
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        }
+      ],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "cat_apply",
+      "chapter": "catalyst",
+      "icon": "minecraft:iron_sword",
+      "task": {
+        "type": "catalyzed"
+      },
+      "requires": [
+        "cat_make"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "boss_mud_king",
+      "chapter": "bosses",
+      "icon": "theoria:mud_king_spawn_egg",
+      "task": {
+        "type": "kill",
+        "entity": "theoria:mud_king",
+        "count": 1
+      },
+      "requires": [
+        "start_furnace"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "boss_storm_drake",
+      "chapter": "bosses",
+      "icon": "theoria:storm_drake_spawn_egg",
+      "task": {
+        "type": "kill",
+        "entity": "theoria:storm_drake",
+        "count": 1
+      },
+      "requires": [
+        "boss_mud_king"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 14
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "boss_platinum_colossus",
+      "chapter": "bosses",
+      "icon": "theoria:platinum_colossus_spawn_egg",
+      "task": {
+        "type": "kill",
+        "entity": "theoria:platinum_colossus",
+        "count": 1
+      },
+      "requires": [
+        "boss_storm_drake"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "heart_crystal",
+      "chapter": "bosses",
+      "icon": "theoria:heart_crystal",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:heart_crystal"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "boss_mud_king"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "oblivion_orb",
+      "chapter": "bosses",
+      "icon": "theoria:oblivion_orb",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:oblivion_orb"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "heart_crystal"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 11
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "relic_any",
+      "chapter": "bosses",
+      "icon": "theoria:relic/climber_pack",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:relic/climber_pack",
+          "theoria:relic/diver_ring",
+          "theoria:relic/dragon_scale",
+          "theoria:relic/ember_ring",
+          "theoria:relic/eternal_apple",
+          "theoria:relic/frost_bracelet",
+          "theoria:relic/giants_grip",
+          "theoria:relic/heart_locket",
+          "theoria:relic/hunter_ring",
+          "theoria:relic/lucky_clover",
+          "theoria:relic/magnet_ring",
+          "theoria:relic/mender_belt",
+          "theoria:relic/miner_ring",
+          "theoria:relic/night_vision_ring",
+          "theoria:relic/phoenix_feather",
+          "theoria:relic/quick_bracelet",
+          "theoria:relic/stone_belt",
+          "theoria:relic/storm_talisman",
+          "theoria:relic/sure_foot_anklet",
+          "theoria:relic/swan_feather",
+          "theoria:relic/vampire_fang",
+          "theoria:relic/warding_bracelet",
+          "theoria:relic/warlord_ring",
+          "theoria:relic/watcher_circlet",
+          "theoria:relic/wind_cloak"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "boss_mud_king"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "x": 1,
+      "y": 2
+    }
+  ]
+}

@@ -20,6 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "tools/balance"))
 import structures as S  # noqa: E402  (LOOT tablosu: hangi sandıkta hangi eşya)
+import gear_model as G  # noqa: E402
 import tiers  # noqa: E402
 
 ROOT = HERE.parent
@@ -134,19 +135,29 @@ def sentences(model):
 
     # --- cevherler (Theoria + vanilla altın)
     for oid, o in M.ores.items():
-        homes = {lang: join(M.biome_names(o["biomes"], lang), lang) for lang in ("en", "tr")}
         tool = {lang: M.tool_for_gate(oid, lang) for lang in ("en", "tr")}
-        wild_en = f" Sparse wild veins also appear in every Overworld biome (Y {o['wild_min_y']} to {o['wild_max_y']})." if o["wild_min_y"] else ""
-        wild_tr = f" Seyrek yabani damarlar her Overworld biyomunda da çıkar (Y {o['wild_min_y']} ile {o['wild_max_y']})." if o["wild_min_y"] else ""
-        ingot = "theoria:" + (o["id"] + "_ingot" if M.materials[oid]["ingredient"].endswith("_ingot") else o["id"])
-        step = M.gear.get(oid, {}).get("step")
-        en = (f"{o['en']} ore. Found between Y {o['min_y']} and {o['max_y']}, most often in: {homes['en']}.{wild_en} Needs a {tool['en']} pickaxe or better to mine; "
-              f"smelt it (furnace or blast furnace) for {o['en']}.")
-        tr = (f"{o['tr']} cevheri. Y {o['min_y']} ile {o['max_y']} arasında bulunur, en çok: {homes['tr']}.{wild_tr} Kazmak için en az {tool['tr']} kazma gerekir; "
-              f"ocakta ya da yüksek fırında eritince {o['tr']} verir.")
-        blocks = [f"theoria:{oid}_ore"] if "stone" in o["variants"] else []
-        if "deepslate" in o["variants"]:
-            blocks.append(f"theoria:deepslate_{oid}_ore")
+        if o["dimension"] == "overworld":
+            homes = {lang: join(M.biome_names(o["biomes"], lang), lang) for lang in ("en", "tr")}
+            wild_en = f" Wild veins also appear in every Overworld biome (Y {o['wild_min_y']} to {o['wild_max_y']})." if o["wild_min_y"] else ""
+            wild_tr = f" Yabani damarlar her Overworld biyomunda da çıkar (Y {o['wild_min_y']} ile {o['wild_max_y']})." if o["wild_min_y"] else ""
+            where_en = f"Found between Y {o['min_y']} and {o['max_y']}, most often in: {homes['en']}.{wild_en}"
+            where_tr = f"Y {o['min_y']} ile {o['max_y']} arasında bulunur, en çok: {homes['tr']}.{wild_tr}"
+        else:
+            place = {"nether": ("in the Nether, in netherrack, basalt and blackstone", "Nether'de; netherrack, bazalt ve karataş içinde"),
+                     "end": ("in the End, inside End stone (outer islands included)", "End'de; End taşının içinde (dış adalar dahil)")}[o["dimension"]]
+            if o["dimension"] == "nether":
+                depth_en, depth_tr = f"Y {o['wild_min_y']} to {o['wild_max_y']}", f"Y {o['wild_min_y']} ile {o['wild_max_y']}"
+            else:
+                d = json.loads((DATA / "worldgen.json").read_text(encoding="utf-8"))["end_ore_depth"]
+                depth_en, depth_tr = f"{d['min']}-{d['max']} blocks under the surface", f"yüzeyin {d['min']}-{d['max']} blok altında"
+            where_en = f"Found only {place[0]} ({depth_en}), in every biome there."
+            where_tr = f"Yalnız {place[1]} bulunur ({depth_tr}), oradaki her biyomda."
+        en = f"{o['en']} ore. {where_en} Needs a {tool['en']} pickaxe or better to mine; smelt it (furnace or blast furnace) for {o['en']}."
+        tr = f"{o['tr']} cevheri. {where_tr} Kazmak için en az {tool['tr']} kazma gerekir; ocakta ya da yüksek fırında eritince {o['tr']} verir."
+        variants = o["variants"].split("+")
+        # the block(s) that generate today first; the old overworld blocks of Nether/End ores stay listed (existing worlds)
+        order = [o["dimension"]] if o["dimension"] != "overworld" else []
+        blocks = [f"theoria:{G.VARIANTS[v]}{oid}_ore" for v in order + [v for v in G.VARIANTS if v not in order] if v in variants]
         add(blocks, f"ore.{oid}", en, tr)
         raw = o["drop"]
         sources = M.drop_sources("theoria:" + raw)
@@ -155,25 +166,27 @@ def sentences(model):
         chests = M.chests_with("theoria:" + raw)
         ch_en = join([M.struct_name(c, "en") for c in chests], "en")
         ch_tr = join([M.struct_name(c, "tr") for c in chests], "tr")
-        en = f"Raw {o['en']}: drops from {o['en']} ore (Fortune adds more)."
-        tr = f"Ham {o['tr']}: {o['tr']} cevherinden düşer (Servet artırır)."
+        final = M.materials[oid]["ingredient"] == "theoria:" + raw   # Lonsdaleit gibi: cevher doğrudan son ürünü düşürür, eritilecek ham madde yok
+        en = f"{o['en'] if final else 'Raw ' + o['en']}: drops from {o['en']} ore (Fortune adds more)."
+        tr = f"{o['tr'] if final else 'Ham ' + o['tr']}: {o['tr']} cevherinden düşer (Servet artırır)."
         if mobs_en:
             en += f" Also dropped by: {mobs_en}."
             tr += f" Şu yaratıklar da düşürür: {mobs_tr}."
         if ch_en:
             en += f" Can be found in chests of: {ch_en}."
             tr += f" Şu yapıların sandıklarında bulunabilir: {ch_tr}."
-        en += f" Smelt it for {o['en']}."
-        tr += f" Eritince {o['tr']} olur."
+        if not final:
+            en += f" Smelt it for {o['en']}."
+            tr += f" Eritince {o['tr']} olur."
         add([f"theoria:{raw}"], f"raw.{oid}", en, tr)
     # vanilla altın
     gold = json.loads((DATA / "worldgen.json").read_text(encoding="utf-8"))["gold"]
-    home_en = join(M.biome_names("|".join(gold["home"]["biomes"]) if False else "#c:is_badlands|ember_rift|ash_desert", "en"), "en")
-    home_tr = join(M.biome_names("#c:is_badlands|ember_rift|ash_desert", "tr"), "tr")
+    home_en = join(M.biome_names("|".join(gold["home"]["biomes"]), "en"), "en")
+    home_tr = join(M.biome_names("|".join(gold["home"]["biomes"]), "tr"), "tr")
     add(["minecraft:gold_ore", "minecraft:deepslate_gold_ore"], "ore.gold",
-        f"Gold ore, much rarer than in vanilla: only sparse veins deep underground (Y {gold['sparse']['min_y']} to {gold['sparse']['max_y']}) and richer veins in {home_en}. Needs an Iron pickaxe or better. "
+        f"Gold ore: veins deep underground in every Overworld biome (Y {gold['sparse']['min_y']} to {gold['sparse']['max_y']}) and richer veins in {home_en}. Needs an Iron pickaxe or better. "
         "Nether gold ore still drops nuggets.",
-        f"Altın cevheri, vanilla'dan çok daha nadir: yer altında seyrek damarlar (Y {gold['sparse']['min_y']} ile {gold['sparse']['max_y']}) ve {home_tr} biyomlarında daha zengin damarlar. Kazmak için en az Demir kazma gerekir. "
+        f"Altın cevheri: her Overworld biyomunda yer altı damarları (Y {gold['sparse']['min_y']} ile {gold['sparse']['max_y']}) ve {home_tr} biyomlarında daha zengin damarlar. Kazmak için en az Demir kazma gerekir. "
         "Nether altın cevheri hâlâ külçe parçası (nugget) düşürür.")
     # --- külçeler / mücevher / karbon tozu
     for mid, m in M.materials.items():

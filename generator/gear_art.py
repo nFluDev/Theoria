@@ -78,10 +78,12 @@ def metal_icon(template_name, color, spread=False, hilite=HILITE_DEFAULT):
     return png(recolor(template(template_name), color, spread=spread, hilite=hilite))
 
 
-def ore_block(pattern, base, color):
-    """pattern: vanilla cevher dokusu adı (örn. block/iron_ore), base: taş dokusu (block/stone). Taban pikselleri korunur."""
+def ore_block(pattern, base, color, mask_base=None):
+    """pattern: vanilla cevher dokusu adı (örn. block/iron_ore), base: taban dokusu (block/stone, netherrack, end_stone). Benekler = pattern'in mask_base'den
+    farklı pikselleri (Nether/End tabanında mask_base = block/stone: vanilla taş cevherinin benekleri alınır); taban pikselleri korunur."""
     ore, stone = template(pattern), template(base)
-    mask = [[tuple(o) != tuple(s) for o, s in zip(orow, srow)] for orow, srow in zip(ore, stone)]
+    plain = template(mask_base) if mask_base else stone
+    mask = [[tuple(o) != tuple(s) for o, s in zip(orow, srow)] for orow, srow in zip(ore, plain)]
     specks = [[ore[y][x] if mask[y][x] else (0, 0, 0, 0) for x in range(len(ore[0]))] for y in range(len(ore))]
     painted = recolor(specks, color, spread=True)
     return png([[painted[y][x] if mask[y][x] else stone[y][x] for x in range(len(ore[0]))] for y in range(len(ore))])

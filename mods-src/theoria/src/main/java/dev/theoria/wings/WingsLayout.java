@@ -28,7 +28,6 @@ public final class WingsLayout {
     public static final int PAUSE_COLUMN_W = 204;
     /** Widgets whose centre is further than this from the screen centre are corner / edge buttons of other mods (Essential, …). */
     public static final int PAUSE_CENTRE_TOLERANCE = 60;
-    public static final int PAUSE_GAP = 8;
     public static final int PAUSE_MARGIN = 6;
 
     public record Rect(int x, int y, int w, int h) {
@@ -82,21 +81,22 @@ public final class WingsLayout {
     }
 
     /**
-     * The mod button row under the vanilla ESC column ({@code columnTop/Bottom} = extent of the vanilla centre column, measured by the
-     * caller). Below the column when it fits, clamped into the screen; if clamping would sit it on the column, above the column instead
-     * (an overlapping button is worse than one in an odd place — LucidRem lesson, 45.5). {@code count} buttons share the column width.
+     * Theoria's ESC row takes the place of the exit button ({@code exitY}), which then moves one row down ({@link #exitY}) so that leaving the game stays the lowest
+     * entry. If the two rows would not fit, both are pushed up from the screen floor. {@code count} buttons share the column width.
      */
-    public static List<Rect> pauseRow(int columnTop, int columnBottom, int sw, int sh, int count) {
+    public static List<Rect> pauseRow(int exitY, int sw, int sh, int count) {
         int buttonW = (PAUSE_COLUMN_W - GAP * (count - 1)) / count;
         int left = (sw - PAUSE_COLUMN_W) / 2;
-        int y = Math.min(columnBottom + PAUSE_GAP, sh - BUTTON_H - PAUSE_MARGIN);
-        if (y < columnBottom && columnTop - BUTTON_H - PAUSE_GAP >= PAUSE_MARGIN) {
-            y = columnTop - BUTTON_H - PAUSE_GAP;
-        }
+        int y = Math.max(PAUSE_MARGIN, Math.min(exitY, sh - PAUSE_MARGIN - 2 * BUTTON_H - GAP));
         List<Rect> row = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
             row.add(new Rect(left + i * (buttonW + GAP), y, buttonW, BUTTON_H));
         }
         return row;
+    }
+
+    /** Where the exit button goes when Theoria's row starts at {@code rowY}. */
+    public static int exitY(int rowY) {
+        return rowY + BUTTON_H + GAP;
     }
 }

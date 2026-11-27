@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "theoria:orichalcum_sky",
-    "theoria:titan_peaks",
-    "#minecraft:is_mountain"
-  ]
-}

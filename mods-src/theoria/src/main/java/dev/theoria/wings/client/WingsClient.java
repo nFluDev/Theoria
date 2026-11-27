@@ -2,21 +2,20 @@ package dev.theoria.wings.client;
 
 import dev.theoria.wings.WingsLayout;
 import java.util.Collections;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Client wiring of Phase 4: the "Wings" button under the ESC menu's vanilla column (ADR-002 b). Placement follows LucidRem's
- * {@code PauseMenuHook} lessons (45.5): measure ONLY the vanilla centre column — mods that put buttons at the screen's corners and
- * edges (Essential, …) would drag a whole-screen measurement down to the screen floor — and clamp the result into the screen.
+ * Client wiring of Phase 4: the "Wings" button in the ESC menu (ADR-002 b). 2026-11-26 (user): the Wings | Status row sits right above "Save and Quit" /
+ * "Disconnect", which moves down and stays the lowest entry.
  */
 public final class WingsClient {
     /** Lang key of the button label; the dev scenario finds the button by it. */
@@ -44,20 +43,26 @@ public final class WingsClient {
         return button;
     }
 
+    /** The row's y per exit button, i.e. per build of the ESC screen: the first of our two listeners moves the exit button, the second finds the same row. */
+    private static final Map<AbstractButton, Integer> ROW_Y = new WeakHashMap<>();
+
+    /** Slot {@code index} of Theoria's ESC row (where the exit button was; the exit button moves below). Null on the "saving world" variant of the screen. */
+    public static WingsLayout.Rect pauseSlot(PauseScreen screen, int index) {
+        Button exit = screen.disconnectButton; // access transformer
+        if (exit == null) return null;
+        Integer rowY = ROW_Y.get(exit);
+        if (rowY == null) {
+            rowY = WingsLayout.pauseRow(exit.getY(), screen.width, screen.height, PAUSE_BUTTONS).getFirst().y();
+            exit.setY(WingsLayout.exitY(rowY));
+            ROW_Y.put(exit, rowY);
+        }
+        return WingsLayout.pauseRow(rowY, screen.width, screen.height, PAUSE_BUTTONS).get(index);
+    }
+
     private static void onScreenInit(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof PauseScreen screen)) return;
-        int top = Integer.MAX_VALUE;
-        int bottom = Integer.MIN_VALUE;
-        for (GuiEventListener child : screen.children()) {
-            if (!(child instanceof AbstractButton button)) continue; // the title text and other non-buttons are not part of the column
-            if (isOurs(button)) continue; // the Status button (Faz 10) sits in our row, not in the vanilla column
-            int centre = button.getX() + button.getWidth() / 2;
-            if (Math.abs(centre - screen.width / 2) > WingsLayout.PAUSE_CENTRE_TOLERANCE) continue;
-            top = Math.min(top, button.getY());
-            bottom = Math.max(bottom, button.getY() + button.getHeight());
-        }
-        if (bottom == Integer.MIN_VALUE) return; // no vanilla column: the "saving world" variant of the screen
-        WingsLayout.Rect r = WingsLayout.pauseRow(top, bottom, screen.width, screen.height, PAUSE_BUTTONS).get(0); // Faz 10: the Status button takes the second slot
+        WingsLayout.Rect r = pauseSlot(screen, 0); // Faz 10: the Status button takes the second slot
+        if (r == null) return;
         event.addListener(ours(Button.builder(Component.translatable(BUTTON_KEY),
                         button -> Minecraft.getInstance().gui.setScreen(new WingsScreen(screen)))
                 .bounds(r.x(), r.y(), r.w(), r.h()).build()));

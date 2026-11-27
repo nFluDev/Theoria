@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,6 +47,18 @@ public final class TheoriaJeiPlugin implements IModPlugin {
         for (Item item : BuiltInRegistries.ITEM) {
             if (item instanceof CatalystItem) registration.registerSubtypeInterpreter(item, (stack, context) -> CatalystItem.levelOf(stack) + ":" + CatalystItem.gradeOf(stack));
         }
+    }
+
+    /** The quest book button sits just left of the inventory panel (dev.theoria.quests.client): JEI's left-side overlay must keep out of it. */
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(net.minecraft.client.gui.screens.inventory.InventoryScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(net.minecraft.client.gui.screens.inventory.InventoryScreen screen) {
+                int size = dev.theoria.quests.client.QuestClient.SIZE;
+                return List.of(new net.minecraft.client.renderer.Rect2i(screen.getLeftPos() + dev.theoria.quests.client.QuestClient.OFFSET_X, screen.getTopPos() + dev.theoria.quests.client.QuestClient.OFFSET_Y, size, size));
+            }
+        });
     }
 
     @Override

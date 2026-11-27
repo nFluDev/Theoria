@@ -111,35 +111,29 @@ public final class WingsChecks {
         if (count > 0) Checks.require(s.list().h() >= WingsLayout.CARD_H, at + "list too short for one card");
     }
 
-    /** The ESC-menu button row: inside the screen and never on the vanilla column when there is any room around it. */
+    /** The ESC-menu button row: inside the screen, with the exit button right below it. */
     static String pauseRow() {
         int combos = 0;
         for (int w = 320; w <= 1920; w += 40) {
             for (int h = 240; h <= 1080; h += 30) {
-                for (int top : new int[] {20, 60, 90, 120}) {
-                    for (int columnH : new int[] {80, 120, 150, 180}) {
-                        int bottom = top + columnH;
-                        if (bottom > h) continue;
-                        for (int count = 1; count <= 3; count++) {
-                            List<WingsLayout.Rect> row = WingsLayout.pauseRow(top, bottom, w, h, count);
-                            String at = String.format(Locale.ROOT, "%dx%d column %d-%d, %d buttons: ", w, h, top, bottom, count);
-                            WingsLayout.Rect column = new WingsLayout.Rect((w - WingsLayout.PAUSE_COLUMN_W) / 2, top, WingsLayout.PAUSE_COLUMN_W, columnH);
-                            boolean roomBelow = bottom + WingsLayout.PAUSE_GAP + WingsLayout.BUTTON_H <= h - WingsLayout.PAUSE_MARGIN;
-                            boolean roomAbove = top - WingsLayout.BUTTON_H - WingsLayout.PAUSE_GAP >= WingsLayout.PAUSE_MARGIN;
-                            List<WingsLayout.Rect> checked = new ArrayList<>(row);
-                            for (int i = 0; i < checked.size(); i++) {
-                                WingsLayout.Rect r = checked.get(i);
-                                Checks.require(r.inside(w, h), at + "button " + i + " leaves the screen");
-                                Checks.require(r.w() >= 40, at + "button " + i + " too narrow");
-                                if (roomBelow || roomAbove) Checks.require(!r.intersects(column), at + "button " + i + " sits on the vanilla column");
-                                for (int j = i + 1; j < checked.size(); j++) Checks.require(!r.intersects(checked.get(j)), at + "buttons overlap");
-                            }
-                            combos++;
+                for (int exit : new int[] {60, 120, 180, 220, 600, 1060}) {
+                    for (int count = 1; count <= 3; count++) {
+                        List<WingsLayout.Rect> row = WingsLayout.pauseRow(exit, w, h, count);
+                        String at = String.format(Locale.ROOT, "%dx%d exit at %d, %d buttons: ", w, h, exit, count);
+                        int exitY = WingsLayout.exitY(row.getFirst().y());
+                        for (int i = 0; i < row.size(); i++) {
+                            WingsLayout.Rect r = row.get(i);
+                            Checks.require(r.inside(w, h), at + "button " + i + " leaves the screen");
+                            Checks.require(r.w() >= 40, at + "button " + i + " too narrow");
+                            Checks.require(r.bottom() <= exitY, at + "button " + i + " is not above the exit button");
+                            for (int j = i + 1; j < row.size(); j++) Checks.require(!r.intersects(row.get(j)), at + "buttons overlap");
                         }
+                        Checks.require(exitY + WingsLayout.BUTTON_H <= h, at + "the exit button leaves the screen");
+                        combos++;
                     }
                 }
             }
         }
-        return combos + " column × screen × button-count combinations: inside the screen, off the vanilla column";
+        return combos + " exit position × screen × button-count combinations: inside the screen, exit below the row";
     }
 }

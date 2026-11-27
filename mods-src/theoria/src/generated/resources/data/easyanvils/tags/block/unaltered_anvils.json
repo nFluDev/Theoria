@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "theoria:tin_anvil",
+    "theoria:bronze_anvil",
+    "theoria:lead_anvil",
+    "theoria:zinc_anvil",
+    "theoria:brass_anvil",
+    "theoria:steel_anvil",
+    "theoria:silver_anvil",
+    "theoria:nickel_anvil",
+    "theoria:chromium_anvil",
+    "theoria:stainless_steel_anvil",
+    "theoria:tungsten_anvil",
+    "theoria:tungsten_carbide_anvil",
+    "theoria:cobalt_anvil",
+    "theoria:vanadium_anvil",
+    "theoria:vanadium_steel_anvil",
+    "theoria:titanium_anvil",
+    "theoria:adamantite_anvil",
+    "theoria:lonsdaleit_anvil",
+    "theoria:iridium_anvil",
+    "theoria:mithril_anvil",
+    "theoria:osmium_anvil",
+    "theoria:orichalcum_anvil",
+    "theoria:star_steel_anvil",
+    "theoria:platinum_anvil"
+  ]
+}

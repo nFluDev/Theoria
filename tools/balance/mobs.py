@@ -49,6 +49,8 @@ ZONE = dict(
     end=8,                # End tabanı +8
     cap=13,               # kademe tavanı (Platin)
     band=1,               # yeni türün spawn bandı: tür kademesi ± band
+    vanilla_scaling=0,    # 2026-11-26 kullanıcı kararı: vanilla mob'lar (zombi…) HİÇ güçlenmez (0); bölge kademesi yalnız Theoria türlerinin nerede doğacağını seçer
+    freeze_time=1,        # 2026-11-26 kullanıcı: "zaman geçtikçe hiçbir mobun gücü artmasın" → vanilla yerel zorluğu (dünya yaşı, chunk'ta geçen süre, ay) dünyanın ilk anına sabit
 )
 # XP (docs/06 §5): kill XP = sınıf tabanı × xp_growth^kademe. Faz 10 (2026-11-20) ayarı: 2,0 → 1,75. 2,0 ile referans oyuncu L50'ye ≈ 41 sa, L200'e ≈ 90 sa'da
 # varıyordu (seviye bütçeyi geçen kademeden hızlı büyür); 1,75 ile L50 ≈ 38 sa, L200 ≈ 114 sa (tools/balance/stats.py tempo modeli, docs/10 Q66).
@@ -130,7 +132,7 @@ def final_stats(row):
     # Büyücü büyüsü zırhı deler (DamageTypes.MAGIC → #bypasses_armor): delici çarpan; öteki hepsi zırhla azaltılabilir hasar.
     dmg_f = dmg * (M.mob_bypass_mult(tier) if caster else M.mob_dmg_mult(tier))
     player = M.loadout(tier)
-    htd = M.hits_to_die(player, dmg_f, bypass_armor=caster)
+    htd = M.hits_to_die(player, dmg_f, bypass_armor=caster, vanilla=tier == 0)
     htk = M.hits_to_kill(player, tier, hp, armor)
     return dict(id=row["id"], tier=tier, cls=row["cls"], hp=round(hp_f, 2), dmg=round(dmg_f, 2), armor=round(armor_f, 2), bypass=int(caster),
                 htd=round(htd, 2), htk=round(htk, 2), ttk=round(math.ceil(htk - 1e-9) * ATTACK_PERIOD, 2))
@@ -140,7 +142,9 @@ def final_stats(row):
 def outputs():
     zones = [dict(key=k, value=v, note=n) for (k, v), n in zip(ZONE.items(), (
         "doğuş noktasından her N blok +1 kademe", "bu yüksekliğin altı derinlik", "her N blok derinlik +1", "bu yüksekliğin üstü yükseklik primi", "her N blok yükseklik +1",
-        "Nether taban kademesi", "End taban kademesi", "kademe tavanı", "yeni tür spawn bandı: tür kademesi ± band"))]
+        "Nether taban kademesi", "End taban kademesi", "kademe tavanı", "yeni tür spawn bandı: tür kademesi ± band",
+        "vanilla mob'lar bölgeyle güçlenir mi (0 = asla; kullanıcı kararı 2026-11-26)",
+        "1 = mob doğarken vanilla yerel zorluğu zamanla artmaz (dünyanın ilk anı: Normal 1,5, özel çarpan 0)"))]
     cases = [dict(dim=d, dist=dist, y=y, tier=zone_tier(d, dist, y)) for d, dist, y in ZONE_CASE_POINTS]
     xp = [dict(kind="growth", key="xp_growth", value=XP_GROWTH)] + [dict(kind="base", key=c, value=v) for c, v in XP_BASE.items()] + \
          [dict(kind="tier", key=str(t), value=round(xp_mult(t), 4)) for t in range(M.N)] + \

@@ -17,11 +17,11 @@ vanadium,Vanadyum,14,tungsten_carbide,4.8,theoria:deepslate_vanadium_ore
 diamond,Elmas,15,cobalt,5.4,minecraft:diamond_ore minecraft:deepslate_diamond_ore
 obsidian,Obsidyen,18,diamond,,minecraft:obsidian
 ancient_debris,Antik Enkaz,18,diamond,,minecraft:ancient_debris
-titanium,Titanyum,18,diamond,6.6,theoria:titanium_ore
-adamantite,Adamantit,18,diamond,7.2,theoria:deepslate_adamantite_ore
-lonsdaleit,Lonsdaleit,19,titanium,7.8,theoria:lonsdaleit_ore
-iridium,Iridyum,20,adamantite,8.7,theoria:iridium_ore
-mithril,Mitril,21,lonsdaleit,9.6,theoria:deepslate_mithril_ore
-osmium,Osmiyum,22,iridium,10.5,theoria:deepslate_osmium_ore
-orichalcum,Orikalkum,23,mithril,11.4,theoria:orichalcum_ore
-platinum,Platin,25,orichalcum,13.5,theoria:deepslate_platinum_ore
+titanium,Titanyum,18,diamond,6.6,theoria:titanium_ore theoria:nether_titanium_ore
+adamantite,Adamantit,18,diamond,7.2,theoria:deepslate_adamantite_ore theoria:nether_adamantite_ore
+lonsdaleit,Lonsdaleit,19,titanium,7.8,theoria:lonsdaleit_ore theoria:nether_lonsdaleit_ore
+iridium,Iridyum,20,adamantite,8.7,theoria:iridium_ore theoria:nether_iridium_ore
+mithril,Mitril,21,lonsdaleit,9.6,theoria:deepslate_mithril_ore theoria:nether_mithril_ore
+osmium,Osmiyum,22,iridium,10.5,theoria:deepslate_osmium_ore theoria:end_osmium_ore
+orichalcum,Orikalkum,23,mithril,11.4,theoria:orichalcum_ore theoria:end_orichalcum_ore
+platinum,Platin,25,orichalcum,13.5,theoria:deepslate_platinum_ore theoria:end_platinum_ore

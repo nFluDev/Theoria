@@ -33,7 +33,7 @@ def run_seed(seed, tiles):
     if not world.exists():
         res["error"] = "dünya klasörü yok (senaryo koşmadı?)"
         return res, None
-    scan = subprocess.run([sys.executable, "-I", str(ROOT / "tools/scan_world.py"), str(world), "--json"], capture_output=True, text=True)
+    scan = subprocess.run([sys.executable, "-I", str(ROOT / "tools/scan_world.py"), str(world), "--json", "--blocks"], capture_output=True, text=True)
     try:
         d = json.loads(scan.stdout)
     except json.JSONDecodeError:
@@ -49,6 +49,7 @@ def run_seed(seed, tiles):
         "haven": {s: st.get(f"haven_{s}", 0) for s in "sml"}, "haven_valley": sum(v for k, v in st.items() if k.startswith("haven_valley")),
         "haven_nearest_blocks": min((round((x * x + z * z) ** 0.5) for k, (x, z) in ((k.split(':', 1)[1], v) for k, v in near.items()) if k.startswith("haven")), default=None),
         "dungeon": st.get("dungeon", 0), "ruin": st.get("ruin", 0), "keeps": sum(v for k, v in st.items() if k.startswith("keep")),
+        "ore_blocks_per_full_chunk": d.get("ore_blocks_per_full_chunk"),
         "ore_per_full_chunk": {o: round(sum(v for k, v in d["theoria_ore_sections"].items() if k.endswith(f"{o}_ore")) / full, 3) for o in ORES},
     })
     return res, world

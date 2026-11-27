@@ -304,7 +304,7 @@ public abstract class TheoriaMob extends Monster {
             double angle = random.nextDouble() * Math.PI * 2, radius = 2.0 + getBbWidth();
             add.snapTo(getX() + Math.cos(angle) * radius, getY(), getZ() + Math.sin(angle) * radius, random.nextFloat() * 360F, 0F);
             if (add instanceof TheoriaMob mob) {
-                mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);
+                mob.finalizeSpawn(level, MobData.balance().zone().freezeTime() ? MobHooks.startDifficulty(level) : level.getCurrentDifficultyAt(blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);
                 if (getTarget() != null) mob.setTarget(getTarget());
             }
             level.addFreshEntity(add);

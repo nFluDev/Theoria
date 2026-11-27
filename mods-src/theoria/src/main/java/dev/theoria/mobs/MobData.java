@@ -25,7 +25,7 @@ public final class MobData {
     public static final String BALANCE_RESOURCE = "/theoria/mob_balance.json";
 
     /** Zone-tier constants (docs/06 §12). */
-    public record Zone(int distStep, int depthFrom, int depthStep, int heightFrom, int heightStep, int nether, int end, int cap, int band) {}
+    public record Zone(int distStep, int depthFrom, int depthStep, int heightFrom, int heightStep, int nether, int end, int cap, int band, boolean vanillaScaling, boolean freezeTime) {}
 
     public record Balance(Zone zone, double xpGrowth, Map<String, Integer> xpBase, int heartHp, int heartMax, Map<String, Integer> weapons) {}
 
@@ -98,7 +98,8 @@ public final class MobData {
         JsonObject root = read(BALANCE_RESOURCE, "tools/balance/mobs.py");
         JsonObject z = root.getAsJsonObject("zone");
         Zone zone = new Zone(z.get("dist_step").getAsInt(), z.get("depth_from").getAsInt(), z.get("depth_step").getAsInt(), z.get("height_from").getAsInt(),
-                z.get("height_step").getAsInt(), z.get("nether").getAsInt(), z.get("end").getAsInt(), z.get("cap").getAsInt(), z.get("band").getAsInt());
+                z.get("height_step").getAsInt(), z.get("nether").getAsInt(), z.get("end").getAsInt(), z.get("cap").getAsInt(), z.get("band").getAsInt(),
+                z.has("vanilla_scaling") && z.get("vanilla_scaling").getAsInt() != 0, z.has("freeze_time") && z.get("freeze_time").getAsInt() != 0);
         JsonObject xp = root.getAsJsonObject("xp");
         Map<String, Integer> base = new LinkedHashMap<>();
         xp.getAsJsonObject("base").entrySet().forEach(en -> base.put(en.getKey(), en.getValue().getAsInt()));

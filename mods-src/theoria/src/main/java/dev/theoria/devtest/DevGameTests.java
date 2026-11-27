@@ -49,6 +49,7 @@ public final class DevGameTests {
         ClimateProbe.register(DevGameTests::add); // Faz 9b: real-climate sampling for generator/biomes.py --share (measurement, not an assertion)
         WorldTests.register(DevGameTests::add); // Faz 9b: biomes, ore placement tags, structures, Haven generation + spawn gate, chest loot
         EssentialsTests.register(DevGameTests::add); // Faz 13: /sethome /home /back /tpa
+        QuestTests.register(DevGameTests::add); // 2026-11-26: quest book
         StatsTests.register(DevGameTests::add); // Faz 10: lifetime XP + level, point rules, each stat's effect one by one, respec orb
         CuriosTests.register(DevGameTests::add); // Faz 11: cosmetic attachment, Curios Max menu (slots, views, item moves), the open redirect
         RelicTests.register(DevGameTests::add); // Faz 12: every relic worn through the real code (RelicProbe), real damage events, the tick schedule, all 25 at once, loot modifiers on the real tables
@@ -69,9 +70,10 @@ public final class DevGameTests {
         String only = System.getProperty("theoria.dev.only", "");
         for (var fn : TheoriaRegistries.TEST_FUNCTIONS.getEntries()) {
             if (!only.isBlank() && java.util.Arrays.stream(only.split(",")).noneMatch(prefix -> fn.getId().getPath().startsWith(prefix.trim()))) continue;
-            // Behaviour tests need room: real AI in a 24×24 arena (data/theoria/structure/dev_arena.nbt) so neighbouring tests do not share mobs, players or floors.
+            // Every test but the world-generation ones gets the 24×24 arena (data/theoria/structure/dev_arena.nbt): "empty" is one block, so mobs and items a few blocks away
+            // could land in a chunk that does not tick them, or next to a neighbouring test's mobs (the intermittent reds of docs/10 Q58).
             String path = fn.getId().getPath();
-            Identifier structure = path.startsWith("mobs_ai_") || path.startsWith("mobs_boss_") || path.equals("mobs_xp") ? Theoria.id("dev_arena") : Identifier.withDefaultNamespace("empty");
+            Identifier structure = path.startsWith("worlds_") ? Identifier.withDefaultNamespace("empty") : Theoria.id("dev_arena");
             boolean isHeavy = path.startsWith("worlds_");
             event.registerTest(fn.getId(), new FunctionGameTestInstance(fn.key(), new TestData<>(isHeavy ? heavy : env, structure, 200, 0, true)));
         }

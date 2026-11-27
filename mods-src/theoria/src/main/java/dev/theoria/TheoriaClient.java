@@ -20,10 +20,13 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public final class TheoriaClient {
     public TheoriaClient(IEventBus modBus, ModContainer container) {
         NetClient.init(modBus);
+        dev.theoria.font.client.SmoothFont.init(); // 2026-11-27: optional soft UI font (off unless ui_font_file is set)
+        dev.theoria.essentials.client.LocalName.init(); // 2026-11-26: optional player name in the player's own worlds
         HudClient.init(modBus);
         WingsClient.init();
         CatalystClient.init(modBus); // Faz 7: Catalyst Forge screen + tooltip lines
         MobClient.init(modBus); // Faz 8: rig model layers, species renderers, spawn-egg tooltip
+        dev.theoria.quests.client.QuestClient.init(modBus); // 2026-11-26: quest book button (inventory top-left) + rebindable key
         StatsClient.init(modBus); // Faz 10: K key, ESC ▸ Status button, Orb of Oblivion tooltip (the XP bar shows vanilla's level, HudClient's LevelLayer; the skill level is on the Status screen)
         CosmeticsClient.init(modBus, container); // Faz 11: the cosmetic look (one render-state modifier) + the three look switches (client config)
         CuriosClient.init(modBus); // Faz 11: Curios Max screen

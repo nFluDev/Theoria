@@ -72,15 +72,29 @@ final class CatalystCombatTests {
         return CatalystTests.withCatalysts(sword, slots);
     }
 
-    /** Removes every non-player mob near the test, so splash effects (chain, AoE) only find the entities a section sets up. */
+    /** Marks an entity as this test run's own: tests share one level and sit a few blocks apart. */
+    private static <T extends LivingEntity> T own(GameTestHelper h, T entity) {
+        entity.addTag(ownerTag(h));
+        return entity;
+    }
+
+    private static String ownerTag(GameTestHelper h) {
+        return "theoria_test_" + h.absolutePos(BlockPos.ZERO).asLong();
+    }
+
+    /**
+     * Removes the mobs this test spawned, so splash effects (chain, AoE) only find the entities the next section sets up. Only its own: a radius wipe also discarded
+     * the zombies of neighbouring tests (gear_innate, catalyst_dot), which then never ticked again.
+     */
     private static void clearMobs(GameTestHelper h, ServerLevel level) {
+        String tag = ownerTag(h);
         Vec3 origin = h.absoluteVec(new Vec3(4, 1, 4));
-        level.getEntitiesOfClass(LivingEntity.class, new AABB(origin, origin).inflate(40), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(net.minecraft.world.entity.Entity::discard);
+        level.getEntitiesOfClass(LivingEntity.class, new AABB(origin, origin).inflate(40), e -> e.entityTags().contains(tag)).forEach(net.minecraft.world.entity.Entity::discard);
     }
 
     /** A zombie with its natural 2 armor removed, so a hit loses exactly the damage the test computed (the balance formula would shave 2-3 % off). */
     private static Zombie zombie(GameTestHelper h, int x, int z) {
-        Zombie zombie = h.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(x, 1, z));
+        Zombie zombie = own(h, h.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(x, 1, z)));
         zombie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0.0);
         return zombie;
     }
@@ -198,7 +212,7 @@ final class CatalystCombatTests {
         double radiance = CatalystTests.value("radiance", "weapon", 9, 5);
         player.setItemSlot(EquipmentSlot.MAINHAND, weapon("radiance", "5"));
         double vsUndead = hit(level, player, zombie(h, 4, 3), base);
-        net.minecraft.world.entity.animal.pig.Pig pig = h.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(5, 1, 1));
+        net.minecraft.world.entity.animal.pig.Pig pig = own(h, h.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(5, 1, 1)));
         double vsPig = hit(level, player, pig, base);
         h.assertTrue(Math.abs(vsUndead - (base + radiance)) < 0.01 && Math.abs(vsPig - base) < 0.01, "Radiance: undead +" + radiance + " (" + vsUndead + "), pig +0 (" + vsPig + ")");
 
@@ -281,9 +295,20 @@ final class CatalystCombatTests {
         double initial = hit(level, player, victim, 1.0F);
         h.assertValueEqual(ElementEffects.activeDots(), 2, "poison and bleed each start one damage-over-time effect");
         // a second hit refreshes, it does not add a second copy of the same kind
-        victim.invulnerableTime = 0;
+        victim.damageCooldownTime = 0;
         hit(level, player, victim, 1.0F);
         h.assertValueEqual(ElementEffects.activeDots(), 2, "the same kind does not stack");
+        // right after a hit (cooldown running) one second of damage over time must land in full: poison AND bleed, and the cooldown is left as it was
+        victim.damageCooldownTime = 20;
+        float before = victim.getHealth();
+        ElementEffects.tickDots(level.getServer());
+        double oneSecond = before - victim.getHealth(), both = poison / 5.0 + bleed / 6.0;
+        h.assertTrue(Math.abs(oneSecond - both) < 0.05, "poison and bleed both land in the same second: lost " + oneSecond + ", expected " + both);
+        h.assertTrue(victim.damageCooldownTime == 20, "damage over time leaves the hit cooldown alone: " + victim.damageCooldownTime);
+        r.line("one second of both inside the hit cooldown: lost %.3f (expected %.3f)", oneSecond, both);
+        victim.setHealth(victim.getMaxHealth());
+        victim.damageCooldownTime = 0;
+        hit(level, player, victim, 1.0F);
         float afterHits = victim.getHealth();
         r.line("poison total %.2f over 5 s, bleed total %.2f over 6 s; after two 1-damage hits (%.2f) the victim has %.2f", poison, bleed, initial, afterHits);
         h.runAfterDelay(45, () -> {

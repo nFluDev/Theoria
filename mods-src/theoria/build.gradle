@@ -35,6 +35,8 @@ sourceSets.main.resources {
     srcDir('src/generated/lang_tr')
     // Faz 13: generator/jei_info.py — JEI bilgi sayfası tablosu (theoria/jei_info.json)
     srcDir('src/generated/jei')
+    // 2026-11-26: generator/quests.py — görev kitabı (theoria/quests.json)
+    srcDir('src/generated/quests')
 
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
@@ -125,6 +127,9 @@ neoForge {
             systemProperty 'theoria.dev.seed', (findProperty('devSeed') ?: '260309') as String
             systemProperty 'theoria.dev.tiles', (findProperty('devTiles') ?: '3') as String
             systemProperty 'theoria.dev.out', file('build/dev-out').absolutePath
+            // name scenario (-PdevClient=name -PdevNameStep=set|verify|back [-PdevNameViaServer=true])
+            systemProperty 'theoria.dev.nameStep', (findProperty('devNameStep') ?: 'back') as String
+            systemProperty 'theoria.dev.hostNameViaServer', (findProperty('devNameViaServer') ?: 'false') as String
             programArguments.addAll '--width', '1280', '--height', '720'
         }
 

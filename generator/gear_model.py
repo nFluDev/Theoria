@@ -78,15 +78,18 @@ def raw_items(model):
     return sorted({o["drop"] for o in model["ores"].values() if o["drop"].startswith("raw_")})
 
 
+# variant → block name prefix. "stone"/"deepslate" generate in the Overworld; "nether"/"end" are the ore's blocks in those dimensions.
+VARIANTS = {"stone": "", "deepslate": "deepslate_", "nether": "nether_", "end": "end_"}
+
+
 def ore_blocks(model):
-    """[(cevher satırı, blok kısa adı, deepslate mi)] — ores.csv `variants` alanından."""
+    """[(cevher satırı, blok kısa adı, varyant)] — ores.csv `variants` alanından (stone, deepslate, nether, end)."""
     out = []
     for o in model["ores"].values():
         variants = o["variants"].split("+")
-        if "stone" in variants:
-            out.append((o, f"{o['id']}_ore", False))
-        if "deepslate" in variants:
-            out.append((o, f"deepslate_{o['id']}_ore", True))
+        for variant, prefix in VARIANTS.items():
+            if variant in variants:
+                out.append((o, f"{prefix}{o['id']}_ore", variant))
     return out
 
 

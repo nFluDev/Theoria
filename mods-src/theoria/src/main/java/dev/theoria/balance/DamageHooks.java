@@ -7,6 +7,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.bus.api.EventPriority;
@@ -59,13 +60,20 @@ public final class DamageHooks {
         DamageSource source = container.getSource();
         if (source.is(DamageTypeTags.BYPASSES_ARMOR)) return vanilla;
         float hit = container.getNewDamage(); // H: after shield/helmet/freeze and i-frames, before armor (ADR-003)
-        double fraction = BalanceMath.armorFraction(combat, victim.getArmorValue(), victim.getAttributeValue(Attributes.ARMOR_TOUGHNESS), hit);
+        // the gentle constants only when neither side is tiered: a Theoria mob's own armor stays on the tier curve whatever hits it
+        boolean gentle = isVanillaAttacker(source) && MobScaling.tierDataOf(victim) == null;
+        double fraction = BalanceMath.armorFraction(combat, victim.getArmorValue(), victim.getAttributeValue(Attributes.ARMOR_TOUGHNESS), hit, gentle);
         // Same step as vanilla's CombatRules.getDamageAfterAbsorb: the weapon may bend the fraction (Breach).
         ItemStack weapon = source.getWeaponItem();
         if (weapon != null && victim.level() instanceof ServerLevel level) {
             fraction = Mth.clamp(EnchantmentHelper.modifyArmorEffectiveness(level, weapon, victim, source, (float) fraction), 0.0F, 1.0F);
         }
         return (float) (hit * fraction);
+    }
+
+    /** Neither a player nor a tiered (Theoria) mob: vanilla monsters, their arrows and explosions, and the environment. */
+    public static boolean isVanillaAttacker(DamageSource source) {
+        return !(source.getEntity() instanceof Player) && !(source.getEntity() instanceof LivingEntity attacker && MobScaling.tierDataOf(attacker) != null);
     }
 
     /** Healing is a share of max health, like vanilla at 20 (docs/06 §7); modifiers and tiers move max health, the base stays. */

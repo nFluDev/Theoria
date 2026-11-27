@@ -213,6 +213,9 @@ def check_feature_order(r, biomes, ours=None):
 def check_ores(r, biomes, ores):
     known = {b["id"] for b in biomes}
     for o in ores:
+        if o["dimension"] != "overworld":
+            check_dimension_ore(r, o)
+            continue
         for v in o["biomes"].split("|"):
             if v and not v.startswith("#") and v not in known:
                 r.err(f"ores.csv {o['id']}: bilinmeyen biyom '{v}'")
@@ -229,12 +232,34 @@ def check_ores(r, biomes, ores):
             if not (GENR / f"data/theoria/worldgen/{kind}/ore_{o['id']}_wild.json").exists():
                 r.err(f"ore_{o['id']}_wild {kind} dosyası yok (python3 -I generator/gear.py)")
         wmod = GENR / f"data/theoria/neoforge/biome_modifier/ore_{o['id']}_wild.json"
-        if not wmod.exists() or jload(wmod)["biomes"] != "#minecraft:is_overworld":
-            r.err(f"ore_{o['id']}_wild biome modifier #minecraft:is_overworld göstermiyor")
+        wb = jload(wmod)["biomes"] if wmod.exists() else None
+        if not (isinstance(wb, dict) and wb.get("type") == "neoforge:or" and {"#minecraft:is_overworld", "#c:is_cave"} <= set(wb.get("values", []))):
+            r.err(f"ore_{o['id']}_wild biome modifier Overworld + mağara biyomlarını (neoforge:or #minecraft:is_overworld, #c:is_cave) göstermiyor")
         if not (o.get("wild_min_y") and -64 <= int(o["wild_min_y"]) < int(o["wild_max_y"]) <= 320 and int(o["wild_size"]) >= 3
                 and (int(o["wild_rarity"]) > 0 or int(o["wild_count"]) > 0)):
             r.err(f"ores.csv {o['id']}: yabani damar parametreleri geçersiz")
-    r.note(f"cevherler: {len(ores)} satır → has_ore etiketi + biome modifier bağlı; yabani damarlar #minecraft:is_overworld'e bağlı")
+    home = sum(o["dimension"] == "overworld" for o in ores)
+    r.note(f"cevherler: {home} Overworld (has_ore etiketi + biome modifier; yabani damarlar Overworld + mağara biyomlarında) · {len(ores) - home} Nether/End (yalnız kendi boyutunda, o boyutun taşına)")
+
+
+DIMENSION_HOST = {"nether": ("#minecraft:is_nether", "minecraft:base_stone_nether"), "end": ("#minecraft:is_end", "minecraft:end_stone")}
+
+
+def check_dimension_ore(r, o):
+    """Nether/End cevheri: Overworld'de hiçbir damarı yok; tek damarı kendi boyutunun biyomlarında ve o boyutun taşına nether_/end_ bloğunu yazar."""
+    oid, dim = o["id"], o["dimension"]
+    biome_tag, host = DIMENSION_HOST[dim]
+    if o["biomes"] or (GENB / f"data/theoria/tags/worldgen/biome/has_ore/{oid}.json").exists() or (GENR / f"data/theoria/neoforge/biome_modifier/ore_{oid}.json").exists():
+        r.err(f"{oid}: {dim} cevherinin Overworld ev damarı/etiketi kalmış")
+    mod = GENR / f"data/theoria/neoforge/biome_modifier/ore_{oid}_wild.json"
+    values = jload(mod)["biomes"].get("values", []) if mod.exists() and isinstance(jload(mod)["biomes"], dict) else []
+    if biome_tag not in values or any("overworld" in v for v in values):
+        r.err(f"ore_{oid}_wild yalnız {dim} biyomlarında olmalı (bulunan: {values})")
+    feature = GENR / f"data/theoria/worldgen/feature/ore_{oid}_wild.json"
+    targets = jload(feature)["targets"] if feature.exists() else []
+    ok = len(targets) == 1 and targets[0]["state"] == f"theoria:{dim}_{oid}_ore" and host in (targets[0]["target"].get("tag"), targets[0]["target"].get("block"))
+    if not ok or not (GENR / f"data/theoria/worldgen/placed_feature/ore_{oid}_wild.json").exists():
+        r.err(f"ore_{oid}_wild: {dim} taşına theoria:{dim}_{oid}_ore yazmıyor")
 
 
 # ───────────────────────────────────────────────────────────────────────────────────────── 5. mob / biyom bandı
@@ -447,9 +472,10 @@ def break_tests(biomes, tiles, world, ores, rows):
         red("kind↔depth uyumsuz", lambda b, t, w, o, s: [x.update(d="0.2:0.9") for x in t if x["biome"] == "tin_marsh"], lambda rep, b, t, w, o, s: check_schema(rep, b, t, w)),
         red("kademe bandı bozuk", lambda b, t, w, o, s: b[0].update(tier_lo="9", tier_hi="2"), lambda rep, b, t, w, o, s: check_schema(rep, b, t, w)),
         red("yabani damar yükseklik aralığı ters", lambda b, t, w, o, s: o[2].update(wild_min_y="200", wild_max_y="100"), lambda rep, b, t, w, o, s: check_ores(rep, b, o)),
+        red("Nether cevherine Overworld ev biyomu", lambda b, t, w, o, s: next(x for x in o if x["id"] == "titanium").update(biomes="titan_peaks"), lambda rep, b, t, w, o, s: check_ores(rep, b, o)),
         red("cevher bilinmeyen biyom", lambda b, t, w, o, s: o[0].update(biomes="yok_biyom"), lambda rep, b, t, w, o, s: check_ores(rep, b, o)),
         red("özellik sırası çevrimi (adım 9 tersine)", lambda b, t, w, o, s: None, lambda rep, b, t, w, o, s: check_feature_order(rep, b, ours=reversed_veg(b))),
-        red("küme separation ≥ spacing", lambda b, t, w, o, s: w["sets"]["havens"].update(separation=30), lambda rep, b, t, w, o, s: check_structures(rep, b, s, w, o)),
+        red("küme separation ≥ spacing", lambda b, t, w, o, s: w["sets"]["havens"].update(separation=w["sets"]["havens"]["spacing"]), lambda rep, b, t, w, o, s: check_structures(rep, b, s, w, o)),
     ]
     # NBT düzeyinde: Haven şablonuna spawner koy → denetim kırmızı olmalı
     src = GENS / "data/theoria/structure/haven_s/oak.nbt"

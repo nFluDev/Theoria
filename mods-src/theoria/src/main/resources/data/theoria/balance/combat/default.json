@@ -2,6 +2,8 @@
   "armor_k1": 30,
   "armor_k2": 8,
   "armor_cap": 0.9,
+  "armor_k1_vanilla": 4,
+  "armor_k2_vanilla": 2.5,
   "toughness_half": 8,
   "ench_scale": 0.5
 }
