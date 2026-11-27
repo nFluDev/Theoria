@@ -26,7 +26,7 @@ public class ChargerMob extends TheoriaMob {
     }
 
     private final class ChargeGoal extends Goal {
-        private int cooldown = 40, windup, rush;
+        private int cooldown = 10, windup, rush;   // a fresh charger opens with a charge instead of having walked up to its target first
         private Vec3 aim = Vec3.ZERO;
 
         ChargeGoal() {

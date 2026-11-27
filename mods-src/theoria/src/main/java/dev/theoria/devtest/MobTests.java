@@ -313,16 +313,19 @@ final class MobTests {
     private static void spawnRules(GameTestHelper h) {
         Dev.Report r = new Dev.Report("mobs_spawn_rules");
         ServerLevel level = h.getLevel();
-        Species wolf = MobData.byId("steel_wolf");   // tier 4, y 40..200, band ±1
+        Species wolf = MobData.byId("steel_wolf");   // tier 4, y 40..200, band 2: allowed from zone 2 on
         BlockPos o = level.getLevelData().getRespawnData().pos();   // distances are measured from the world spawn point
-        BlockPos far = o.offset(2400, 70 - o.getY(), 0), near = o.offset(0, 70 - o.getY(), 0), deep = o.offset(2400, -30 - o.getY(), 0), mid = o.offset(1800, 70 - o.getY(), 0), over = o.offset(4300, 70 - o.getY(), 0);
-        r.line("steel_wolf (tier 4): 2400 blocks out → %s · spawn point → %s · 1800 (zone 3) → %s · 4300 (zone 7) → %s · underground y −30 → %s",
+        BlockPos far = o.offset(2400, 70 - o.getY(), 0), near = o.offset(0, 70 - o.getY(), 0), deep = o.offset(2400, -30 - o.getY(), 0), mid = o.offset(1300, 70 - o.getY(), 0), over = o.offset(4300, 70 - o.getY(), 0);
+        r.line("steel_wolf (tier 4): 2400 blocks out → %s · spawn point → %s · 1300 (zone 2) → %s · 4300 (zone 7) → %s · underground y −30 → %s",
                 MobSpawning.inBand(wolf, level, far), MobSpawning.inBand(wolf, level, near), MobSpawning.inBand(wolf, level, mid), MobSpawning.inBand(wolf, level, over), MobSpawning.inBand(wolf, level, deep));
         h.assertTrue(MobSpawning.inBand(wolf, level, far), "tier-4 species spawns in zone 4");
-        h.assertTrue(MobSpawning.inBand(wolf, level, mid), "…and in the neighbouring zone 3 (band 1)");
+        h.assertTrue(MobSpawning.inBand(wolf, level, mid), "…and two zones early (band 2)");
         h.assertTrue(!MobSpawning.inBand(wolf, level, near), "…not at the spawn point (zone 0)");
-        h.assertTrue(!MobSpawning.inBand(wolf, level, over), "…not 3 zones away");
+        h.assertTrue(MobSpawning.inBand(wolf, level, over), "…and still far out");
         h.assertTrue(!MobSpawning.inBand(wolf, level, deep), "…and not below its y range");
+        for (Species sp : MobData.species()) {
+            if (sp.tier() <= 2 && !sp.boss()) h.assertTrue(MobSpawning.inBand(sp, level, o.offset(0, Math.max(sp.minY(), Math.min(sp.maxY(), 70)) - o.getY(), 0)), sp.id() + " (tier " + sp.tier() + ") appears around the spawn point");
+        }
         Species king = MobData.byId("mud_king");
         h.assertTrue(!MobSpawning.canSpawn(king, level, EntitySpawnReason.NATURAL, far, RandomSource.create(1)), "a boss never spawns naturally");
         h.assertTrue(MobSpawning.canSpawn(king, level, EntitySpawnReason.COMMAND, far, RandomSource.create(1)), "a boss can be summoned");

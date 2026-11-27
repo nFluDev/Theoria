@@ -1,6 +1,6 @@
 # PROGRESS — canlı durum (her oturum buradan başlar)
 
-**Son güncelleme:** 2026-11-27 (bakım: zırh, yumuşak font, cevher boyutları) · **Aşama:** Faz 0-2 tamam, **Faz 3-8 uygulandı (kullanıcı DoD onayları bekleniyor)** · **Faz 9 ✅ (worldgen DONDURULDU, 2026-11-20)** · **Faz 10 uygulandı (görünüş/his kullanıcı onayı bekleniyor)** · **Faz 11 uygulandı (M3; görünüş kullanıcı onayı bekleniyor)** · **Faz 12 uygulandı (Relics; görünüş/his kullanıcı onayı bekleniyor)** · **Faz 13a uygulandı (code-review high + düzeltmeler + sürüm adayı 1.0.0-rc.1; 13b = kullanıcı kapısı: 20+ saat test, onaylar, etiket bekliyor)** · **İlerleme: %96** (46,25/48; Faz 3-8, 10, 11, 12 kullanıcı onayları ve 13b hâlâ bekliyor)
+**Son güncelleme:** 2026-11-27 (bakım: vanilla gibi zırh, görünür yaratıklar, Nether/End içeriği, Maden Pusulası) · **Aşama:** Faz 0-2 tamam, **Faz 3-8 uygulandı (kullanıcı DoD onayları bekleniyor)** · **Faz 9 ✅ (worldgen DONDURULDU, 2026-11-20)** · **Faz 10 uygulandı (görünüş/his kullanıcı onayı bekleniyor)** · **Faz 11 uygulandı (M3; görünüş kullanıcı onayı bekleniyor)** · **Faz 12 uygulandı (Relics; görünüş/his kullanıcı onayı bekleniyor)** · **Faz 13a uygulandı (code-review high + düzeltmeler + sürüm adayı 1.0.0-rc.1; 13b = kullanıcı kapısı: 20+ saat test, onaylar, etiket bekliyor)** · **İlerleme: %96** (46,25/48; Faz 3-8, 10, 11, 12 kullanıcı onayları ve 13b hâlâ bekliyor)
 
 ## Durum tablosu
 | Faz | Ad | Durum | Not |

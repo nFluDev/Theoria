@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "theoria:ruin"
+    "theoria:ruin",
+    "theoria:nether_ruin",
+    "theoria:end_ruin"
   ]
 }

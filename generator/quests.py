@@ -54,6 +54,12 @@ UI = {  # ekran metinleri (tek yer: iki dil birlikte)
 }
 
 
+# boss → (structures.csv id, English place suffix, Turkish place suffix)
+BOSS_LAIRS = {"mud_king": ("keep_mud", " in the swamps", " içinde (bataklıklarda)"), "storm_drake": ("keep_storm", " on the mountains", " içinde (dağlarda)"),
+              "platinum_colossus": ("keep_ancient", " among ancient ruins", " içinde (kadim harabelerde)"), "fire_dragon": ("dragon_lair", " in the Nether", " içinde (Nether'da)"),
+              "void_wyrm": ("void_lair", " on the outer End islands", " içinde (End'in dış adalarında)")}
+
+
 def item_q(item, count=1):
     return {"type": "item", "items": [item], "count": count}
 
@@ -197,10 +203,12 @@ def build():
     bosses = sorted((m for m in M.mobs.values() if m["cls"] == "boss"), key=lambda m: int(m["tier"]))
     prev = None
     for m in bosses:
-        biomes = (J.join(M.biome_names(m["biomes"], "en"), "en"), J.join(M.biome_names(m["biomes"], "tr"), "tr"))
+        lair = BOSS_LAIRS[m["id"]]
+        row = next(r for r in J.read_csv(J.DATA / "structures.csv") if r["id"] == lair[0])
         tier = int(m["tier"])
-        desc = (f"{m['en']}: a tier {tier} boss of {biomes[0] or 'its biome'}. Gear around step {2 * tier} of the ladder is recommended. Bosses drop Heart Crystals, relics and catalyst cores.",
-                f"{m['tr']}: {biomes[1] or 'kendi biyomunun'} kademe {tier} boss'u. Merdivenin yaklaşık {2 * tier}. adımındaki teçhizat önerilir. Boss'lar Kalp Kristali, relic ve katalizör çekirdeği düşürür.")
+        step = min(2 * tier, 27)
+        desc = (f"{m['en']}: a tier {tier} boss. It waits in the {row['en']}{lair[1]} (/locate structure theoria:{lair[0]}). Gear around step {step} of the ladder is recommended. Bosses drop Heart Crystals, relics and catalyst cores.",
+                f"{m['tr']}: kademe {tier} boss'u. {row['tr']}{lair[2]} bekler (/locate structure theoria:{lair[0]}). Merdivenin yaklaşık {step}. adımındaki teçhizat önerilir. Boss'lar Kalp Kristali, relic ve katalizör çekirdeği düşürür.")
         prev = B.add(f"boss_{m['id']}", "bosses", f"theoria:{m['id']}_spawn_egg", {"type": "kill", "entity": f"theoria:{m['id']}", "count": 1}, [prev or "start_furnace"],
                      (f"Defeat the {m['en']}", f"{m['tr']} Yen"), desc, reward(2 * tier))
     B.add("heart_crystal", "bosses", "theoria:heart_crystal", item_q("theoria:heart_crystal"), [f"boss_{bosses[0]['id']}"], ("Heart Crystal", "Kalp Kristali"), B.text("heart_crystal"), reward(6))
@@ -253,6 +261,9 @@ def explore_chapter(B):
           ("Dungeons hold stronger enemies, better loot and sometimes a relic. Go prepared.", "Zindanlarda güçlü düşmanlar, iyi ganimet ve bazen bir relic vardır. Hazırlıklı git."), 8)
     visit("explore_keep", "structure", kinds("keep"), "minecraft:chiseled_stone_bricks", ["explore_dungeon"], ("A Keep", "Kale"),
           ("Keeps are the richest structures and the most dangerous. Their chests often hold relics.", "Kaleler en zengin ve en tehlikeli yapılardır. Sandıklarında sık sık relic bulunur."), 14)
+    B.add("ore_compass", "explore", "theoria:ore_compass", item_q("theoria:ore_compass"), ["alloy_bronze"], ("Prospector's Compass", "Maden Pusulası"),
+          ("Amethyst, bronze, redstone blocks and a compass. Right-click it to identify ores with samples (e.g. 8 raw iron), then hold it: it guides you to the nearest selected ore.",
+           "Ametist, bronz, kızıltaş bloğu ve pusula. Sağ tıkla açıp örnek vererek maden tanımla (ör. 8 ham demir), sonra elde tut: seçili madenin en yakınına götürür."), reward(6))
     prev = "start_stone_pickaxe"
     for bid, icon, step, en_hint, tr_hint in (
             ("shadow_forest", "minecraft:dark_oak_sapling", 4, "A dark forest; silver is found under it.", "Karanlık bir orman; altında gümüş bulunur."),
@@ -266,11 +277,11 @@ def explore_chapter(B):
         visit(prev, "biome", [f"theoria:{bid}"], icon, ["start_stone_pickaxe" if step == 4 else last], (b["en"], b["tr"]), (en_hint, tr_hint), step)
         last = prev
     visit("explore_nether", "dimension", ["minecraft:the_nether"], "minecraft:netherrack", ["ore_diamond"], ("The Nether", "Nether"),
-          ("Build a Nether portal (obsidian frame, flint and steel). Titanium, adamantite, lonsdaleit, iridium and mithril are found only in the Nether.",
-           "Nether portalı kur (obsidyen çerçeve, çakmak). Titanyum, adamantit, lonsdaleit, iridyum ve mitril yalnız Nether'de bulunur."), 18)
+          ("Build a Nether portal (obsidian frame, flint and steel). Titanium, adamantite, lonsdaleit, iridium and mithril are found only in the Nether. Ash Citadels and the Fire Dragon Lair stand here: go armored.",
+           "Nether portalı kur (obsidyen çerçeve, çakmak). Titanyum, adamantit, lonsdaleit, iridyum ve mitril yalnız Nether'de bulunur. Kül Hisarları ve Ateş Ejderi Yuvası burada: zırhlı git."), 18)
     visit("explore_end", "dimension", ["minecraft:the_end"], "minecraft:end_stone", ["explore_nether"], ("The End", "End"),
-          ("Find a stronghold with Eyes of Ender and step through the portal. Osmium, orichalcum and platinum are found only in the End, just under the surface of the islands.",
-           "Ender Gözü ile kaleyi bul ve portaldan geç. Osmiyum, orikalkum ve platin yalnız End'de, adaların yüzeyinin hemen altında bulunur."), 22)
+          ("Find a stronghold with Eyes of Ender and step through the portal. Osmium, orichalcum and platinum are found only in the End, just under the surface of the islands. The outer islands hold Void Sanctums and the Void Wyrm.",
+           "Ender Gözü ile kaleyi bul ve portaldan geç. Osmiyum, orikalkum ve platin yalnız End'de, adaların yüzeyinin hemen altında bulunur. Dış adalarda Boşluk Mabetleri ve Boşluk Ejderi vardır."), 22)
 
 
 def character_chapter(B):

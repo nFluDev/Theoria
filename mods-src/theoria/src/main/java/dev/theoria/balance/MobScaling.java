@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Mob tiers (docs/06 §4). A tiered mob carries a saved {@link MobTier} attachment; the tier picks three multipliers:
  * <ul>
- * <li>{@code mob_hp_mult} → max health and {@code mob_dmg_mult} → the mob's own armor: permanent attribute modifiers made here;</li>
+ * <li>{@code mob_hp_mult} → max health: a permanent attribute modifier made here (armor keeps the species' own value);</li>
  * <li>{@code mob_dmg_mult} / {@code mob_bypass_mult} → damage the mob causes: applied in {@link DamageHooks} (the damage
  * pipeline sees arrows, explosions and potions, which {@code attack_damage} never would — scaling both would count twice).</li>
  * </ul>
@@ -80,7 +80,7 @@ public final class MobScaling {
     private static void apply(LivingEntity mob, @Nullable Tier tier) {
         float oldMax = mob.getMaxHealth();
         scale(mob, Attributes.MAX_HEALTH, HP_MODIFIER, tier == null ? 1.0 : tier.mob().hpMult());
-        scale(mob, Attributes.ARMOR, ARMOR_MODIFIER, tier == null ? 1.0 : tier.mob().dmgMult());
+        scale(mob, Attributes.ARMOR, ARMOR_MODIFIER, 1.0); // armor does not grow with the tier (2026-11-27: under vanilla rules it would make mobs unkillable); removes old scaling
         float newMax = mob.getMaxHealth();
         if (oldMax > 0 && newMax != oldMax) {
             mob.setHealth(mob.getHealth() * newMax / oldMax);

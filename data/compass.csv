@@ -1,0 +1,28 @@
+# Ore Compass (2026-11-27): every ore the compass can learn. Single source for generator/compass.py. Theoria ores (blocks/en/tr empty) take their blocks from the generated
+# blockstates and their names from ores.csv. count = samples consumed to identify; range = horizontal search radius in blocks (loaded chunks only).
+id,sample,count,range,blocks,en,tr
+coal,minecraft:coal,8,40,minecraft:coal_ore|minecraft:deepslate_coal_ore,Coal,Kömür
+copper,minecraft:raw_copper,8,40,minecraft:copper_ore|minecraft:deepslate_copper_ore,Copper,Bakır
+iron,minecraft:raw_iron,8,40,minecraft:iron_ore|minecraft:deepslate_iron_ore,Iron,Demir
+gold,minecraft:raw_gold,8,48,minecraft:gold_ore|minecraft:deepslate_gold_ore|minecraft:nether_gold_ore,Gold,Altın
+redstone,minecraft:redstone,16,40,minecraft:redstone_ore|minecraft:deepslate_redstone_ore,Redstone,Kızıltaş
+lapis,minecraft:lapis_lazuli,16,40,minecraft:lapis_ore|minecraft:deepslate_lapis_ore,Lapis,Lapis
+emerald,minecraft:emerald,4,56,minecraft:emerald_ore|minecraft:deepslate_emerald_ore,Emerald,Zümrüt
+diamond,minecraft:diamond,4,56,minecraft:diamond_ore|minecraft:deepslate_diamond_ore,Diamond,Elmas
+tin,theoria:raw_tin,8,48,,,
+lead,theoria:raw_lead,8,48,,,
+zinc,theoria:raw_zinc,8,48,,,
+silver,theoria:raw_silver,8,48,,,
+nickel,theoria:raw_nickel,8,48,,,
+chromium,theoria:raw_chromium,8,48,,,
+tungsten,theoria:raw_tungsten,6,48,,,
+cobalt,theoria:raw_cobalt,6,48,,,
+vanadium,theoria:raw_vanadium,6,48,,,
+titanium,theoria:raw_titanium,6,48,,,
+adamantite,theoria:raw_adamantite,6,48,,,
+lonsdaleit,theoria:lonsdaleit,4,56,,,
+iridium,theoria:raw_iridium,4,56,,,
+mithril,theoria:raw_mithril,4,56,,,
+osmium,theoria:raw_osmium,4,56,,,
+orichalcum,theoria:raw_orichalcum,4,56,,,
+platinum,theoria:raw_platinum,4,56,,,

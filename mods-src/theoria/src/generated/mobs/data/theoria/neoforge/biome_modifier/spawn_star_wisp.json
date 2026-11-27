@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#theoria:spawn/star_wisp",
+  "spawners": [
+    {
+      "type": "theoria:star_wisp",
+      "count": 1,
+      "weight": 27
+    }
+  ]
+}

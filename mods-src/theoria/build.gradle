@@ -37,6 +37,8 @@ sourceSets.main.resources {
     srcDir('src/generated/jei')
     // 2026-11-26: generator/quests.py — görev kitabı (theoria/quests.json)
     srcDir('src/generated/quests')
+    // 2026-11-27: generator/compass.py — Maden Pusulası
+    srcDir('src/generated/compass')
 
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files

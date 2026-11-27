@@ -99,7 +99,7 @@ public final class TierRegistry extends SimplePreparableReloadListener<TierRegis
     @Override
     protected void apply(Snapshot snapshot, ResourceManager manager, ProfilerFiller profiler) {
         current = snapshot;
-        Theoria.LOGGER.info("Theoria balance data loaded: {} tiers, armor k1={} k2={} cap={}",
-                snapshot.tiers().size(), snapshot.combat().armorK1(), snapshot.combat().armorK2(), snapshot.combat().armorCap());
+        Theoria.LOGGER.info("Theoria balance data loaded: {} tiers, vanilla armor up to {} points then inverse, cap={}",
+                snapshot.tiers().size(), snapshot.combat().armorVanillaPoints(), snapshot.combat().armorCap());
     }
 }

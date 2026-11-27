@@ -13,6 +13,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
@@ -34,6 +35,8 @@ public final class DamageHooks {
         // HIGHEST: our modifiers run first in insertion order; another mod's modifier then sees our result (ADR-003 Karar 1).
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, DamageHooks::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(DamageHooks::onHeal);
+        // HIGH: the cap is on the finished hit, before the death-saving relic looks at it
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, DamageHooks::capTieredHit);
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
@@ -60,9 +63,7 @@ public final class DamageHooks {
         DamageSource source = container.getSource();
         if (source.is(DamageTypeTags.BYPASSES_ARMOR)) return vanilla;
         float hit = container.getNewDamage(); // H: after shield/helmet/freeze and i-frames, before armor (ADR-003)
-        // the gentle constants only when neither side is tiered: a Theoria mob's own armor stays on the tier curve whatever hits it
-        boolean gentle = isVanillaAttacker(source) && MobScaling.tierDataOf(victim) == null;
-        double fraction = BalanceMath.armorFraction(combat, victim.getArmorValue(), victim.getAttributeValue(Attributes.ARMOR_TOUGHNESS), hit, gentle);
+        double fraction = BalanceMath.armorFraction(combat, victim.getArmorValue(), victim.getAttributeValue(Attributes.ARMOR_TOUGHNESS), hit);
         // Same step as vanilla's CombatRules.getDamageAfterAbsorb: the weapon may bend the fraction (Breach).
         ItemStack weapon = source.getWeaponItem();
         if (weapon != null && victim.level() instanceof ServerLevel level) {
@@ -71,9 +72,13 @@ public final class DamageHooks {
         return (float) (hit * fraction);
     }
 
-    /** Neither a player nor a tiered (Theoria) mob: vanilla monsters, their arrows and explosions, and the environment. */
-    public static boolean isVanillaAttacker(DamageSource source) {
-        return !(source.getEntity() instanceof Player) && !(source.getEntity() instanceof LivingEntity attacker && MobScaling.tierDataOf(attacker) != null);
+    /** No single hit of a tiered (Theoria) mob takes more than {@code tiered_hit_cap} of a player's maximum health: under-geared is dangerous, never one-shot. */
+    private static void capTieredHit(LivingDamageEvent.Pre event) {
+        TierRegistry.Snapshot data = TierRegistry.snapshot();
+        if (data == null || !(event.getEntity() instanceof Player player)) return;
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker instanceof Player || MobScaling.tierDataOf(attacker) == null) return;
+        float most = (float) (player.getMaxHealth() * data.combat().tieredHitCap());
+        if (event.getNewDamage() > most) event.setNewDamage(most);
     }
 
     /** Healing is a share of max health, like vanilla at 20 (docs/06 §7); modifiers and tiers move max health, the base stays. */

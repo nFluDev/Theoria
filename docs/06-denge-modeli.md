@@ -64,10 +64,10 @@ Ref oyuncu kademe `idx`'te şunlara sahiptir (`tiers.csv`: `exphp`, `ref_bonus`,
 HUD: renk mutlak HP'dir (kat = 20 HP, 9 renkli palet, son renk beyaz kalıcı); 214 can = 180'in ötesi → tam beyaz (`docs/04 §1`, D16).
 
 ## 4. Mob ölçekleme kuralı
-> **2026-11-26 kullanıcı kararı — vanilla mob'lar ASLA güçlenmez** ("zombi hiçbir zaman daha da güçlenmemeli; zaten bu yüzden yeni moblar ekledik"). `mob_zones.csv` `vanilla_scaling = 0` (`tools/balance/mobs.py` `ZONE`): bölge kademesi artık yalnız **Theoria türlerinin nerede doğacağını** seçer (tür kademesi ± band); türün kendi kademesi sabittir (`mobs.csv tier`). Eski sürümün kayıtlı (bölgeyle güçlenmiş) vanilla canavarları dünyaya girerken vanilla'ya döner (`MobHooks.stripVanillaZoneTier`). Aşağıdaki "kademe çarpanı" Theoria türlerine ve `/theoria tier` ile elle atanana uygulanır. `vanilla_scaling = 1` eski kuralı geri getirir. **Zamanla güçlenme de yok** (`freeze_time = 1`): vanilla'nın yerel zorluğu (dünya yaşı + chunk'ta geçen süre + ay → zırhlı/büyülü silahlı doğma, "lider" zombi canı, eşya toplama) her doğuşta dünyanın ilk anına sabitlenir (Normal 1,5, özel çarpan 0; zorluk ayarının kendisi geçerli). Yani her mob türü oyun boyunca başlangıç gücündedir — Fırtına Ejderi gibi geç boss'lar baştan güçlüdür, zamanla daha da güçlenmez. Neden: playtest'te 89 zırh / 25 can oyuncu y < 0 mağaralarda ve ≈ 1000 blok uzakta T3-T4 zombiye (47-63 can, ×2,2-2,9 hasar) 3 vuruşta düşüyordu — "ben güçlendikçe onlar da güçleniyor" hissi.
+> **2026-11-26 kullanıcı kararı — vanilla mob'lar ASLA güçlenmez** ("zombi hiçbir zaman daha da güçlenmemeli; zaten bu yüzden yeni moblar ekledik"). `mob_zones.csv` `vanilla_scaling = 0` (`tools/balance/mobs.py` `ZONE`): bölge kademesi artık yalnız **Theoria türlerinin nerede doğacağını** seçer (2026-11-27: tür kademesi ≤ bölge kademesi + 2; zayıflar her yerde doğar); türün kendi kademesi sabittir (`mobs.csv tier`). Eski sürümün kayıtlı (bölgeyle güçlenmiş) vanilla canavarları dünyaya girerken vanilla'ya döner (`MobHooks.stripVanillaZoneTier`). Aşağıdaki "kademe çarpanı" Theoria türlerine ve `/theoria tier` ile elle atanana uygulanır. `vanilla_scaling = 1` eski kuralı geri getirir. **Zamanla güçlenme de yok** (`freeze_time = 1`): vanilla'nın yerel zorluğu (dünya yaşı + chunk'ta geçen süre + ay → zırhlı/büyülü silahlı doğma, "lider" zombi canı, eşya toplama) her doğuşta dünyanın ilk anına sabitlenir (Normal 1,5, özel çarpan 0; zorluk ayarının kendisi geçerli). Yani her mob türü oyun boyunca başlangıç gücündedir — Fırtına Ejderi gibi geç boss'lar baştan güçlüdür, zamanla daha da güçlenmez. Neden: playtest'te 89 zırh / 25 can oyuncu y < 0 mağaralarda ve ≈ 1000 blok uzakta T3-T4 zombiye (47-63 can, ×2,2-2,9 hasar) 3 vuruşta düşüyordu — "ben güçlendikçe onlar da güçleniyor" hissi.
 Mob'un *kademesi* (spawn bölgesi/derinlik — atama kuralı Faz 8/9) üç çarpan seçer (`tiers.csv`):
 - `mob_hp_mult` (1,33^idx) → azami can.
-- `mob_dmg_mult` (1,31^idx) → mob'un **neden olduğu, zırhla azaltılabilen her hasar** (yakın dövüş, ok, patlama) ve mob'un kendi zırhı. Yalnızca `attack_damage` attribute'unu çarpmak yetmez: iskelet oku, creeper patlaması, blaze ateş topu attribute'tan gelmez.
+- `mob_dmg_mult` (2026-11-27: zırh formülüne göre çözülen tablo, `tiers.py`) → mob'un **neden olduğu, zırhla azaltılabilen her hasar** (yakın dövüş, ok, patlama) (mob zırhı artık ölçeklenmez). Yalnızca `attack_damage` attribute'unu çarpmak yetmez: iskelet oku, creeper patlaması, blaze ateş topu attribute'tan gelmez.
 - `mob_bypass_mult` (= ref can / 20; 1,2^idx) → zırhı **delen** hasar (`#bypasses_armor`: cadı iksiri, evoker dişleri, sonik patlama). Zırh bu hasarı kesemediği için can bütçesiyle aynı hızda büyür; hasar çarpanıyla büyüseydi T13 cadısının tek iksiri ref canın %64'ünü alırdı (vanilla ve bu kuralla: ≈ %20-30).
 Vanilla mob'lar taban değerlerini korur (`data/vanilla_mobs.csv`), kademe çarpanı üstüne gelir → T0 bölgesi = vanilla. Kanatla uzağa gitmek ödüllü ve tehlikeli: bölge bandı yatay + dikey.
 
@@ -113,20 +113,23 @@ Vanilla 5. XP seviyesi = 5²+6·5 = **55** ham XP (✓ L2 eşiği). **Mob XP'si*
 (Tam tablo: `python3 -I tools/balance/stats.py --report`, `data/balance/pacing.csv`.)
 Beceri puanı enflasyonu (39.992 puan) için her stat'ın yumuşak tavanı + azalan getirisi (Q3); stat bonuslarının kademe başına bütçesi §3.
 
-## 6. Hasar azaltma (kilitli) — uygulama ADR-003
-**Zırh** (`Reduction.ARMOR` modifier'ı; `#bypasses_armor` kaynaklarda uygulanmaz):
-```
-tau  = 8 / (8 + T)                         T = armor_toughness
-oran = min(0,90, A / (A + 30 + 8·H·tau))   A = getArmorValue() (aşağı yuvarlanmış), H = zırh öncesi hasar (ADR-003 tanımı)
-oran = clamp(silahın armor_effectiveness etkisi(oran), 0, 1)        # vanilla ile aynı adım (Breach)
-```
-**Vanilla saldırgan (2026-11-27, kullanıcı: "26 zırhla da zırhsız gibi"):** saldıran oyuncu değil ve kademesizse (vanilla canavar, ok, creeper, lav…) **ve** kurban da kademesizse (oyuncu, vanilla mob) aynı formül `k1 = 4, k2 = 2,5` ile çalışır: `oran = min(0,90, A / (A + 4 + 2,5·H·tau))`. Vanilla mob'lar hiç güçlenmediği için zırh onlara karşı belirgin korur: deri/demir/elmas eşdeğeri takımlar en az vanilla'daki kadar (`sim.py` denetler). Kademeli Theoria yaratıkları ve oyuncunun mob'lara vuruşu `30 / 8` eğrisinde kalır. Ölçüm (Hard, `-PdevClient=armor`): 27 zırhla zombi 4,5 → 1,6 (eski 3,2).
-- Akılda tutma kuralı: **zırhın, yediğin vuruşun 8 katıysa azaltma ≈ %50** (küçük vuruşlarda 30 sabiti bunu biraz düşürür). Küçük vuruş çok, büyük vuruş az azaltılır; hasar yine de vuruşla tekdüze artar (büyük vuruş asla daha az vurmaz).
-- **Sertlik** büyük-vuruş terimini küçültür: T = 8 yarılar (vanilla'daki `2 + T/4` ile aynı biçim). Örnek: 300 zırh, 200'lük vuruş → T 0: %16 · T 8: %27 · T 20: %38. Sertlik sonsuz olsa bile oran `A/(A+30)`'u ve %90'ı geçemez.
-- **Tavan %90** yalnızca çok alt kademe mob'larda görülür (T13 ref ↔ T0 zombi: %90); eşit kademede %90 için 9 × (30 + 8·H·tau) zırh gerekir (T13, takım sertliğiyle: ≈ 3.500).
-- Taslaktan farkı (`sim.py --fit`, 1536 noktalı ızgara, 46'sı bütün bantları geçiyor): `60 + 4·H` ve mob hasarı 1,28^idx, ref bütçeyle geç oyunda HTD 11'e çıkıyordu; `30 + 8·H`, 1,31^idx ve sertlik terimiyle bant 6,7 – 7,6. Yeşil bölge dar bir sırt (düşük k1 / yüksek k2); seçilen nokta en sağlam gruptan, yuvarlak sayılı olan.
+## 6. Hasar azaltma — uygulama ADR-003 (2026-11-27'de değişti)
+> **Kullanıcı kararı (2026-11-27):** "vanilla'da zırh nasıl koruyorsa öyle; 140 zırh teknik olarak 14 kat koruyucu olsun; gelişince sıradan mob'lar umurumda olmasın, boss'lara karşı dayanayım." Eski `A/(A+30+8·H·tau)` eğrisi ve "vanilla saldırgan" istisnası **kaldırıldı**.
 
-**Büyü koruması** (`Reduction.ENCHANTMENTS` modifier'ı): vanilla azaltmasının **yarısı** (`ench_scale = 0,5`) → EPF puanı başına %2, en çok %40 (vanilla %4 / %80). Koruma IV × 4 = %32; Netherite ile V × 4 = %40. Neden: vanilla ölçeğinde büyülü/büyüsüz fark 2,8 kat olur, büyü zorunlu hale gelir, eşit kademe mob ya büyüsüz oyuncuyu ezer ya büyülüye dokunamaz. Yan etki: özel korumalar da yarılanır (Tüy Düşüşü IV %48 → %24) — düşme hasarı sabit kaldığı ve can büyüdüğü için net etki yine vanilla'dan hafif.
+**Zırh** (`Reduction.ARMOR`; `#bypasses_armor` kaynaklarda uygulanmaz) — vanilla formülü, 20 tavanının üstü ters orantılı uzatılır:
+```
+tough = 2 + T/4                                   T = armor_toughness
+E     = max(0,2·A, A − H/tough)                   etkin zırh (vanilla ile aynı)
+oran  = E ≤ 20 ? E/25 : 1 − 0,2·20/E              20'den sonra: geçen hasar 1/E ile küçülür
+oran  = min(oran, 0,99)
+```
+- A ≤ 20'de vanilla ile birebir. Üstünde E iki katına çıkınca geçen hasar yarıya iner (E=140 → %97,1; E=20'ye göre 7 kat az hasar).
+- Takım toplamları (`tiers.py` `GEAR`): deri 7 · bakır 10 · demir 15 (vanilla) · altın 18 · çelik 27 · elmas 114 · platin 320.
+- **Theoria mob hasarı** eşit kademede referans oyuncuyu ≈ 18 vuruşta öldürecek şekilde çözülür (`tiers.py` `MOB_HTD_TARGET`); kademeli bir Theoria saldırganının tek vuruşu azami canın **%40**'ını geçemez (`tiered_hit_cap`, `DamageHooks.capTieredHit`) — tek atma yok.
+- **Mob zırhı kademeyle ölçeklenmez** (`MobScaling`, `mobs.py`).
+- Vanilla mob'lar güçlenmediği için ileri zırhta etkisizleşir (Hard zombi, hasarın geçen payı `sim.py` CHILL: altın ≤ %40, çelik ≤ %20, elmas ≤ %6, platin ≤ %2).
+
+**Büyü koruması** (`Reduction.ENCHANTMENTS` modifier'ı): 2026-11-27'den beri **vanilla** (`ench_scale = 1`): EPF puanı başına %4, en çok %80. Aşağıdaki "yarım koruma" gerekçesi tarihseldir: Neden: vanilla ölçeğinde büyülü/büyüsüz fark 2,8 kat olur, büyü zorunlu hale gelir, eşit kademe mob ya büyüsüz oyuncuyu ezer ya büyülüye dokunamaz. Yan etki: özel korumalar da yarılanır (Tüy Düşüşü IV %48 → %24) — düşme hasarı sabit kaldığı ve can büyüdüğü için net etki yine vanilla'dan hafif.
 **Direnç efekti**: vanilla (%20/seviye). **Ayrı bir toplam tavan yok**: ekipmandan en fazla zırh %90 × büyü %40 → hasarın en az %6'sı geçer; Direnç geçici olduğu için serbest (işaret ışığı II ile %3,6).
 Azaltmalar çarpımsaldır: `son = H · (1 − zırh) · (1 − 0,2·Direnç) · (1 − 0,02·min(EPF, 20))`.
 
@@ -138,9 +141,8 @@ Azaltmalar çarpımsaldır: `son = H · (1 − zırh) · (1 − 0,2·Direnç) ·
 ## 8. Kilitli parametreler ve Faz 2b girdileri
 | Parametre | Değer | Nerede |
 |---|---|---|
-| `armor_k1` / `armor_k2` / `armor_cap` | 30 / 8 / 0,90 | `combat.csv` |
-| `toughness_half` | 8 | `combat.csv` |
-| `ench_scale` | 0,5 | `combat.csv` |
+| `armor_vanilla_points` / `armor_point_value` / `armor_cap` | 20 / 25 / 0,99 | `combat.csv` |
+| `tiered_hit_cap` · `ench_scale` | 0,40 · 1,0 | `combat.csv` |
 | attribute teknik tavanları (denge değeri değil; jar'a gömülü okunur) | zırh 1.000.000 · sertlik 1.000 · azami can 1.000.000 · saldırı hasarı 1.000.000 | `combat.csv` (`attr_max_*`) |
 | kademe çarpanları, takım sertliği, dayanıklılık, ref bütçe | §2 tablosu | `tiers.csv` |
 
@@ -154,7 +156,7 @@ Azaltmalar çarpımsaldır: `son = H · (1 − zırh) · (1 − 0,2·Direnç) ·
 
 | Gömülü teknik dosya | İçerik | Kaynak |
 |---|---|---|
-| `data/theoria/balance/combat/default.json` | `armor_k1/k2/cap`, `toughness_half`, `ench_scale` (datapack; sunucu `/reload` ile yeniler) | `tiers.py` ← `combat.csv` |
+| `data/theoria/balance/combat/default.json` | zırh/vuruş tavanı sabitleri + `ench_scale` (datapack; sunucu `/reload` ile yeniler) | `tiers.py` ← `combat.csv` |
 | `data/theoria/balance/tier/<id>.json` | kademe başına bir dosya (parçalar, sertlik, dayanıklılık, kılıç, üç mob çarpanı, ref bütçe) | `tiers.py` ← `tiers.csv` |
 | `theoria/technical_caps.json` | attribute teknik tavanları (jar'dan, mod kurucusunda) | `tiers.py` ← `combat.csv` `attr_max_*` |
 

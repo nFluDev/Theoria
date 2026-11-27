@@ -3,6 +3,8 @@
   "values": [
     "theoria:keep_mud",
     "theoria:keep_storm",
-    "theoria:keep_ancient"
+    "theoria:keep_ancient",
+    "theoria:dragon_lair",
+    "theoria:void_lair"
   ]
 }

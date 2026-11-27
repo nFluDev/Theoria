@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#theoria:spawn/lava_serpent",
+  "spawners": [
+    {
+      "type": "theoria:lava_serpent",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      },
+      "weight": 36
+    }
+  ]
+}

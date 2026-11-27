@@ -35,7 +35,7 @@ ZONES_CSV, ZONE_CASES_CSV, XP_CSV, TTK_CSV, WEAPONS_CSV = (BAL / n for n in ("mo
 GAME_JSON = M.RES / "theoria/mob_balance.json"
 
 ARCHETYPES = ("humanoid", "predator", "swarm", "charger", "shooter", "caster", "flyer", "serpent", "giant", "sentinel", "assassin", "drake")
-FAMILIES = ("swamp", "wild", "underground", "mountain", "ember", "frost", "shadow", "ancient")   # docs/05 §4.2 (bataklık, yaban, yeraltı, dağ, alev, buz, gölge, kadim)
+FAMILIES = ("swamp", "wild", "underground", "mountain", "ember", "frost", "shadow", "ancient", "void")   # docs/05 §4.2 (bataklık, yaban, yeraltı, dağ, alev, buz, gölge, kadim)
 CLASSES = ("weak", "normal", "strong", "elite", "boss")
 
 # ─── Bölge kademesi (docs/06 §4 "bölge bandı yatay + dikey"): Faz 9a biyom bandlarıyla yeniden ayarlanır ───────────────
@@ -48,7 +48,7 @@ ZONE = dict(
     nether=4,             # Nether tabanı +4 (nether wastes ≈ bakır/demir bölgesi, ilerledikçe zirve)
     end=8,                # End tabanı +8
     cap=13,               # kademe tavanı (Platin)
-    band=1,               # yeni türün spawn bandı: tür kademesi ± band
+    band=2,               # 2026-11-27 ("hiç özel yaratık göremedim"): tür en çok bölge kademesi + band; daha düşük kademeler her yerde doğmaya devam eder
     vanilla_scaling=0,    # 2026-11-26 kullanıcı kararı: vanilla mob'lar (zombi…) HİÇ güçlenmez (0); bölge kademesi yalnız Theoria türlerinin nerede doğacağını seçer
     freeze_time=1,        # 2026-11-26 kullanıcı: "zaman geçtikçe hiçbir mobun gücü artmasın" → vanilla yerel zorluğu (dünya yaşı, chunk'ta geçen süre, ay) dünyanın ilk anına sabit
 )
@@ -62,11 +62,11 @@ HEART_HP, HEART_MAX = 4, 11
 
 # Sınıf bantları (ref oyuncu, kendi kademesinde, Normal zorluk): taban can aralığı · ölüm vuruşu en az · öldürme vuruşu aralığı. `docs/06 §1`: zombi sınıfı HTD 6-8, HTK 4,5-7.
 CLASS_BAND = dict(
-    weak=dict(hp=(6, 14), htd_min=5.0, htk=(1.0, 3.8)),
-    normal=dict(hp=(14, 30), htd_min=4.0, htk=(3.2, 7.5)),
-    strong=dict(hp=(30, 70), htd_min=2.0, htk=(6.0, 14.5)),
-    elite=dict(hp=(70, 120), htd_min=2.0, htk=(14.0, 30.0)),
-    boss=dict(hp=(150, 400), htd_min=2.0, htk=(35.0, 150.0)),
+    weak=dict(hp=(6, 14), htd_min=10.0, htk=(1.0, 3.8)),
+    normal=dict(hp=(14, 30), htd_min=7.0, htk=(3.2, 7.5)),
+    strong=dict(hp=(30, 70), htd_min=2.49, htk=(6.0, 14.5)),
+    elite=dict(hp=(70, 120), htd_min=2.49, htk=(14.0, 30.0)),
+    boss=dict(hp=(150, 400), htd_min=2.49, htk=(35.0, 150.0)),
 )
 BASE_DMG_MAX = 7          # docs/06 §4: taban hasar ≤ 7 ("güçlü" sınırı) → ref HTD ≥ 2 her kademede
 ATTACK_PERIOD = 0.625     # sn: kılıç 1,6 vuruş/sn (sim.py ile aynı)
@@ -127,12 +127,12 @@ def final_stats(row):
     """Kademe çarpanları uygulanmış nihai sayılar ve ref oyuncuya karşı HTD/HTK/TTK (sim.py ile aynı formüller)."""
     tier = int(row["tier"])
     hp, dmg, armor = float(row["hp"]), float(row["dmg"]), float(row["armor"])
-    hp_f, armor_f = hp * M.mob_hp_mult(tier), armor * M.mob_dmg_mult(tier)
+    hp_f, armor_f = hp * M.mob_hp_mult(tier), armor   # zırh kademeyle büyümez (2026-11-27)
     caster = row["archetype"] in ("caster",) or "cast" in params(row)
     # Büyücü büyüsü zırhı deler (DamageTypes.MAGIC → #bypasses_armor): delici çarpan; öteki hepsi zırhla azaltılabilir hasar.
     dmg_f = dmg * (M.mob_bypass_mult(tier) if caster else M.mob_dmg_mult(tier))
     player = M.loadout(tier)
-    htd = M.hits_to_die(player, dmg_f, bypass_armor=caster, vanilla=tier == 0)
+    htd = M.hits_to_die(player, dmg_f, bypass_armor=caster, capped=tier > 0)
     htk = M.hits_to_kill(player, tier, hp, armor)
     return dict(id=row["id"], tier=tier, cls=row["cls"], hp=round(hp_f, 2), dmg=round(dmg_f, 2), armor=round(armor_f, 2), bypass=int(caster),
                 htd=round(htd, 2), htk=round(htk, 2), ttk=round(math.ceil(htk - 1e-9) * ATTACK_PERIOD, 2))
@@ -142,7 +142,7 @@ def final_stats(row):
 def outputs():
     zones = [dict(key=k, value=v, note=n) for (k, v), n in zip(ZONE.items(), (
         "doğuş noktasından her N blok +1 kademe", "bu yüksekliğin altı derinlik", "her N blok derinlik +1", "bu yüksekliğin üstü yükseklik primi", "her N blok yükseklik +1",
-        "Nether taban kademesi", "End taban kademesi", "kademe tavanı", "yeni tür spawn bandı: tür kademesi ± band",
+        "Nether taban kademesi", "End taban kademesi", "kademe tavanı", "yeni tür spawn bandı: tür kademesi ≤ bölge kademesi + band",
         "vanilla mob'lar bölgeyle güçlenir mi (0 = asla; kullanıcı kararı 2026-11-26)",
         "1 = mob doğarken vanilla yerel zorluğu zamanla artmaz (dünyanın ilk anı: Normal 1,5, özel çarpan 0)"))]
     cases = [dict(dim=d, dist=dist, y=y, tier=zone_tier(d, dist, y)) for d, dist, y in ZONE_CASE_POINTS]
@@ -176,7 +176,7 @@ def checks():
     bosses = [r for r in rows if r["cls"] == "boss"]
     add(f"en az {MIN_BOSSES} boss", len(bosses) >= MIN_BOSSES, f"{len(bosses)} boss")
     add("12 arketipin hepsi kullanılıyor", {r["archetype"] for r in rows} == set(ARCHETYPES), f"eksik: {set(ARCHETYPES) - {r['archetype'] for r in rows}}")
-    add("8 ailenin hepsi kullanılıyor", {r["family"] for r in rows} == set(FAMILIES), f"eksik: {set(FAMILIES) - {r['family'] for r in rows}}")
+    add("tüm aileler kullanılıyor", {r["family"] for r in rows} == set(FAMILIES), f"eksik: {set(FAMILIES) - {r['family'] for r in rows}}")
     add("sınıflar geçerli", all(r["cls"] in CLASSES for r in rows))
     add("bossların sınıfı boss, başka sınıf boss değil", all((r["cls"] == "boss") == ("phases" in params(r)) for r in rows))
     add("kademe 1..13 aralığında ve her kademede en az bir tür", {int(r["tier"]) for r in rows} == set(range(1, M.N)),

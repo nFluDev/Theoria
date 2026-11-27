@@ -30,6 +30,7 @@ public final class TheoriaClient {
         StatsClient.init(modBus); // Faz 10: K key, ESC ▸ Status button, Orb of Oblivion tooltip (the XP bar shows vanilla's level, HudClient's LevelLayer; the skill level is on the Status screen)
         CosmeticsClient.init(modBus, container); // Faz 11: the cosmetic look (one render-state modifier) + the three look switches (client config)
         CuriosClient.init(modBus); // Faz 11: Curios Max screen
+        dev.theoria.compass.client.CompassClient.init(); // 2026-11-27: the compass' ore menu and tooltip
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         if (Boolean.getBoolean("theoria.dev") && !System.getProperty("theoria.dev.client", "").isEmpty()) {
             try { // the release jar has no dev.theoria.devtest (see Theoria#bootDevTests): reflection, never a link-time reference

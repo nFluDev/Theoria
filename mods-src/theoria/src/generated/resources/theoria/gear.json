@@ -119,8 +119,8 @@
       "armor": {
         "points": {
           "helmet": 1,
-          "chestplate": 1,
-          "leggings": 1,
+          "chestplate": 3,
+          "leggings": 2,
           "boots": 1
         },
         "toughness": 0,
@@ -146,17 +146,17 @@
       "ingredient": "theoria:tin_ingot",
       "armor": {
         "points": {
-          "helmet": 1,
+          "helmet": 2,
           "chestplate": 3,
           "leggings": 2,
           "boots": 1
         },
         "toughness": 0,
         "durability": {
-          "helmet": 67,
-          "chestplate": 98,
-          "leggings": 92,
-          "boots": 80
+          "helmet": 69,
+          "chestplate": 100,
+          "leggings": 94,
+          "boots": 81
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -175,16 +175,16 @@
       "armor": {
         "points": {
           "helmet": 2,
-          "chestplate": 5,
-          "leggings": 4,
-          "boots": 2
+          "chestplate": 4,
+          "leggings": 3,
+          "boots": 1
         },
         "toughness": 0,
         "durability": {
-          "helmet": 83,
-          "chestplate": 120,
-          "leggings": 113,
-          "boots": 98
+          "helmet": 86,
+          "chestplate": 125,
+          "leggings": 117,
+          "boots": 102
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -243,17 +243,17 @@
       "ingredient": "theoria:bronze_ingot",
       "armor": {
         "points": {
-          "helmet": 3,
-          "chestplate": 7,
-          "leggings": 5,
-          "boots": 3
+          "helmet": 2,
+          "chestplate": 5,
+          "leggings": 3,
+          "boots": 2
         },
         "toughness": 0,
         "durability": {
-          "helmet": 101,
-          "chestplate": 147,
-          "leggings": 138,
-          "boots": 119
+          "helmet": 107,
+          "chestplate": 156,
+          "leggings": 146,
+          "boots": 127
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -312,17 +312,17 @@
       "ingredient": "theoria:lead_ingot",
       "armor": {
         "points": {
-          "helmet": 3,
-          "chestplate": 9,
-          "leggings": 7,
-          "boots": 3
+          "helmet": 2,
+          "chestplate": 5,
+          "leggings": 4,
+          "boots": 2
         },
         "toughness": 0,
         "durability": {
-          "helmet": 124,
-          "chestplate": 180,
-          "leggings": 169,
-          "boots": 146
+          "helmet": 134,
+          "chestplate": 195,
+          "leggings": 183,
+          "boots": 158
         },
         "speed": 0.0,
         "knockback": 0.1
@@ -381,17 +381,17 @@
       "ingredient": "minecraft:iron_ingot",
       "armor": {
         "points": {
-          "helmet": 4,
-          "chestplate": 11,
-          "leggings": 8,
-          "boots": 4
+          "helmet": 2,
+          "chestplate": 6,
+          "leggings": 5,
+          "boots": 2
         },
         "toughness": 0,
         "durability": {
-          "helmet": 151,
-          "chestplate": 220,
-          "leggings": 206,
-          "boots": 179
+          "helmet": 167,
+          "chestplate": 243,
+          "leggings": 228,
+          "boots": 197
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -450,17 +450,17 @@
       "ingredient": "minecraft:gold_ingot",
       "armor": {
         "points": {
-          "helmet": 5,
-          "chestplate": 14,
-          "leggings": 10,
-          "boots": 5
+          "helmet": 3,
+          "chestplate": 7,
+          "leggings": 5,
+          "boots": 3
         },
         "toughness": 0,
         "durability": {
-          "helmet": 186,
-          "chestplate": 270,
-          "leggings": 253,
-          "boots": 219
+          "helmet": 209,
+          "chestplate": 304,
+          "leggings": 285,
+          "boots": 247
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -531,17 +531,17 @@
       "ingredient": "theoria:brass_ingot",
       "armor": {
         "points": {
-          "helmet": 6,
-          "chestplate": 17,
-          "leggings": 13,
-          "boots": 6
+          "helmet": 3,
+          "chestplate": 9,
+          "leggings": 7,
+          "boots": 3
         },
         "toughness": 0,
         "durability": {
-          "helmet": 228,
-          "chestplate": 331,
-          "leggings": 310,
-          "boots": 269
+          "helmet": 261,
+          "chestplate": 379,
+          "leggings": 355,
+          "boots": 308
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -600,17 +600,17 @@
       "ingredient": "theoria:steel_ingot",
       "armor": {
         "points": {
-          "helmet": 8,
-          "chestplate": 20,
-          "leggings": 15,
-          "boots": 8
+          "helmet": 4,
+          "chestplate": 11,
+          "leggings": 8,
+          "boots": 4
         },
         "toughness": 0,
         "durability": {
-          "helmet": 278,
-          "chestplate": 405,
-          "leggings": 380,
-          "boots": 329
+          "helmet": 326,
+          "chestplate": 474,
+          "leggings": 444,
+          "boots": 385
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -669,17 +669,17 @@
       "ingredient": "theoria:silver_ingot",
       "armor": {
         "points": {
-          "helmet": 9,
-          "chestplate": 24,
-          "leggings": 18,
-          "boots": 9
+          "helmet": 5,
+          "chestplate": 13,
+          "leggings": 10,
+          "boots": 5
         },
         "toughness": 0,
         "durability": {
-          "helmet": 341,
-          "chestplate": 496,
-          "leggings": 465,
-          "boots": 403
+          "helmet": 407,
+          "chestplate": 592,
+          "leggings": 555,
+          "boots": 481
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -738,17 +738,17 @@
       "ingredient": "theoria:nickel_ingot",
       "armor": {
         "points": {
-          "helmet": 10,
-          "chestplate": 27,
-          "leggings": 20,
-          "boots": 10
+          "helmet": 6,
+          "chestplate": 15,
+          "leggings": 11,
+          "boots": 6
         },
         "toughness": 0,
         "durability": {
-          "helmet": 418,
-          "chestplate": 608,
-          "leggings": 570,
-          "boots": 494
+          "helmet": 508,
+          "chestplate": 739,
+          "leggings": 693,
+          "boots": 600
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -807,17 +807,17 @@
       "ingredient": "theoria:chromium_ingot",
       "armor": {
         "points": {
-          "helmet": 11,
-          "chestplate": 29,
-          "leggings": 22,
-          "boots": 11
+          "helmet": 7,
+          "chestplate": 18,
+          "leggings": 14,
+          "boots": 7
         },
         "toughness": 0,
         "durability": {
-          "helmet": 512,
-          "chestplate": 744,
-          "leggings": 698,
-          "boots": 605
+          "helmet": 635,
+          "chestplate": 923,
+          "leggings": 865,
+          "boots": 750
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -876,17 +876,17 @@
       "ingredient": "theoria:stainless_steel_ingot",
       "armor": {
         "points": {
-          "helmet": 12,
-          "chestplate": 33,
-          "leggings": 25,
-          "boots": 12
+          "helmet": 8,
+          "chestplate": 21,
+          "leggings": 16,
+          "boots": 8
         },
         "toughness": 0,
         "durability": {
-          "helmet": 626,
-          "chestplate": 911,
-          "leggings": 854,
-          "boots": 740
+          "helmet": 793,
+          "chestplate": 1153,
+          "leggings": 1081,
+          "boots": 937
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -945,17 +945,17 @@
       "ingredient": "theoria:tungsten_ingot",
       "armor": {
         "points": {
-          "helmet": 14,
-          "chestplate": 38,
-          "leggings": 28,
-          "boots": 14
+          "helmet": 9,
+          "chestplate": 24,
+          "leggings": 18,
+          "boots": 9
         },
         "toughness": 0,
         "durability": {
-          "helmet": 767,
-          "chestplate": 1116,
-          "leggings": 1046,
-          "boots": 907
+          "helmet": 990,
+          "chestplate": 1440,
+          "leggings": 1350,
+          "boots": 1170
         },
         "speed": 0.0,
         "knockback": 0.1
@@ -1014,17 +1014,17 @@
       "ingredient": "theoria:tungsten_carbide_ingot",
       "armor": {
         "points": {
-          "helmet": 15,
-          "chestplate": 41,
-          "leggings": 31,
-          "boots": 15
+          "helmet": 10,
+          "chestplate": 28,
+          "leggings": 21,
+          "boots": 10
         },
         "toughness": 0,
         "durability": {
-          "helmet": 940,
-          "chestplate": 1367,
-          "leggings": 1282,
-          "boots": 1111
+          "helmet": 1237,
+          "chestplate": 1799,
+          "leggings": 1687,
+          "boots": 1462
         },
         "speed": 0.0,
         "knockback": 0.15
@@ -1083,17 +1083,17 @@
       "ingredient": "theoria:cobalt_ingot",
       "armor": {
         "points": {
-          "helmet": 17,
-          "chestplate": 45,
-          "leggings": 34,
-          "boots": 17
+          "helmet": 12,
+          "chestplate": 32,
+          "leggings": 24,
+          "boots": 12
         },
         "toughness": 0,
         "durability": {
-          "helmet": 1151,
-          "chestplate": 1674,
-          "leggings": 1569,
-          "boots": 1360
+          "helmet": 1545,
+          "chestplate": 2247,
+          "leggings": 2107,
+          "boots": 1826
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1152,17 +1152,17 @@
       "ingredient": "theoria:vanadium_ingot",
       "armor": {
         "points": {
-          "helmet": 18,
-          "chestplate": 49,
-          "leggings": 37,
-          "boots": 18
+          "helmet": 14,
+          "chestplate": 36,
+          "leggings": 27,
+          "boots": 14
         },
         "toughness": 0,
         "durability": {
-          "helmet": 1409,
-          "chestplate": 2050,
-          "leggings": 1922,
-          "boots": 1666
+          "helmet": 1929,
+          "chestplate": 2806,
+          "leggings": 2631,
+          "boots": 2280
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1221,17 +1221,17 @@
       "ingredient": "theoria:vanadium_steel_ingot",
       "armor": {
         "points": {
-          "helmet": 20,
-          "chestplate": 54,
-          "leggings": 40,
-          "boots": 20
+          "helmet": 15,
+          "chestplate": 41,
+          "leggings": 31,
+          "boots": 15
         },
         "toughness": 1,
         "durability": {
-          "helmet": 1726,
-          "chestplate": 2511,
-          "leggings": 2354,
-          "boots": 2040
+          "helmet": 2410,
+          "chestplate": 3505,
+          "leggings": 3286,
+          "boots": 2848
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1290,17 +1290,17 @@
       "ingredient": "minecraft:diamond",
       "armor": {
         "points": {
-          "helmet": 22,
-          "chestplate": 59,
-          "leggings": 44,
-          "boots": 22
+          "helmet": 17,
+          "chestplate": 46,
+          "leggings": 34,
+          "boots": 17
         },
         "toughness": 2,
         "durability": {
-          "helmet": 2114,
-          "chestplate": 3075,
-          "leggings": 2883,
-          "boots": 2498
+          "helmet": 3009,
+          "chestplate": 4377,
+          "leggings": 4103,
+          "boots": 3556
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1359,17 +1359,17 @@
       "ingredient": "theoria:titanium_ingot",
       "armor": {
         "points": {
-          "helmet": 25,
-          "chestplate": 67,
-          "leggings": 50,
-          "boots": 25
+          "helmet": 20,
+          "chestplate": 52,
+          "leggings": 39,
+          "boots": 20
         },
         "toughness": 3,
         "durability": {
-          "helmet": 2590,
-          "chestplate": 3767,
-          "leggings": 3532,
-          "boots": 3061
+          "helmet": 3759,
+          "chestplate": 5467,
+          "leggings": 5125,
+          "boots": 4442
         },
         "speed": 0.0,
         "knockback": 0.2
@@ -1428,17 +1428,17 @@
       "ingredient": "theoria:adamantite_ingot",
       "armor": {
         "points": {
-          "helmet": 28,
-          "chestplate": 74,
-          "leggings": 56,
-          "boots": 28
+          "helmet": 22,
+          "chestplate": 58,
+          "leggings": 44,
+          "boots": 22
         },
         "toughness": 4,
         "durability": {
-          "helmet": 3171,
-          "chestplate": 4613,
-          "leggings": 4325,
-          "boots": 3748
+          "helmet": 4695,
+          "chestplate": 6829,
+          "leggings": 6402,
+          "boots": 5549
         },
         "speed": 0.0,
         "knockback": 0.2
@@ -1497,17 +1497,17 @@
       "ingredient": "theoria:lonsdaleit",
       "armor": {
         "points": {
-          "helmet": 31,
-          "chestplate": 82,
-          "leggings": 62,
-          "boots": 31
+          "helmet": 24,
+          "chestplate": 65,
+          "leggings": 49,
+          "boots": 24
         },
         "toughness": 5,
         "durability": {
-          "helmet": 3884,
-          "chestplate": 5650,
-          "leggings": 5297,
-          "boots": 4591
+          "helmet": 5864,
+          "chestplate": 8529,
+          "leggings": 7996,
+          "boots": 6930
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1566,17 +1566,17 @@
       "ingredient": "theoria:iridium_ingot",
       "armor": {
         "points": {
-          "helmet": 34,
-          "chestplate": 90,
-          "leggings": 68,
-          "boots": 34
+          "helmet": 27,
+          "chestplate": 72,
+          "leggings": 54,
+          "boots": 27
         },
         "toughness": 6,
         "durability": {
-          "helmet": 4758,
-          "chestplate": 6920,
-          "leggings": 6488,
-          "boots": 5623
+          "helmet": 7324,
+          "chestplate": 10653,
+          "leggings": 9987,
+          "boots": 8656
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1635,17 +1635,17 @@
       "ingredient": "theoria:mithril_ingot",
       "armor": {
         "points": {
-          "helmet": 37,
-          "chestplate": 98,
-          "leggings": 74,
-          "boots": 37
+          "helmet": 30,
+          "chestplate": 80,
+          "leggings": 60,
+          "boots": 30
         },
         "toughness": 7,
         "durability": {
-          "helmet": 5827,
-          "chestplate": 8475,
-          "leggings": 7945,
-          "boots": 6886
+          "helmet": 9147,
+          "chestplate": 13305,
+          "leggings": 12473,
+          "boots": 10810
         },
         "speed": 0.04,
         "knockback": 0.0
@@ -1704,17 +1704,17 @@
       "ingredient": "theoria:osmium_ingot",
       "armor": {
         "points": {
-          "helmet": 40,
-          "chestplate": 107,
-          "leggings": 80,
-          "boots": 40
+          "helmet": 33,
+          "chestplate": 89,
+          "leggings": 67,
+          "boots": 33
         },
         "toughness": 8,
         "durability": {
-          "helmet": 7136,
-          "chestplate": 10380,
-          "leggings": 9731,
-          "boots": 8434
+          "helmet": 11425,
+          "chestplate": 16618,
+          "leggings": 15579,
+          "boots": 13502
         },
         "speed": 0.0,
         "knockback": 0.25
@@ -1773,17 +1773,17 @@
       "ingredient": "theoria:orichalcum_ingot",
       "armor": {
         "points": {
-          "helmet": 44,
-          "chestplate": 118,
-          "leggings": 88,
-          "boots": 44
+          "helmet": 37,
+          "chestplate": 99,
+          "leggings": 74,
+          "boots": 37
         },
         "toughness": 9,
         "durability": {
-          "helmet": 8740,
-          "chestplate": 12712,
-          "leggings": 11918,
-          "boots": 10329
+          "helmet": 14270,
+          "chestplate": 20756,
+          "leggings": 19459,
+          "boots": 16864
         },
         "speed": 0.0,
         "knockback": 0.0
@@ -1842,17 +1842,17 @@
       "ingredient": "theoria:star_steel_ingot",
       "armor": {
         "points": {
-          "helmet": 49,
-          "chestplate": 130,
-          "leggings": 98,
-          "boots": 49
+          "helmet": 42,
+          "chestplate": 112,
+          "leggings": 84,
+          "boots": 42
         },
         "toughness": 10,
         "durability": {
-          "helmet": 10704,
-          "chestplate": 15570,
-          "leggings": 14597,
-          "boots": 12651
+          "helmet": 17823,
+          "chestplate": 25924,
+          "leggings": 24304,
+          "boots": 21063
         },
         "speed": 0.03,
         "knockback": 0.0
@@ -1911,17 +1911,17 @@
       "ingredient": "theoria:platinum_ingot",
       "armor": {
         "points": {
-          "helmet": 53,
-          "chestplate": 142,
-          "leggings": 106,
-          "boots": 53
+          "helmet": 48,
+          "chestplate": 128,
+          "leggings": 96,
+          "boots": 48
         },
         "toughness": 10,
         "durability": {
-          "helmet": 13110,
-          "chestplate": 19069,
-          "leggings": 17877,
-          "boots": 15494
+          "helmet": 22261,
+          "chestplate": 32380,
+          "leggings": 30356,
+          "boots": 26309
         },
         "speed": 0.0,
         "knockback": 0.0

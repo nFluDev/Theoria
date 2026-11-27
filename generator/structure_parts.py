@@ -20,10 +20,20 @@ PAL = {
     "ruin": {
         "moss": dict(wall="mossy_stone_bricks", alt="cracked_stone_bricks", frame="mossy_cobblestone", floor="stone_bricks", found="cobblestone", pillar="chiseled_stone_bricks"),
         "sand": dict(wall="sandstone", alt="cut_sandstone", frame="chiseled_sandstone", floor="smooth_sandstone", found="sandstone", pillar="chiseled_sandstone"),
+        "nether": dict(wall="nether_bricks", alt="cracked_nether_bricks", frame="polished_blackstone", floor="polished_blackstone_bricks", found="blackstone",
+                       pillar="chiseled_nether_bricks", surface="netherrack", altar="chiseled_polished_blackstone", debris="soul_fire_lantern", loot="theoria:chests/nether_ruin"),
+        "end": dict(wall="end_stone_bricks", alt="purpur_block", frame="purpur_pillar", floor="end_stone_bricks", found="end_stone", pillar="purpur_pillar",
+                    surface="end_stone", altar="obsidian", debris="end_rod", loot="theoria:chests/end_ruin"),
     },
     "dungeon": {
         "stone":     dict(wall="stone_bricks", alt="mossy_stone_bricks", crack="cracked_stone_bricks", floor="stone_bricks", pillar="chiseled_stone_bricks"),
         "deepslate": dict(wall="deepslate_bricks", alt="cracked_deepslate_bricks", crack="deepslate_tiles", floor="polished_deepslate", pillar="chiseled_deepslate"),
+        "nether": dict(wall="nether_bricks", alt="cracked_nether_bricks", crack="red_nether_bricks", floor="polished_blackstone_bricks", pillar="chiseled_nether_bricks",
+                       mobs=("theoria:cinder_hound", "theoria:ash_knight", "theoria:lava_serpent"), elite="theoria:basalt_colossus", core="theoria:flame_acolyte",
+                       loot="theoria:chests/nether_dungeon"),
+        "end": dict(wall="end_stone_bricks", alt="purpur_block", crack="purpur_pillar", floor="end_stone_bricks", pillar="purpur_pillar",
+                    mobs=("theoria:chorus_crawler", "theoria:void_stalker", "theoria:star_wisp"), elite="theoria:obsidian_sentinel", core="theoria:void_stalker",
+                    loot="theoria:chests/end_dungeon"),
     },
     "keep": {
         "mud":     dict(wall="mud_bricks", alt="packed_mud", frame="mangrove_log", floor="mud_bricks", roof="mud_brick_stairs", roofblock="mud_bricks", slab="mud_brick_slab",
@@ -32,6 +42,12 @@ PAL = {
                         slab="stone_brick_slab", found="stone_bricks", pillar="chiseled_stone_bricks", boss="theoria:storm_drake"),
         "ancient": dict(wall="deepslate_bricks", alt="cracked_deepslate_bricks", frame="polished_deepslate", floor="polished_deepslate", roof="deepslate_brick_stairs",
                         roofblock="deepslate_bricks", slab="deepslate_brick_slab", found="deepslate_bricks", pillar="chiseled_deepslate", boss="theoria:platinum_colossus"),
+        "nether":  dict(wall="nether_bricks", alt="cracked_nether_bricks", frame="polished_basalt", floor="polished_blackstone_bricks", roof="nether_brick_stairs",
+                        roofblock="nether_bricks", slab="nether_brick_slab", found="blackstone", pillar="chiseled_polished_blackstone", surface="blackstone",
+                        door="crimson_door", boss="theoria:fire_dragon", loot="theoria:chests/nether_keep"),
+        "end":     dict(wall="end_stone_bricks", alt="purpur_block", frame="purpur_pillar", floor="purpur_block", roof="purpur_stairs", roofblock="purpur_block",
+                        slab="purpur_slab", found="end_stone", pillar="purpur_pillar", surface="end_stone_bricks", door="warped_door", boss="theoria:void_wyrm",
+                        loot="theoria:chests/end_keep"),
     },
 }
 

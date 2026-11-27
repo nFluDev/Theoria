@@ -2354,7 +2354,9 @@
         "type": "visit",
         "where": "structure",
         "items": [
-          "theoria:ruin"
+          "theoria:ruin",
+          "theoria:nether_ruin",
+          "theoria:end_ruin"
         ],
         "count": 1
       },
@@ -2382,7 +2384,9 @@
         "type": "visit",
         "where": "structure",
         "items": [
-          "theoria:dungeon"
+          "theoria:dungeon",
+          "theoria:nether_fortress",
+          "theoria:end_sanctum"
         ],
         "count": 1
       },
@@ -2412,7 +2416,9 @@
         "items": [
           "theoria:keep_mud",
           "theoria:keep_storm",
-          "theoria:keep_ancient"
+          "theoria:keep_ancient",
+          "theoria:dragon_lair",
+          "theoria:void_lair"
         ],
         "count": 1
       },
@@ -2599,6 +2605,33 @@
       ],
       "x": 5,
       "y": 0
+    },
+    {
+      "id": "ore_compass",
+      "chapter": "explore",
+      "icon": "theoria:ore_compass",
+      "task": {
+        "type": "item",
+        "items": [
+          "theoria:ore_compass"
+        ],
+        "count": 1
+      },
+      "requires": [
+        "alloy_bronze"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "x": 0,
+      "y": 3
     },
     {
       "id": "char_level_5",
@@ -2984,6 +3017,31 @@
       "y": 0
     },
     {
+      "id": "boss_fire_dragon",
+      "chapter": "bosses",
+      "icon": "theoria:fire_dragon_spawn_egg",
+      "task": {
+        "type": "kill",
+        "entity": "theoria:fire_dragon",
+        "count": 1
+      },
+      "requires": [
+        "boss_storm_drake"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 15
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        }
+      ],
+      "x": 2,
+      "y": 0
+    },
+    {
       "id": "boss_platinum_colossus",
       "chapter": "bosses",
       "icon": "theoria:platinum_colossus_spawn_egg",
@@ -2993,7 +3051,7 @@
         "count": 1
       },
       "requires": [
-        "boss_storm_drake"
+        "boss_fire_dragon"
       ],
       "reward": [
         {
@@ -3005,7 +3063,32 @@
           "count": 7
         }
       ],
-      "x": 2,
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "boss_void_wyrm",
+      "chapter": "bosses",
+      "icon": "theoria:void_wyrm_spawn_egg",
+      "task": {
+        "type": "kill",
+        "entity": "theoria:void_wyrm",
+        "count": 1
+      },
+      "requires": [
+        "boss_platinum_colossus"
+      ],
+      "reward": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 7
+        }
+      ],
+      "x": 4,
       "y": 0
     },
     {

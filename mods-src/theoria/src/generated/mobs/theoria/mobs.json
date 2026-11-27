@@ -2255,6 +2255,831 @@
       ],
       "en": "Platinum Colossus",
       "tr": "Platin Devasa"
+    },
+    {
+      "id": "cinder_hound",
+      "family": "ember",
+      "archetype": "predator",
+      "rig": "quad",
+      "tier": 5,
+      "cls": "normal",
+      "boss": false,
+      "hp": 22.0,
+      "dmg": 4.0,
+      "armor": 0.0,
+      "speed": 0.38,
+      "follow": 24.0,
+      "kb_res": 0.0,
+      "scale": 1.0,
+      "width": 0.7,
+      "height": 0.9,
+      "color": "#3a1c14",
+      "accent": "#ff7a1a",
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 30,
+      "group_min": 2,
+      "group_max": 3,
+      "params": {
+        "fire_immune": "1",
+        "leap": "0.4",
+        "ignite": "3"
+      },
+      "xp": 5,
+      "drops": [
+        {
+          "item": "minecraft:leather",
+          "chance": 0.5,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "chance": 0.25,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.12,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Cinder Hound",
+      "tr": "Kor Tazısı"
+    },
+    {
+      "id": "lava_serpent",
+      "family": "ember",
+      "archetype": "serpent",
+      "rig": "serpent",
+      "tier": 6,
+      "cls": "normal",
+      "boss": false,
+      "hp": 24.0,
+      "dmg": 4.0,
+      "armor": 0.0,
+      "speed": 0.3,
+      "follow": 20.0,
+      "kb_res": 0.0,
+      "scale": 1.1,
+      "width": 0.9,
+      "height": 0.7,
+      "color": "#7a1e0c",
+      "accent": "#ffb020",
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 20,
+      "group_min": 1,
+      "group_max": 2,
+      "params": {
+        "fire_immune": "1",
+        "ignite": "4",
+        "hit_run": "1"
+      },
+      "xp": 5,
+      "drops": [
+        {
+          "item": "minecraft:magma_cream",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_titanium",
+          "chance": 0.1,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.12,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Lava Serpent",
+      "tr": "Lav Yılanı"
+    },
+    {
+      "id": "ash_knight",
+      "family": "ember",
+      "archetype": "humanoid",
+      "rig": "biped",
+      "tier": 7,
+      "cls": "strong",
+      "boss": false,
+      "hp": 44.0,
+      "dmg": 6.0,
+      "armor": 6.0,
+      "speed": 0.26,
+      "follow": 24.0,
+      "kb_res": 0.4,
+      "scale": 1.05,
+      "width": 0.65,
+      "height": 2.05,
+      "color": "#2b2b30",
+      "accent": "#ff5a1f",
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 15,
+      "group_min": 1,
+      "group_max": 2,
+      "params": {
+        "fire_immune": "1",
+        "ignite": "4"
+      },
+      "xp": 10,
+      "drops": [
+        {
+          "item": "minecraft:coal",
+          "chance": 0.6,
+          "min": 1,
+          "max": 3,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_titanium",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_adamantite",
+          "chance": 0.1,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.2,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Ash Knight",
+      "tr": "Kül Şövalyesi"
+    },
+    {
+      "id": "infernal_ram",
+      "family": "ember",
+      "archetype": "charger",
+      "rig": "quad_heavy",
+      "tier": 8,
+      "cls": "strong",
+      "boss": false,
+      "hp": 50.0,
+      "dmg": 7.0,
+      "armor": 2.0,
+      "speed": 0.27,
+      "follow": 24.0,
+      "kb_res": 0.6,
+      "scale": 1.2,
+      "width": 1.2,
+      "height": 1.4,
+      "color": "#4a1010",
+      "accent": "#ffcf40",
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 12,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "fire_immune": "1",
+        "charge_cd": "100",
+        "charge_speed": "1.6"
+      },
+      "xp": 10,
+      "drops": [
+        {
+          "item": "minecraft:leather",
+          "chance": 0.7,
+          "min": 1,
+          "max": 3,
+          "looting": true
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "chance": 0.35,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.2,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Infernal Ram",
+      "tr": "Cehennem Koçu"
+    },
+    {
+      "id": "flame_acolyte",
+      "family": "ember",
+      "archetype": "caster",
+      "rig": "biped",
+      "tier": 8,
+      "cls": "normal",
+      "boss": false,
+      "hp": 24.0,
+      "dmg": 3.0,
+      "armor": 0.0,
+      "speed": 0.25,
+      "follow": 24.0,
+      "kb_res": 0.0,
+      "scale": 1.0,
+      "width": 0.6,
+      "height": 1.95,
+      "color": "#5a1030",
+      "accent": "#ffa030",
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 14,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "fire_immune": "1",
+        "cast": "minecraft:weakness:100:0",
+        "range": "16",
+        "cooldown": "60"
+      },
+      "xp": 5,
+      "drops": [
+        {
+          "item": "minecraft:blaze_rod",
+          "chance": 0.3,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_dust",
+          "chance": 0.25,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.18,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Flame Acolyte",
+      "tr": "Alev Rahibi"
+    },
+    {
+      "id": "basalt_colossus",
+      "family": "ember",
+      "archetype": "giant",
+      "rig": "golem",
+      "tier": 9,
+      "cls": "elite",
+      "boss": false,
+      "hp": 100.0,
+      "dmg": 7.0,
+      "armor": 8.0,
+      "speed": 0.2,
+      "follow": 24.0,
+      "kb_res": 0.9,
+      "scale": 1.5,
+      "width": 1.4,
+      "height": 2.9,
+      "color": "#3a3a40",
+      "accent": "#ff4a10",
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 5,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "fire_immune": "1",
+        "slam_radius": "5",
+        "slam_cd": "100"
+      },
+      "xp": 20,
+      "drops": [
+        {
+          "item": "theoria:raw_adamantite",
+          "chance": 0.8,
+          "min": 1,
+          "max": 3,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_iridium",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.8,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        }
+      ],
+      "en": "Basalt Colossus",
+      "tr": "Bazalt Devi"
+    },
+    {
+      "id": "fire_dragon",
+      "family": "ember",
+      "archetype": "drake",
+      "rig": "drake",
+      "tier": 11,
+      "cls": "boss",
+      "boss": true,
+      "hp": 340.0,
+      "dmg": 7.0,
+      "armor": 6.0,
+      "speed": 0.42,
+      "follow": 48.0,
+      "kb_res": 1.0,
+      "scale": 3.0,
+      "width": 1.6,
+      "height": 1.4,
+      "color": "#a01c10",
+      "accent": "#ffb81e",
+      "biomes": [],
+      "min_y": -64,
+      "max_y": 320,
+      "weight": 0,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "flying": "1",
+        "breath": "fire",
+        "range": "30",
+        "cooldown": "60",
+        "adds": "cinder_hound",
+        "add_count": "3",
+        "phases": "0.7|0.4|0.15",
+        "fire_immune": "1"
+      },
+      "xp": 40,
+      "drops": [
+        {
+          "item": "theoria:catalyst_core",
+          "chance": 1.0,
+          "min": 2,
+          "max": 3,
+          "looting": false
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 1.0,
+          "min": 4,
+          "max": 8,
+          "looting": false
+        },
+        {
+          "item": "theoria:heart_crystal",
+          "chance": 1.0,
+          "min": 1,
+          "max": 1,
+          "looting": false
+        },
+        {
+          "item": "theoria:oblivion_orb",
+          "chance": 0.05,
+          "min": 1,
+          "max": 1,
+          "looting": false
+        },
+        {
+          "item": "theoria:raw_mithril",
+          "chance": 1.0,
+          "min": 8,
+          "max": 14,
+          "looting": false
+        },
+        {
+          "item": "theoria:raw_iridium",
+          "chance": 1.0,
+          "min": 6,
+          "max": 10,
+          "looting": false
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "chance": 1.0,
+          "min": 4,
+          "max": 8,
+          "looting": false
+        }
+      ],
+      "en": "Fire Dragon",
+      "tr": "Ateş Ejderi"
+    },
+    {
+      "id": "chorus_crawler",
+      "family": "void",
+      "archetype": "swarm",
+      "rig": "arachnid",
+      "tier": 9,
+      "cls": "weak",
+      "boss": false,
+      "hp": 12.0,
+      "dmg": 3.0,
+      "armor": 0.0,
+      "speed": 0.32,
+      "follow": 16.0,
+      "kb_res": 0.0,
+      "scale": 0.8,
+      "width": 1.0,
+      "height": 0.5,
+      "color": "#6a4a7a",
+      "accent": "#e8c8ff",
+      "biomes": [
+        "#minecraft:has_structure/end_city"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 30,
+      "group_min": 3,
+      "group_max": 4,
+      "params": {
+        "alert": "1"
+      },
+      "xp": 3,
+      "drops": [
+        {
+          "item": "minecraft:chorus_fruit",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.08,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Chorus Crawler",
+      "tr": "Koro Sürüngeni"
+    },
+    {
+      "id": "void_stalker",
+      "family": "void",
+      "archetype": "assassin",
+      "rig": "biped",
+      "tier": 10,
+      "cls": "normal",
+      "boss": false,
+      "hp": 28.0,
+      "dmg": 3.0,
+      "armor": 0.0,
+      "speed": 0.4,
+      "follow": 32.0,
+      "kb_res": 0.0,
+      "scale": 1.05,
+      "width": 0.65,
+      "height": 2.05,
+      "color": "#14101e",
+      "accent": "#b050ff",
+      "biomes": [
+        "#minecraft:has_structure/end_city"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 20,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "backstab": "1.5",
+        "blink": "1",
+        "blink_cd": "100"
+      },
+      "xp": 5,
+      "drops": [
+        {
+          "item": "minecraft:ender_pearl",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_osmium",
+          "chance": 0.12,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.18,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Void Stalker",
+      "tr": "Boşluk Avcısı"
+    },
+    {
+      "id": "star_wisp",
+      "family": "void",
+      "archetype": "caster",
+      "rig": "wisp",
+      "tier": 10,
+      "cls": "normal",
+      "boss": false,
+      "hp": 20.0,
+      "dmg": 3.0,
+      "armor": 0.0,
+      "speed": 0.3,
+      "follow": 24.0,
+      "kb_res": 0.0,
+      "scale": 1.0,
+      "width": 0.7,
+      "height": 1.2,
+      "color": "#d8d8ff",
+      "accent": "#8050e0",
+      "biomes": [
+        "#minecraft:has_structure/end_city"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 15,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "flying": "1",
+        "cast": "minecraft:levitation:30:0",
+        "range": "16",
+        "cooldown": "90"
+      },
+      "xp": 5,
+      "drops": [
+        {
+          "item": "minecraft:glowstone_dust",
+          "chance": 0.5,
+          "min": 1,
+          "max": 3,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_dust",
+          "chance": 0.3,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.18,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Star Wisp",
+      "tr": "Yıldız Hortlağı"
+    },
+    {
+      "id": "void_ray",
+      "family": "void",
+      "archetype": "flyer",
+      "rig": "winged",
+      "tier": 11,
+      "cls": "normal",
+      "boss": false,
+      "hp": 24.0,
+      "dmg": 4.0,
+      "armor": 0.0,
+      "speed": 0.45,
+      "follow": 32.0,
+      "kb_res": 0.0,
+      "scale": 1.2,
+      "width": 0.9,
+      "height": 0.8,
+      "color": "#2a2050",
+      "accent": "#60e0d0",
+      "biomes": [
+        "#minecraft:has_structure/end_city"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 15,
+      "group_min": 1,
+      "group_max": 2,
+      "params": {
+        "flying": "1",
+        "swoop": "1"
+      },
+      "xp": 5,
+      "drops": [
+        {
+          "item": "minecraft:phantom_membrane",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_orichalcum",
+          "chance": 0.1,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.15,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        }
+      ],
+      "en": "Void Ray",
+      "tr": "Boşluk Vatozu"
+    },
+    {
+      "id": "obsidian_sentinel",
+      "family": "void",
+      "archetype": "sentinel",
+      "rig": "golem",
+      "tier": 11,
+      "cls": "elite",
+      "boss": false,
+      "hp": 90.0,
+      "dmg": 7.0,
+      "armor": 12.0,
+      "speed": 0.2,
+      "follow": 12.0,
+      "kb_res": 1.0,
+      "scale": 1.2,
+      "width": 1.1,
+      "height": 2.6,
+      "color": "#181424",
+      "accent": "#9a40ff",
+      "biomes": [
+        "#minecraft:has_structure/end_city"
+      ],
+      "min_y": 0,
+      "max_y": 320,
+      "weight": 6,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "dormant": "1",
+        "wake_range": "6"
+      },
+      "xp": 20,
+      "drops": [
+        {
+          "item": "theoria:raw_orichalcum",
+          "chance": 0.6,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        },
+        {
+          "item": "theoria:raw_platinum",
+          "chance": 0.2,
+          "min": 1,
+          "max": 1,
+          "looting": true
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 0.8,
+          "min": 1,
+          "max": 2,
+          "looting": true
+        }
+      ],
+      "en": "Obsidian Sentinel",
+      "tr": "Obsidyen Nöbetçi"
+    },
+    {
+      "id": "void_wyrm",
+      "family": "void",
+      "archetype": "drake",
+      "rig": "drake",
+      "tier": 13,
+      "cls": "boss",
+      "boss": true,
+      "hp": 380.0,
+      "dmg": 7.0,
+      "armor": 8.0,
+      "speed": 0.44,
+      "follow": 48.0,
+      "kb_res": 1.0,
+      "scale": 3.2,
+      "width": 1.6,
+      "height": 1.4,
+      "color": "#1c1030",
+      "accent": "#c070ff",
+      "biomes": [],
+      "min_y": -64,
+      "max_y": 320,
+      "weight": 0,
+      "group_min": 1,
+      "group_max": 1,
+      "params": {
+        "flying": "1",
+        "breath": "void",
+        "range": "30",
+        "cooldown": "55",
+        "adds": "star_wisp",
+        "add_count": "2",
+        "phases": "0.75|0.5|0.25"
+      },
+      "xp": 40,
+      "drops": [
+        {
+          "item": "theoria:catalyst_core",
+          "chance": 1.0,
+          "min": 2,
+          "max": 3,
+          "looting": false
+        },
+        {
+          "item": "theoria:catalyst_essence",
+          "chance": 1.0,
+          "min": 4,
+          "max": 8,
+          "looting": false
+        },
+        {
+          "item": "theoria:heart_crystal",
+          "chance": 1.0,
+          "min": 1,
+          "max": 1,
+          "looting": false
+        },
+        {
+          "item": "theoria:oblivion_orb",
+          "chance": 0.05,
+          "min": 1,
+          "max": 1,
+          "looting": false
+        },
+        {
+          "item": "theoria:raw_platinum",
+          "chance": 1.0,
+          "min": 6,
+          "max": 10,
+          "looting": false
+        },
+        {
+          "item": "theoria:raw_orichalcum",
+          "chance": 1.0,
+          "min": 8,
+          "max": 12,
+          "looting": false
+        },
+        {
+          "item": "minecraft:ender_pearl",
+          "chance": 1.0,
+          "min": 6,
+          "max": 12,
+          "looting": false
+        }
+      ],
+      "en": "Void Wyrm",
+      "tr": "Boşluk Ejderi"
     }
   ],
   "classes": [

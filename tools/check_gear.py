@@ -227,7 +227,8 @@ def check_lang(gear, langs, errs):
         for key in sorted(want - set(table)):
             errs.append(f"lang {name}: '{key}' yok")
         foreign = ("item.theoria.catalyst", "block.theoria.catalyst_forge", "itemGroup.theoria.catalysts",   # generator/catalysts.py'nin anahtarları (Faz 7b)
-                   "item.theoria.relic.", "itemGroup.theoria.relics")                                           # generator/relics.py'nin anahtarları (Faz 12)
+                   "item.theoria.relic.", "itemGroup.theoria.relics",                                           # generator/relics.py'nin anahtarları (Faz 12)
+                   "item.theoria.ore_compass")                                                                  # generator/compass.py (2026-11-27)
         for key in sorted(k for k in table if k.startswith(("item.theoria.", "block.theoria.", "itemGroup.theoria.")) and k not in want and not k.startswith(foreign)):
             errs.append(f"lang {name}: artık anahtar '{key}'")
 

@@ -50,6 +50,7 @@ public final class DevGameTests {
         WorldTests.register(DevGameTests::add); // Faz 9b: biomes, ore placement tags, structures, Haven generation + spawn gate, chest loot
         EssentialsTests.register(DevGameTests::add); // Faz 13: /sethome /home /back /tpa
         QuestTests.register(DevGameTests::add); // 2026-11-26: quest book
+        CompassTests.register(DevGameTests::add); // 2026-11-27: Prospector's Compass
         StatsTests.register(DevGameTests::add); // Faz 10: lifetime XP + level, point rules, each stat's effect one by one, respec orb
         CuriosTests.register(DevGameTests::add); // Faz 11: cosmetic attachment, Curios Max menu (slots, views, item moves), the open redirect
         RelicTests.register(DevGameTests::add); // Faz 12: every relic worn through the real code (RelicProbe), real damage events, the tick schedule, all 25 at once, loot modifiers on the real tables

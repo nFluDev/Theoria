@@ -109,8 +109,8 @@ def check_tiers():
             err(f"{where}: 1'den az zırh veren parça var")
         if nums["helm"] + nums["chest"] + nums["legs"] + nums["boots"] != nums["total"]:
             err(f"{where}: parça toplamı {nums['helm'] + nums['chest'] + nums['legs'] + nums['boots']:.0f} ≠ takım {nums['total']:.0f}")
-        if not 0 <= nums["dr"] <= 90:
-            err(f"{where}: azaltma %{row['dr']} 0-90 dışında")
+        if not 0 <= nums["dr"] <= 99:   # 2026-11-27: vanilla zırh formülünün uzantısı, tavan %99
+            err(f"{where}: azaltma %{row['dr']} 0-99 dışında")
         if previous:  # a higher tier is never weaker
             for key in ("total", "tough", "adur", "sword", "tdur", "mob_hp_mult", "mob_dmg_mult", "mob_bypass_mult", "exphp"):
                 if nums[key] < previous[key]:
@@ -121,7 +121,7 @@ def check_tiers():
         if not (ROOT / "data/balance" / extra).exists():
             err(f"data/balance/{extra} yok → python3 -I tools/balance/tiers.py")
     combat = ROOT / "data/balance/combat.csv"
-    needed = {"armor_k1", "armor_k2", "armor_k1_vanilla", "armor_k2_vanilla", "armor_cap", "toughness_half", "ench_scale",
+    needed = {"armor_vanilla_points", "armor_point_value", "armor_cap", "tiered_hit_cap", "ench_scale",
               "attr_max_armor", "attr_max_armor_toughness", "attr_max_health", "attr_max_attack_damage"}
     with open(combat, newline="", encoding="utf-8") as f:
         values = {r["key"]: r["value"] for r in csv.DictReader(f)}
@@ -209,6 +209,9 @@ def check_lang_tr():
             err("quests.py: " + line.strip())
     else:
         notes.append("görev kitabı: " + quests.stdout.strip().splitlines()[-1])
+    compass = subprocess.run([sys.executable, "-I", str(ROOT / "generator/compass.py"), "--check"], capture_output=True, text=True)   # 2026-11-27: maden pusulası dosyaları güncel mi
+    if compass.returncode != 0:
+        err("generator/compass.py --check kırmızı (python3 -I generator/compass.py): " + " ".join((compass.stdout + compass.stderr).strip().splitlines()[:3]))
     jei = subprocess.run([sys.executable, "-I", str(ROOT / "generator/jei_info.py"), "--check"], capture_output=True, text=True)   # JEI sayfaları veriyle güncel mi
     if jei.returncode != 0:
         for line in (jei.stdout + jei.stderr).strip().splitlines():

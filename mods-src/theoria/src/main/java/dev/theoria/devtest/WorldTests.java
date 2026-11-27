@@ -456,7 +456,7 @@ final class WorldTests {
             switch (row.get("kind")) {
                 case "dungeon" -> {
                     h.assertTrue(spawners >= 4, sid + ": spawners " + spawners);
-                    h.assertTrue(kinds.contains("stone_guardian"), sid + ": the elite is missing, entities " + kinds);
+                    h.assertTrue(kinds.stream().anyMatch(k -> species.contains(k + ":elite")), sid + ": the elite is missing, entities " + kinds);
                 }
                 case "keep" -> {
                     long bosses = kinds.stream().filter(k -> species.contains(k + ":boss")).count();

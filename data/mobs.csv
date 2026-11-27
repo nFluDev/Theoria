@@ -34,3 +34,16 @@ orichalcum_warden,ancient,humanoid,biped,12,strong,Orichalcum Warden,Orikalkum B
 ancient_serpent,ancient,serpent,serpent,12,strong,Ancient Serpent,Kadim Yılan,50,6,0,0.32,24,0.3,1.5,1.2,0.9,#3a4a5a,#c8d84a,#minecraft:is_overworld,-64,60,4,1,1,hit_effect=minecraft:wither:100:1;hit_run=1,
 platinum_puppet,ancient,humanoid,biped,13,strong,Platinum Puppet,Platin Kuklası,48,7,3,0.24,24,0.8,1.1,0.7,2.15,#eceef6,#6a6e80,#minecraft:is_overworld,-64,320,3,1,1,,
 platinum_colossus,ancient,giant,golem,13,boss,Platinum Colossus,Platin Devasa,300,7,10,0.20,40,1.0,2.2,1.3,2.9,#eceef6,#c8a850,,-64,320,0,1,1,slam_radius=6;slam_cd=70;adds=platinum_puppet;add_count=2;phases=0.7|0.4|0.15,Kapı boss'u: spawn yumurtası / yapı (Faz 9)
+cinder_hound,ember,predator,quad,5,normal,Cinder Hound,Kor Tazısı,22,4,0,0.38,24,0,1.0,0.7,0.9,#3a1c14,#ff7a1a,#minecraft:is_nether,0,320,30,2,3,fire_immune=1;leap=0.4;ignite=3,
+lava_serpent,ember,serpent,serpent,6,normal,Lava Serpent,Lav Yılanı,24,4,0,0.30,20,0,1.1,0.9,0.7,#7a1e0c,#ffb020,#minecraft:is_nether,0,320,20,1,2,fire_immune=1;ignite=4;hit_run=1,
+ash_knight,ember,humanoid,biped,7,strong,Ash Knight,Kül Şövalyesi,44,6,6,0.26,24,0.4,1.05,0.65,2.05,#2b2b30,#ff5a1f,#minecraft:is_nether,0,320,15,1,2,fire_immune=1;ignite=4,
+infernal_ram,ember,charger,quad_heavy,8,strong,Infernal Ram,Cehennem Koçu,50,7,2,0.27,24,0.6,1.2,1.2,1.4,#4a1010,#ffcf40,#minecraft:is_nether,0,320,12,1,1,fire_immune=1;charge_cd=100;charge_speed=1.6,
+flame_acolyte,ember,caster,biped,8,normal,Flame Acolyte,Alev Rahibi,24,3,0,0.25,24,0,1.0,0.6,1.95,#5a1030,#ffa030,#minecraft:is_nether,0,320,14,1,1,fire_immune=1;cast=minecraft:weakness:100:0;range=16;cooldown=60,
+basalt_colossus,ember,giant,golem,9,elite,Basalt Colossus,Bazalt Devi,100,7,8,0.20,24,0.9,1.5,1.4,2.9,#3a3a40,#ff4a10,#minecraft:is_nether,0,320,5,1,1,fire_immune=1;slam_radius=5;slam_cd=100,
+fire_dragon,ember,drake,drake,11,boss,Fire Dragon,Ateş Ejderi,340,7,6,0.42,48,1.0,3.0,1.6,1.4,#a01c10,#ffb81e,,-64,320,0,1,1,flying=1;breath=fire;range=30;cooldown=60;adds=cinder_hound;add_count=3;phases=0.7|0.4|0.15;fire_immune=1,Nether Ejder Yuvası boss'u
+chorus_crawler,void,swarm,arachnid,9,weak,Chorus Crawler,Koro Sürüngeni,12,3,0,0.32,16,0,0.8,1.0,0.5,#6a4a7a,#e8c8ff,#minecraft:has_structure/end_city,0,320,30,3,4,alert=1,
+void_stalker,void,assassin,biped,10,normal,Void Stalker,Boşluk Avcısı,28,3,0,0.40,32,0,1.05,0.65,2.05,#14101e,#b050ff,#minecraft:has_structure/end_city,0,320,20,1,1,backstab=1.5;blink=1;blink_cd=100,
+star_wisp,void,caster,wisp,10,normal,Star Wisp,Yıldız Hortlağı,20,3,0,0.30,24,0,1.0,0.7,1.2,#d8d8ff,#8050e0,#minecraft:has_structure/end_city,0,320,15,1,1,flying=1;cast=minecraft:levitation:30:0;range=16;cooldown=90,
+void_ray,void,flyer,winged,11,normal,Void Ray,Boşluk Vatozu,24,4,0,0.45,32,0,1.2,0.9,0.8,#2a2050,#60e0d0,#minecraft:has_structure/end_city,0,320,15,1,2,flying=1;swoop=1,
+obsidian_sentinel,void,sentinel,golem,11,elite,Obsidian Sentinel,Obsidyen Nöbetçi,90,7,12,0.20,12,1.0,1.2,1.1,2.6,#181424,#9a40ff,#minecraft:has_structure/end_city,0,320,6,1,1,dormant=1;wake_range=6,
+void_wyrm,void,drake,drake,13,boss,Void Wyrm,Boşluk Ejderi,380,7,8,0.44,48,1.0,3.2,1.6,1.4,#1c1030,#c070ff,,-64,320,0,1,1,flying=1;breath=void;range=30;cooldown=55;adds=star_wisp;add_count=2;phases=0.75|0.5|0.25,End Boşluk Yuvası boss'u

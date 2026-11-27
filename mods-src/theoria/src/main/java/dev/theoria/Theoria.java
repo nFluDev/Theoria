@@ -51,6 +51,7 @@ public final class Theoria {
         CuriosModule.init(); // Faz 11: Curios Max menu, open request + redirect from Curios' own menu (/theoria test curios); slot sizes are datapack JSON
         RelicModule.init(); // Faz 12: ~25 relics (data → Curios trinkets), worn-relic effects, loot bound by modifiers (/theoria test relic [id])
         dev.theoria.quests.QuestModule.init(); // 2026-11-26: quest book (generator/quests.py → theoria/quests.json; /theoria test quests)
+        dev.theoria.compass.CompassModule.init(modBus); // 2026-11-27: Prospector's Compass (data/compass.csv; /theoria test compass)
         EssentialsModule.init(modBus); // Faz 13: /sethome /home /delhome /homes /back /tpa… (no 26.3 mod has them; /theoria test essentials)
         WorldsModule.init(); // Faz 9b: world-generation self-checks (/theoria test worlds); the worldgen itself is data
         if (Boolean.getBoolean("theoria.dev")) bootDevTests(modBus);

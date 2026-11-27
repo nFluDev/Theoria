@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#theoria:spawn/obsidian_sentinel",
+  "spawners": [
+    {
+      "type": "theoria:obsidian_sentinel",
+      "count": 1,
+      "weight": 11
+    }
+  ]
+}

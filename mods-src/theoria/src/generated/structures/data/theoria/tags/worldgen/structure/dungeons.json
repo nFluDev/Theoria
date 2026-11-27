@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "theoria:dungeon"
+    "theoria:dungeon",
+    "theoria:nether_fortress",
+    "theoria:end_sanctum"
   ]
 }

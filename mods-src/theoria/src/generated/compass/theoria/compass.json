@@ -1,0 +1,254 @@
+{
+  "update_ticks": 20,
+  "ores": [
+    {
+      "id": "coal",
+      "sample": "minecraft:coal",
+      "count": 8,
+      "range": 40,
+      "blocks": [
+        "minecraft:coal_ore",
+        "minecraft:deepslate_coal_ore"
+      ]
+    },
+    {
+      "id": "copper",
+      "sample": "minecraft:raw_copper",
+      "count": 8,
+      "range": 40,
+      "blocks": [
+        "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore"
+      ]
+    },
+    {
+      "id": "iron",
+      "sample": "minecraft:raw_iron",
+      "count": 8,
+      "range": 40,
+      "blocks": [
+        "minecraft:iron_ore",
+        "minecraft:deepslate_iron_ore"
+      ]
+    },
+    {
+      "id": "gold",
+      "sample": "minecraft:raw_gold",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "minecraft:gold_ore",
+        "minecraft:deepslate_gold_ore",
+        "minecraft:nether_gold_ore"
+      ]
+    },
+    {
+      "id": "redstone",
+      "sample": "minecraft:redstone",
+      "count": 16,
+      "range": 40,
+      "blocks": [
+        "minecraft:redstone_ore",
+        "minecraft:deepslate_redstone_ore"
+      ]
+    },
+    {
+      "id": "lapis",
+      "sample": "minecraft:lapis_lazuli",
+      "count": 16,
+      "range": 40,
+      "blocks": [
+        "minecraft:lapis_ore",
+        "minecraft:deepslate_lapis_ore"
+      ]
+    },
+    {
+      "id": "emerald",
+      "sample": "minecraft:emerald",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "minecraft:emerald_ore",
+        "minecraft:deepslate_emerald_ore"
+      ]
+    },
+    {
+      "id": "diamond",
+      "sample": "minecraft:diamond",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "minecraft:diamond_ore",
+        "minecraft:deepslate_diamond_ore"
+      ]
+    },
+    {
+      "id": "tin",
+      "sample": "theoria:raw_tin",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "theoria:tin_ore",
+        "theoria:deepslate_tin_ore"
+      ]
+    },
+    {
+      "id": "lead",
+      "sample": "theoria:raw_lead",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "theoria:lead_ore",
+        "theoria:deepslate_lead_ore"
+      ]
+    },
+    {
+      "id": "zinc",
+      "sample": "theoria:raw_zinc",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "theoria:zinc_ore",
+        "theoria:deepslate_zinc_ore"
+      ]
+    },
+    {
+      "id": "silver",
+      "sample": "theoria:raw_silver",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "theoria:silver_ore",
+        "theoria:deepslate_silver_ore"
+      ]
+    },
+    {
+      "id": "nickel",
+      "sample": "theoria:raw_nickel",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "theoria:nickel_ore",
+        "theoria:deepslate_nickel_ore"
+      ]
+    },
+    {
+      "id": "chromium",
+      "sample": "theoria:raw_chromium",
+      "count": 8,
+      "range": 48,
+      "blocks": [
+        "theoria:chromium_ore",
+        "theoria:deepslate_chromium_ore"
+      ]
+    },
+    {
+      "id": "tungsten",
+      "sample": "theoria:raw_tungsten",
+      "count": 6,
+      "range": 48,
+      "blocks": [
+        "theoria:tungsten_ore",
+        "theoria:deepslate_tungsten_ore"
+      ]
+    },
+    {
+      "id": "cobalt",
+      "sample": "theoria:raw_cobalt",
+      "count": 6,
+      "range": 48,
+      "blocks": [
+        "theoria:deepslate_cobalt_ore"
+      ]
+    },
+    {
+      "id": "vanadium",
+      "sample": "theoria:raw_vanadium",
+      "count": 6,
+      "range": 48,
+      "blocks": [
+        "theoria:deepslate_vanadium_ore"
+      ]
+    },
+    {
+      "id": "titanium",
+      "sample": "theoria:raw_titanium",
+      "count": 6,
+      "range": 48,
+      "blocks": [
+        "theoria:titanium_ore",
+        "theoria:nether_titanium_ore"
+      ]
+    },
+    {
+      "id": "adamantite",
+      "sample": "theoria:raw_adamantite",
+      "count": 6,
+      "range": 48,
+      "blocks": [
+        "theoria:deepslate_adamantite_ore",
+        "theoria:nether_adamantite_ore"
+      ]
+    },
+    {
+      "id": "lonsdaleit",
+      "sample": "theoria:lonsdaleit",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "theoria:lonsdaleit_ore",
+        "theoria:nether_lonsdaleit_ore"
+      ]
+    },
+    {
+      "id": "iridium",
+      "sample": "theoria:raw_iridium",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "theoria:iridium_ore",
+        "theoria:nether_iridium_ore"
+      ]
+    },
+    {
+      "id": "mithril",
+      "sample": "theoria:raw_mithril",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "theoria:deepslate_mithril_ore",
+        "theoria:nether_mithril_ore"
+      ]
+    },
+    {
+      "id": "osmium",
+      "sample": "theoria:raw_osmium",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "theoria:deepslate_osmium_ore",
+        "theoria:end_osmium_ore"
+      ]
+    },
+    {
+      "id": "orichalcum",
+      "sample": "theoria:raw_orichalcum",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "theoria:orichalcum_ore",
+        "theoria:end_orichalcum_ore"
+      ]
+    },
+    {
+      "id": "platinum",
+      "sample": "theoria:raw_platinum",
+      "count": 4,
+      "range": 56,
+      "blocks": [
+        "theoria:deepslate_platinum_ore",
+        "theoria:end_platinum_ore"
+      ]
+    }
+  ]
+}

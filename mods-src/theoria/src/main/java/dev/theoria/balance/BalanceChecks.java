@@ -24,8 +24,8 @@ public final class BalanceChecks {
         Checks.register("balance", "data", source -> {
             Checks.require(TierRegistry.loaded(), "balance data not loaded");
             CombatParams c = TierRegistry.combat();
-            return String.format(Locale.ROOT, "%d tiers, armor k1=%s k2=%s cap=%s, toughness half=%s, ench scale=%s",
-                    TierRegistry.tierCount(), c.armorK1(), c.armorK2(), c.armorCap(), c.toughnessHalf(), c.enchScale());
+            return String.format(Locale.ROOT, "%d tiers, vanilla armor up to %s points (/%s) then inverse, cap=%s, tiered hit cap=%s, ench scale=%s",
+                    TierRegistry.tierCount(), c.armorVanillaPoints(), c.armorPointValue(), c.armorCap(), c.tieredHitCap(), c.enchScale());
         });
         Checks.register("balance", "attribute_caps", source -> {
             TechnicalCaps.Caps caps = TechnicalCaps.caps();

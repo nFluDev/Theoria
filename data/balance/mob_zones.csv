@@ -7,6 +7,6 @@ height_step,40,her N blok yükseklik +1
 nether,4,Nether taban kademesi
 end,8,End taban kademesi
 cap,13,kademe tavanı
-band,1,yeni tür spawn bandı: tür kademesi ± band
+band,2,yeni tür spawn bandı: tür kademesi ≤ bölge kademesi + band
 vanilla_scaling,0,vanilla mob'lar bölgeyle güçlenir mi (0 = asla; kullanıcı kararı 2026-11-26)
 freeze_time,1,"1 = mob doğarken vanilla yerel zorluğu zamanla artmaz (dünyanın ilk anı: Normal 1,5, özel çarpan 0)"

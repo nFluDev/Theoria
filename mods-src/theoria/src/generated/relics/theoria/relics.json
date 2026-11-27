@@ -22,11 +22,35 @@
           "weight": 8
         },
         {
+          "source": "nether_dungeon",
+          "weight": 8
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 8
+        },
+        {
           "source": "ruin",
           "weight": 5
         },
         {
+          "source": "nether_ruin",
+          "weight": 5
+        },
+        {
+          "source": "end_ruin",
+          "weight": 5
+        },
+        {
           "source": "keep",
+          "weight": 3
+        },
+        {
+          "source": "nether_keep",
+          "weight": 3
+        },
+        {
+          "source": "end_keep",
           "weight": 3
         }
       ]
@@ -47,11 +71,35 @@
           "weight": 6
         },
         {
+          "source": "nether_dungeon",
+          "weight": 6
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 6
+        },
+        {
           "source": "ruin",
           "weight": 4
         },
         {
+          "source": "nether_ruin",
+          "weight": 4
+        },
+        {
+          "source": "end_ruin",
+          "weight": 4
+        },
+        {
           "source": "keep",
+          "weight": 3
+        },
+        {
+          "source": "nether_keep",
+          "weight": 3
+        },
+        {
+          "source": "end_keep",
           "weight": 3
         }
       ]
@@ -72,11 +120,31 @@
           "weight": 6
         },
         {
+          "source": "nether_dungeon",
+          "weight": 6
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 6
+        },
+        {
           "source": "keep",
           "weight": 4
         },
         {
+          "source": "nether_keep",
+          "weight": 4
+        },
+        {
+          "source": "end_keep",
+          "weight": 4
+        },
+        {
           "source": "storm_drake",
+          "weight": 4
+        },
+        {
+          "source": "fire_dragon",
           "weight": 4
         }
       ]
@@ -97,7 +165,23 @@
           "weight": 6
         },
         {
+          "source": "nether_dungeon",
+          "weight": 6
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 6
+        },
+        {
           "source": "ruin",
+          "weight": 4
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 4
+        },
+        {
+          "source": "end_ruin",
           "weight": 4
         },
         {
@@ -122,7 +206,23 @@
           "weight": 6
         },
         {
+          "source": "nether_ruin",
+          "weight": 6
+        },
+        {
+          "source": "end_ruin",
+          "weight": 6
+        },
+        {
           "source": "dungeon",
+          "weight": 5
+        },
+        {
+          "source": "nether_dungeon",
+          "weight": 5
+        },
+        {
+          "source": "end_dungeon",
           "weight": 5
         },
         {
@@ -156,11 +256,31 @@
           "weight": 5
         },
         {
+          "source": "nether_keep",
+          "weight": 5
+        },
+        {
+          "source": "end_keep",
+          "weight": 5
+        },
+        {
           "source": "dungeon",
           "weight": 2
         },
         {
+          "source": "nether_dungeon",
+          "weight": 2
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 2
+        },
+        {
           "source": "storm_drake",
+          "weight": 4
+        },
+        {
+          "source": "fire_dragon",
           "weight": 4
         }
       ]
@@ -186,11 +306,31 @@
           "weight": 5
         },
         {
+          "source": "nether_keep",
+          "weight": 5
+        },
+        {
+          "source": "end_keep",
+          "weight": 5
+        },
+        {
           "source": "dungeon",
           "weight": 2
         },
         {
+          "source": "nether_dungeon",
+          "weight": 2
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 2
+        },
+        {
           "source": "platinum_colossus",
+          "weight": 4
+        },
+        {
+          "source": "void_wyrm",
           "weight": 4
         }
       ]
@@ -216,11 +356,31 @@
           "weight": 4
         },
         {
+          "source": "nether_keep",
+          "weight": 4
+        },
+        {
+          "source": "end_keep",
+          "weight": 4
+        },
+        {
           "source": "dungeon",
           "weight": 2
         },
         {
+          "source": "nether_dungeon",
+          "weight": 2
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 2
+        },
+        {
           "source": "storm_drake",
+          "weight": 3
+        },
+        {
+          "source": "fire_dragon",
           "weight": 3
         }
       ]
@@ -241,7 +401,19 @@
           "weight": 8
         },
         {
+          "source": "fire_dragon",
+          "weight": 8
+        },
+        {
           "source": "keep",
+          "weight": 2
+        },
+        {
+          "source": "nether_keep",
+          "weight": 2
+        },
+        {
+          "source": "end_keep",
           "weight": 2
         }
       ]
@@ -267,7 +439,19 @@
           "weight": 6
         },
         {
+          "source": "void_wyrm",
+          "weight": 6
+        },
+        {
           "source": "keep",
+          "weight": 2
+        },
+        {
+          "source": "nether_keep",
+          "weight": 2
+        },
+        {
+          "source": "end_keep",
           "weight": 2
         }
       ]
@@ -293,7 +477,23 @@
           "weight": 6
         },
         {
+          "source": "nether_dungeon",
+          "weight": 6
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 6
+        },
+        {
           "source": "ruin",
+          "weight": 3
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 3
+        },
+        {
+          "source": "end_ruin",
           "weight": 3
         },
         {
@@ -318,11 +518,31 @@
           "weight": 5
         },
         {
+          "source": "nether_keep",
+          "weight": 5
+        },
+        {
+          "source": "end_keep",
+          "weight": 5
+        },
+        {
           "source": "dungeon",
           "weight": 3
         },
         {
+          "source": "nether_dungeon",
+          "weight": 3
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 3
+        },
+        {
           "source": "platinum_colossus",
+          "weight": 3
+        },
+        {
+          "source": "void_wyrm",
           "weight": 3
         }
       ]
@@ -348,7 +568,23 @@
           "weight": 6
         },
         {
+          "source": "nether_dungeon",
+          "weight": 6
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 6
+        },
+        {
           "source": "ruin",
+          "weight": 3
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 3
+        },
+        {
+          "source": "end_ruin",
           "weight": 3
         }
       ]
@@ -369,7 +605,23 @@
           "weight": 4
         },
         {
+          "source": "nether_keep",
+          "weight": 4
+        },
+        {
+          "source": "end_keep",
+          "weight": 4
+        },
+        {
           "source": "dungeon",
+          "weight": 4
+        },
+        {
+          "source": "nether_dungeon",
+          "weight": 4
+        },
+        {
+          "source": "end_dungeon",
           "weight": 4
         },
         {
@@ -394,7 +646,23 @@
           "weight": 5
         },
         {
+          "source": "nether_ruin",
+          "weight": 5
+        },
+        {
+          "source": "end_ruin",
+          "weight": 5
+        },
+        {
           "source": "dungeon",
+          "weight": 4
+        },
+        {
+          "source": "nether_dungeon",
+          "weight": 4
+        },
+        {
+          "source": "end_dungeon",
           "weight": 4
         }
       ]
@@ -420,7 +688,23 @@
           "weight": 6
         },
         {
+          "source": "nether_ruin",
+          "weight": 6
+        },
+        {
+          "source": "end_ruin",
+          "weight": 6
+        },
+        {
           "source": "dungeon",
+          "weight": 4
+        },
+        {
+          "source": "nether_dungeon",
+          "weight": 4
+        },
+        {
+          "source": "end_dungeon",
           "weight": 4
         },
         {
@@ -454,7 +738,23 @@
           "weight": 4
         },
         {
+          "source": "nether_dungeon",
+          "weight": 4
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 4
+        },
+        {
           "source": "ruin",
+          "weight": 4
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 4
+        },
+        {
+          "source": "end_ruin",
           "weight": 4
         }
       ]
@@ -476,11 +776,31 @@
           "weight": 4
         },
         {
+          "source": "nether_keep",
+          "weight": 4
+        },
+        {
+          "source": "end_keep",
+          "weight": 4
+        },
+        {
           "source": "storm_drake",
           "weight": 5
         },
         {
+          "source": "fire_dragon",
+          "weight": 5
+        },
+        {
           "source": "dungeon",
+          "weight": 2
+        },
+        {
+          "source": "nether_dungeon",
+          "weight": 2
+        },
+        {
+          "source": "end_dungeon",
           "weight": 2
         }
       ]
@@ -506,7 +826,19 @@
           "weight": 6
         },
         {
+          "source": "fire_dragon",
+          "weight": 6
+        },
+        {
           "source": "keep",
+          "weight": 3
+        },
+        {
+          "source": "nether_keep",
+          "weight": 3
+        },
+        {
+          "source": "end_keep",
           "weight": 3
         }
       ]
@@ -532,7 +864,23 @@
           "weight": 5
         },
         {
+          "source": "nether_dungeon",
+          "weight": 5
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 5
+        },
+        {
           "source": "ruin",
+          "weight": 4
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 4
+        },
+        {
+          "source": "end_ruin",
           "weight": 4
         }
       ]
@@ -554,11 +902,31 @@
           "weight": 4
         },
         {
+          "source": "nether_keep",
+          "weight": 4
+        },
+        {
+          "source": "end_keep",
+          "weight": 4
+        },
+        {
           "source": "dungeon",
           "weight": 3
         },
         {
+          "source": "nether_dungeon",
+          "weight": 3
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 3
+        },
+        {
           "source": "platinum_colossus",
+          "weight": 3
+        },
+        {
+          "source": "void_wyrm",
           "weight": 3
         }
       ]
@@ -579,7 +947,19 @@
           "weight": 6
         },
         {
+          "source": "fire_dragon",
+          "weight": 6
+        },
+        {
           "source": "keep",
+          "weight": 4
+        },
+        {
+          "source": "nether_keep",
+          "weight": 4
+        },
+        {
+          "source": "end_keep",
           "weight": 4
         }
       ]
@@ -605,7 +985,23 @@
           "weight": 5
         },
         {
+          "source": "nether_dungeon",
+          "weight": 5
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 5
+        },
+        {
           "source": "ruin",
+          "weight": 3
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 3
+        },
+        {
+          "source": "end_ruin",
           "weight": 3
         },
         {
@@ -635,7 +1031,23 @@
           "weight": 5
         },
         {
+          "source": "nether_dungeon",
+          "weight": 5
+        },
+        {
+          "source": "end_dungeon",
+          "weight": 5
+        },
+        {
           "source": "ruin",
+          "weight": 4
+        },
+        {
+          "source": "nether_ruin",
+          "weight": 4
+        },
+        {
+          "source": "end_ruin",
           "weight": 4
         },
         {
@@ -660,7 +1072,19 @@
           "weight": 6
         },
         {
+          "source": "void_wyrm",
+          "weight": 6
+        },
+        {
           "source": "keep",
+          "weight": 1
+        },
+        {
+          "source": "nether_keep",
+          "weight": 1
+        },
+        {
+          "source": "end_keep",
           "weight": 1
         }
       ]
@@ -707,6 +1131,54 @@
       "id": "platinum_colossus",
       "type": "boss",
       "target": "theoria:entities/platinum_colossus",
+      "chance": 1.0
+    },
+    {
+      "id": "nether_ruin",
+      "type": "chest",
+      "target": "theoria:chests/nether_ruin",
+      "chance": 0.15
+    },
+    {
+      "id": "nether_dungeon",
+      "type": "chest",
+      "target": "theoria:chests/nether_dungeon",
+      "chance": 0.35
+    },
+    {
+      "id": "nether_keep",
+      "type": "chest",
+      "target": "theoria:chests/nether_keep",
+      "chance": 0.8
+    },
+    {
+      "id": "end_ruin",
+      "type": "chest",
+      "target": "theoria:chests/end_ruin",
+      "chance": 0.18
+    },
+    {
+      "id": "end_dungeon",
+      "type": "chest",
+      "target": "theoria:chests/end_dungeon",
+      "chance": 0.4
+    },
+    {
+      "id": "end_keep",
+      "type": "chest",
+      "target": "theoria:chests/end_keep",
+      "chance": 0.85
+    },
+    {
+      "id": "fire_dragon",
+      "type": "boss",
+      "target": "theoria:entities/fire_dragon",
+      "chance": 1.0
+    },
+    {
+      "id": "void_wyrm",
+      "type": "boss",
+      "target": "theoria:entities/void_wyrm",
       "chance": 1.0
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#theoria:spawn/flame_acolyte",
+  "spawners": [
+    {
+      "type": "theoria:flame_acolyte",
+      "count": 1,
+      "weight": 25
+    }
+  ]
+}

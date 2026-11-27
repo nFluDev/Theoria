@@ -35,6 +35,42 @@
       "separation": 32,
       "salt": 91400105,
       "spread": "linear"
+    },
+    "nether_ruins": {
+      "spacing": 20,
+      "separation": 8,
+      "salt": 91400106,
+      "spread": "linear"
+    },
+    "nether_dungeons": {
+      "spacing": 30,
+      "separation": 12,
+      "salt": 91400107,
+      "spread": "linear"
+    },
+    "nether_keeps": {
+      "spacing": 48,
+      "separation": 20,
+      "salt": 91400108,
+      "spread": "linear"
+    },
+    "end_ruins": {
+      "spacing": 22,
+      "separation": 9,
+      "salt": 91400109,
+      "spread": "linear"
+    },
+    "end_dungeons": {
+      "spacing": 32,
+      "separation": 13,
+      "salt": 91400110,
+      "spread": "linear"
+    },
+    "end_keeps": {
+      "spacing": 48,
+      "separation": 20,
+      "salt": 91400111,
+      "spread": "linear"
     }
   },
   "bands": {

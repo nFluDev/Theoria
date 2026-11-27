@@ -57,7 +57,7 @@ public final class MobChecks {
             Set<Archetype> archetypes = all.stream().map(Species::archetype).collect(Collectors.toSet());
             Checks.require(archetypes.size() == Archetype.values().length, "archetypes used: " + archetypes.size() + "/12");
             Set<String> families = all.stream().map(Species::family).collect(Collectors.toSet());
-            Checks.require(families.size() == 8, "families used: " + families.size() + "/8");
+            Checks.require(families.size() == 9, "families used: " + families.size() + "/9");
             return all.size() + " species (" + bosses + " bosses), " + archetypes.size() + " archetypes, " + families.size() + " families, tiers "
                     + all.stream().mapToInt(Species::tier).min().getAsInt() + "–" + all.stream().mapToInt(Species::tier).max().getAsInt();
         });
@@ -155,6 +155,8 @@ public final class MobChecks {
             int refArmor = (int) Math.floor(t.armor().total() * (1 + t.ref().bonus()));
             double lost = BalanceProbe.measure(level, victim, new BalanceProbe.Case("mob:" + sp.id(), sp.tier(), sp.dmg(), refArmor, t.toughness(), t.ref().epf(), 0, caster, 0, 0, 0, ""));
             // measure() uses a 1000-health victim; the ref health is what the player has
+            // the one-shot cap applies to players (the probe victim is not one), so apply it here as the pipeline would for a tiered mob
+            if (sp.tier() > 0) lost = Math.min(lost, t.ref().health() * TierRegistry.combat().tieredHitCap());
             double hitsToDie = t.ref().health() / lost;
             double expectKill = Double.parseDouble(row.get("htk")), expectDie = Double.parseDouble(row.get("htd"));
             worst = Math.max(worst, Math.max(Math.abs(hitsToKill - expectKill) / expectKill, Math.abs(hitsToDie - expectDie) / expectDie));

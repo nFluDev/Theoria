@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#theoria:spawn/infernal_ram",
+  "spawners": [
+    {
+      "type": "theoria:infernal_ram",
+      "count": 1,
+      "weight": 22
+    }
+  ]
+}

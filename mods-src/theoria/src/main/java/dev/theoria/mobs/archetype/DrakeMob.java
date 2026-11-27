@@ -1,5 +1,10 @@
 package dev.theoria.mobs.archetype;
 
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import java.util.List;
 import dev.theoria.mobs.Species;
 import dev.theoria.mobs.TheoriaMob;
 import net.minecraft.world.entity.EntityType;
@@ -17,8 +22,8 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Ejder: circles its target 9 blocks up; every {@code cooldown} ticks it breathes ({@code breath=lightning}: a visual-only bolt and a 3-block AoE at the
- * target), and every third breath it dives. Phases, enrage and adds come from the boss base.
+ * Ejder: circles its target 9 blocks up; every {@code cooldown} ticks it breathes (a 3-block AoE at the target: {@code breath=lightning} with a visual-only bolt,
+ * {@code fire} sets the victims alight, {@code void} withers them), and every third breath it dives. Phases, enrage and adds come from the boss base.
  */
 public class DrakeMob extends TheoriaMob {
     public DrakeMob(EntityType<? extends TheoriaMob> type, Level level) {
@@ -89,14 +94,30 @@ public class DrakeMob extends TheoriaMob {
             setTelegraphing(false);
             if (!(level() instanceof ServerLevel level)) return;
             Vec3 at = target.position().distanceToSqr(aim) < 36.0 ? target.position() : aim;
-            LightningBolt bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-            if (bolt != null) {
-                bolt.snapTo(at.x, at.y, at.z);
-                bolt.setVisualOnly(true);
-                level.addFreshEntity(bolt);
+            String breath = species().text("breath");
+            if (breath.equals("fire")) {
+                areaDamage(level, at, 3.5, 1.0, 0.4);
+                for (Player victim : victimsAt(level, at)) victim.igniteForSeconds(4.0F);
+                level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.8, at.z, 80, 1.6, 0.8, 1.6, 0.08);
+                level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.5, at.z, 12, 1.2, 0.3, 1.2, 0.0);
+            } else if (breath.equals("void")) {
+                areaDamage(level, at, 3.5, 1.0, 0.4);
+                for (Player victim : victimsAt(level, at)) victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), DrakeMob.this);
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y + 1.0, at.z, 90, 1.6, 1.0, 1.6, 0.1);
+            } else {
+                LightningBolt bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+                if (bolt != null) {
+                    bolt.snapTo(at.x, at.y, at.z);
+                    bolt.setVisualOnly(true);
+                    level.addFreshEntity(bolt);
+                }
+                areaDamage(level, at, 3.0, 1.0, 0.8);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z, 30, 1.2, 1.0, 1.2, 0.3);
             }
-            areaDamage(level, at, 3.0, 1.0, 0.8);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 1.0, at.z, 30, 1.2, 1.0, 1.2, 0.3);
+        }
+
+        private List<Player> victimsAt(ServerLevel level, Vec3 at) {
+            return level.getEntitiesOfClass(Player.class, new AABB(at, at).inflate(3.5, 2.0, 3.5), p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.position().distanceToSqr(at) <= 12.25);
         }
 
         @Override

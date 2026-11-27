@@ -5,19 +5,18 @@ public final class BalanceMath {
     private BalanceMath() {}
 
     /**
-     * Share of a hit that armor removes, before the weapon's {@code armor_effectiveness} step (docs/06 §6):
-     * {@code min(cap, A / (A + k1 + k2·H·tau))}, {@code tau = half / (half + T)}.
+     * Share of a hit that armor removes, before the weapon's {@code armor_effectiveness} step (docs/06 §6): vanilla's own formula, carried on past vanilla's cap.
+     * Effective points = {@code max(A / 5, A - H / (2 + T / 4))}; up to vanilla's 20 the share is {@code points / 25} exactly as in vanilla (80 % at 20), beyond it
+     * the damage that gets through shrinks in inverse proportion to the points (40 points let through half of what 20 do).
      *
      * @param armor     {@code LivingEntity#getArmorValue()} (already rounded down)
      * @param toughness the {@code armor_toughness} attribute
      * @param hit       H = damage before armor (ADR-003: after shield/helmet/freeze, only the part above i-frame damage)
-     * @param vanillaAttacker the hit comes from something that is neither a player nor a tiered mob (vanilla monsters, creepers, arrows, lava): gentler k1/k2, so
-     *                        armor protects at least as much as in vanilla — vanilla mobs never grow stronger in this pack (docs/06 §6)
      */
-    public static double armorFraction(CombatParams c, int armor, double toughness, double hit, boolean vanillaAttacker) {
+    public static double armorFraction(CombatParams c, int armor, double toughness, double hit) {
         if (armor <= 0 || hit <= 0) return 0.0;
-        double tau = c.toughnessHalf() / (c.toughnessHalf() + Math.max(0.0, toughness));
-        double k1 = vanillaAttacker ? c.armorK1Vanilla() : c.armorK1(), k2 = vanillaAttacker ? c.armorK2Vanilla() : c.armorK2();
-        return Math.min(c.armorCap(), armor / (armor + k1 + k2 * hit * tau));
+        double points = Math.max(armor * 0.2, armor - hit / (2.0 + Math.max(0.0, toughness) / 4.0));
+        double cap = c.armorVanillaPoints(), fraction = points <= cap ? points / c.armorPointValue() : 1.0 - (1.0 - cap / c.armorPointValue()) * cap / points;
+        return Math.min(c.armorCap(), fraction);
     }
 }

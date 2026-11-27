@@ -78,7 +78,7 @@
           "attribute": "minecraft:armor",
           "op": "add_value",
           "cap": 100.0,
-          "half": 650.0
+          "half": 900.0
         },
         {
           "id": "armor_toughness",
@@ -403,32 +403,32 @@
       [
         "endurance.armor",
         1,
-        0.153609831
+        0.110987791
       ],
       [
         "endurance.armor",
         4,
-        0.611620795
+        0.442477876
       ],
       [
         "endurance.armor",
         40,
-        5.797101449
+        4.255319149
       ],
       [
         "endurance.armor",
         400,
-        38.095238095
+        30.769230769
       ],
       [
         "endurance.armor",
         4000,
-        86.021505376
+        81.632653061
       ],
       [
         "endurance.armor",
         39992,
-        98.400669258
+        97.799080505
       ],
       [
         "endurance.armor_toughness",

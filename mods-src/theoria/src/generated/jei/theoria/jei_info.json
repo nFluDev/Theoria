@@ -1360,6 +1360,12 @@
         "theoria:oblivion_orb"
       ],
       "key": "jei.theoria.info.oblivion_orb"
+    },
+    {
+      "items": [
+        "theoria:ore_compass"
+      ],
+      "key": "jei.theoria.info.ore_compass"
     }
   ]
 }

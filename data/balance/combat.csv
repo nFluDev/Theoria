@@ -1,11 +1,9 @@
 key,value,note
-armor_k1,30,"oran = min(cap, A / (A + k1 + k2*H*tau))"
-armor_k2,8,H = zirh oncesi hasar (ADR-003 tanimi)
-armor_cap,0.9,zirh azaltma tavani
-armor_k1_vanilla,4,"k1: vanilla (kademesiz, oyuncu olmayan) saldirgana karsi"
-armor_k2_vanilla,2.5,"k2: vanilla (kademesiz, oyuncu olmayan) saldirgana karsi"
-toughness_half,8,tau = half / (half + armor_toughness)
-ench_scale,0.5,Reduction.ENCHANTMENTS: vanilla azaltma * bu carpan (EPF basi %2; en cok %40)
+armor_vanilla_points,20,"etkin = max(A/5, A - H/(2+T/4)); bu puana kadar azaltma = etkin/point_value (vanilla)"
+armor_point_value,25,vanilla'nin 25'i
+armor_cap,0.99,zirh azaltma tavani; puan ustunde alinan hasar = (1-points/value) * points/etkin
+tiered_hit_cap,0.4,kademeli mob'un tek vurusu azami canin en cok bu kadari
+ench_scale,1.0,Reduction.ENCHANTMENTS: vanilla azaltma * bu carpan (EPF basi %2; en cok %40)
 attr_max_armor,1000000,teknik tavan (denge degeri degil)
 attr_max_armor_toughness,1000,teknik tavan
 attr_max_health,1000000,teknik tavan

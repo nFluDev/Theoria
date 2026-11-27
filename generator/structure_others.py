@@ -11,7 +11,7 @@ def ruin(variant, name):
     p, G, rng = PAL["ruin"][variant], 2, rng_for(name)
     t = Template(22, G + 9, 22, name)
     clear(t, 0, 0, 21, 21, G, G + 8)
-    ground(t, p, 0, 0, 21, 21, G, "grass_block" if variant == "moss" else "sand")
+    ground(t, p, 0, 0, 21, 21, G, p.get("surface", "grass_block" if variant == "moss" else "sand"))
     t.fill(2, G - 1, 2, 19, G - 1, 19, B(p["floor"]))
     for x in range(2, 20):                                      # bozuk duvar halkası (yükseklik rastgele)
         for z in range(2, 20):
@@ -23,13 +23,19 @@ def ruin(variant, name):
         for y in range(rng.choice((2, 3, 5))):
             t.put(x, G + y, z, B(p["pillar"] if y % 2 else p["frame"]))
     t.fill(9, G, 9, 12, G, 12, B(p["pillar"]))                   # sunak
-    t.put(10, G + 1, 10, B("chiseled_stone_bricks") if variant == "moss" else B("chiseled_sandstone"))
-    chest(t, 11, G + 1, 10, "south", LOOT["ruin"])
-    chest(t, 17, G, 17, "west", LOOT["ruin"])
+    t.put(10, G + 1, 10, B(p.get("altar", "chiseled_stone_bricks" if variant == "moss" else "chiseled_sandstone")))
+    loot = p.get("loot", LOOT["ruin"])
+    chest(t, 11, G + 1, 10, "south", loot)
+    chest(t, 17, G, 17, "west", loot)
     for _ in range(14):
         x, z = rng.randrange(3, 19), rng.randrange(3, 19)
         if t.get(x, G, z) == AIR:
-            t.put(x, G, z, B("cobweb") if variant == "moss" else B("dead_bush"))
+            if "debris" not in p:
+                t.put(x, G, z, B("cobweb") if variant == "moss" else B("dead_bush"))
+            elif p["debris"] == "end_rod":
+                t.put(x, G, z, B("end_rod", facing="up"))
+            else:
+                t.put(x, G, z, B("soul_lantern", hanging=False, waterlogged=False))
     if variant == "moss":
         tree(t, 1, 1, G, 5)
     return t
@@ -45,7 +51,8 @@ def dungeon(variant, name):
     p, rng = PAL["dungeon"][variant], rng_for(name)
     t = Template(38, 15, 38, name)
     t.fill(0, 0, 0, 37, 14, 37, B(p["wall"]))                                           # dolu kabuk
-    mobs = ("theoria:cave_crawler", "theoria:rock_worm", "theoria:cobalt_spider")
+    mobs = p.get("mobs", ("theoria:cave_crawler", "theoria:rock_worm", "theoria:cobalt_spider"))
+    loot, elite, core = p.get("loot", LOOT["dungeon"]), p.get("elite", "theoria:stone_guardian"), p.get("core", "theoria:rock_worm")
     starts = (2, 14, 26)
     for fi, fy in enumerate((1, 8)):
         top = fy + 4
@@ -65,15 +72,15 @@ def dungeon(variant, name):
         for i, (rx, rz) in enumerate(((2, 2), (26, 2), (2, 26), (26, 26))):
             cx, cz = rx + 5, rz + 5
             t.put(cx, fy, cz, B("spawner"), spawner_nbt(mobs[(i + fi) % 3]))
-            chest(t, rx + 8, fy, rz + 8, "north", LOOT["dungeon"])
+            chest(t, rx + 8, fy, rz + 8, "north", loot)
         for i, (rx, rz) in enumerate(((14, 2), (2, 14), (26, 14), (14, 26))):
             if rng.random() < 0.6:
-                chest(t, rx + 8, fy, rz + 1, "south", LOOT["dungeon"])
+                chest(t, rx + 8, fy, rz + 1, "south", loot)
     # merkez alt oda: elit nöbetçi (boss odası), iki sandık
-    t.put(19, 1, 19, B("spawner"), spawner_nbt("theoria:rock_worm", count=2))
-    t.entity(16, 1, 16, {"id": "theoria:stone_guardian", "PersistenceRequired": True})
-    chest(t, 15, 1, 20, "east", LOOT["dungeon"])
-    chest(t, 22, 1, 20, "west", LOOT["dungeon"])
+    t.put(19, 1, 19, B("spawner"), spawner_nbt(core, count=2))
+    t.entity(16, 1, 16, {"id": elite, "PersistenceRequired": True})
+    chest(t, 15, 1, 20, "east", loot)
+    chest(t, 22, 1, 20, "west", loot)
     # alt-üst kat bağlantısı: iki köşe merdiven boşluğu (merdiven + boşluk)
     for (sx, sz) in ((3, 3), (34, 34)):
         t.air(sx, 6, sz, sx + 1, 8, sz + 1)
@@ -91,7 +98,7 @@ def keep(variant, name):
     p, G, rng = PAL["keep"][variant], 4, rng_for(name)
     t = Template(48, G + 20, 48, name)
     clear(t, 0, 0, 47, 47, G, G + 19)
-    ground(t, p, 0, 0, 47, 47, G, "grass_block")
+    ground(t, p, 0, 0, 47, 47, G, p.get("surface", "grass_block"))
     for y in range(G, G + 7):
         t.walls(2, y, 2, 45, y, 45, B(p["wall"]))
     for x in range(2, 46):
@@ -124,11 +131,11 @@ def keep(variant, name):
     t.air(23, G, 11, 24, G + 1, 12)
     t.fill(19, G - 1, 6, 28, G - 1, 10, B(p["floor"]))
     for x in (20, 22, 25, 27):
-        chest(t, x, G, 7, "south", LOOT["keep"])
+        chest(t, x, G, 7, "south", p.get("loot", LOOT["keep"]))
     hang_lantern(t, 23, G + 3, 8)
     for _ in range(18):
         x, z = rng.randrange(4, 44), rng.randrange(4, 44)
-        if t.get(x, G, z) == AIR and t.get(x, G - 1, z) == B("grass_block"):
+        if "surface" not in p and t.get(x, G, z) == AIR and t.get(x, G - 1, z) == B("grass_block"):
             t.put(x, G, z, B("short_grass"))
     return t
 

@@ -33,7 +33,7 @@ GENS = ROOT / "mods-src/theoria/src/generated/structures"
 GENR = ROOT / "mods-src/theoria/src/generated/resources"
 GENM = ROOT / "mods-src/theoria/src/generated/mobs"
 GENC = ROOT / "mods-src/theoria/src/generated/catalysts"
-SLACK = 3                       # biyom bandı ↔ tür kademesi toleransı (MobZones konum kapısı zaten ±1; bant ekolojik hedef)
+SLACK = 3                       # biyom bandı ↔ tür kademesi toleransı (MobZones konum kapısı tür ≤ bölge + 2; bant ekolojik hedef)
 NATURAL = ("monster", "creature", "ambient", "axolotls", "underground_water_creature", "water_creature", "water_ambient", "misc")
 SPECIAL_BLOCKS = {"water", "lava", "air", "cave_air", "void_air", "bubble_column", "moving_piston", "piston_head"}
 MIN_LIGHT = 4
@@ -390,8 +390,8 @@ def check_structures(r, biomes, rows, world, ores):
                     r.err(f"{key}: doğuş hücresi {cell} blok ışığı {level} < {MIN_LIGHT} ({total} hücre) — mob doğabilir")
                 tiny = max(tiny, total)
             if row["kind"] == "dungeon":
-                if spawners < 4 or not any(e[3]["id"] == "theoria:stone_guardian" for e in t.entities):
-                    r.err(f"{key}: Zindan'da ≥ 4 spawner ve elit (stone_guardian) bekleniyor")
+                if spawners < 4 or not any(species.get(e[3]["id"].partition("theoria:")[2], {}).get("cls") == "elite" for e in t.entities):
+                    r.err(f"{key}: Zindan'da ≥ 4 spawner ve bir elit varlık bekleniyor")
             if row["kind"] == "keep":
                 boss = [e[3]["id"].partition("theoria:")[2] for e in t.entities]
                 if len(boss) != 1 or species.get(boss[0], {}).get("cls") != "boss":

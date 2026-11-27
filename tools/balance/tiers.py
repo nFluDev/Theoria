@@ -31,38 +31,41 @@ TIER_DIR = RES / "data/theoria/balance/tier"
 CAPS_JSON = RES / "theoria/technical_caps.json"
 
 # ─── GEAR: 28 gear ADIMI (Faz 13, 2026-11-21 — kullanıcı: "ara madenler, kısa aralıklarla artan zırh/silah"; ADR-008 yolu B "yarım kademe") ─────────────────────
-# step, id, TR ad, göğüslük zırhı, kaynak. Göğüslük dizisi kullanıcının: 1-3-5-7-9-11-14-17-(21→20)-24-27-29-33-38 … üst uç 142 (eski platin); elmas 59, titanyum 67, lonsdaleit 82,
+# step, id, TR ad, göğüslük zırhı, kaynak. 2026-11-27 (kullanıcı: "vanilla'daki gibi korusun; demir zırhım vanilla demir gibi olsun, çok gelişmiş zırhla standart
+# mob'ları umursamayayım"): deri/bakır/demir takım vanilla sayıları (7/10/15, GEAR_PIECES), üstü düzgün tırmanır (platin 320). Eski not — Göğüslük dizisi kullanıcının: 1-3-5-7-9-11-14-17-(21→20)-24-27-29-33-38 … üst uç 142 (eski platin); elmas 59, titanyum 67, lonsdaleit 82,
 # mitril 98, orikalkum 118, platin 142 eski değerlerinde KALDI. Altın artık 6. adımda (14): demirin (11) hemen üstü — "altın çok kolay bulunuyor ve çok güçlü" şikâyeti.
 GEAR = [
-    (0,  "leather",         "Deri",             1,   "inek/at derisi"),
+    (0,  "leather",         "Deri",             3,   "inek/at derisi"),
     (1,  "tin",             "Kalay",            3,   "cevher: Kalay"),
-    (2,  "copper",          "Bakir",            5,   "vanilla bakir"),
-    (3,  "bronze",          "Bronz",            7,   "alasim: Kalay + Bakir"),
-    (4,  "lead",            "Kursun",           9,   "cevher: Kursun (YENI)"),
-    (5,  "iron",            "Demir",            11,  "vanilla demir"),
-    (6,  "gold",            "Altin",            14,  "vanilla altin (artik nadir + zayif)"),
-    (7,  "brass",           "Pirinc",           17,  "alasim: Bakir + Cinko (YENI)"),
-    (8,  "steel",           "Celik",            20,  "alasim: Demir + Karbon Tozu"),
-    (9,  "silver",          "Gumus",            24,  "cevher: Gumus (YENI)"),
-    (10, "nickel",          "Nikel",            27,  "cevher: Nikel (YENI)"),
-    (11, "chromium",        "Krom",             29,  "cevher: Krom (YENI)"),
-    (12, "stainless_steel", "Paslanmaz Celik",  33,  "alasim: Celik + Krom + Nikel (YENI)"),
-    (13, "tungsten",        "Tungsten",         38,  "cevher: Tungsten (YENI)"),
-    (14, "tungsten_carbide","Tungsten Karbur",  41,  "alasim: Tungsten + Karbon Tozu (YENI)"),
-    (15, "cobalt",          "Kobalt",           45,  "cevher: Kobalt"),
-    (16, "vanadium",        "Vanadyum",         49,  "cevher: Vanadyum (YENI)"),
-    (17, "vanadium_steel",  "Vanadyum Celigi",  54,  "alasim: Celik + Vanadyum (YENI)"),
-    (18, "diamond",         "Elmas",            59,  "vanilla elmas"),
-    (19, "titanium",        "Titanyum",         67,  "cevher: Titanyum"),
-    (20, "adamantite",      "Adamantit",        74,  "cevher: Adamantit (YENI)"),
-    (21, "lonsdaleit",      "Lonsdaleit",       82,  "sikistirilmis karbon: Elmas + Karbon Tozu"),
-    (22, "iridium",         "Iridyum",          90,  "cevher: Iridyum (YENI)"),
-    (23, "mithril",         "Mitril",           98,  "cevher: Mitril"),
-    (24, "osmium",          "Osmiyum",          107, "cevher: Osmiyum (YENI)"),
-    (25, "orichalcum",      "Orikalkum",        118, "cevher: Orikalkum"),
-    (26, "star_steel",      "Yildiz Celigi",    130, "alasim: Platin + Lonsdaleit + Iridyum (YENI)"),
-    (27, "platinum",        "Platin",           142, "cevher: Platin"),
+    (2,  "copper",          "Bakir",            4,   "vanilla bakir"),
+    (3,  "bronze",          "Bronz",            5,   "alasim: Kalay + Bakir"),
+    (4,  "lead",            "Kursun",           5,   "cevher: Kursun (YENI)"),
+    (5,  "iron",            "Demir",            6,  "vanilla demir"),
+    (6,  "gold",            "Altin",            7,  "vanilla altin (artik nadir + zayif)"),
+    (7,  "brass",           "Pirinc",           9,  "alasim: Bakir + Cinko (YENI)"),
+    (8,  "steel",           "Celik",            11,  "alasim: Demir + Karbon Tozu"),
+    (9,  "silver",          "Gumus",            13,  "cevher: Gumus (YENI)"),
+    (10, "nickel",          "Nikel",            15,  "cevher: Nikel (YENI)"),
+    (11, "chromium",        "Krom",             18,  "cevher: Krom (YENI)"),
+    (12, "stainless_steel", "Paslanmaz Celik",  21,  "alasim: Celik + Krom + Nikel (YENI)"),
+    (13, "tungsten",        "Tungsten",         24,  "cevher: Tungsten (YENI)"),
+    (14, "tungsten_carbide","Tungsten Karbur",  28,  "alasim: Tungsten + Karbon Tozu (YENI)"),
+    (15, "cobalt",          "Kobalt",           32,  "cevher: Kobalt"),
+    (16, "vanadium",        "Vanadyum",         36,  "cevher: Vanadyum (YENI)"),
+    (17, "vanadium_steel",  "Vanadyum Celigi",  41,  "alasim: Celik + Vanadyum (YENI)"),
+    (18, "diamond",         "Elmas",            46,  "vanilla elmas"),
+    (19, "titanium",        "Titanyum",         52,  "cevher: Titanyum"),
+    (20, "adamantite",      "Adamantit",        58,  "cevher: Adamantit (YENI)"),
+    (21, "lonsdaleit",      "Lonsdaleit",       65,  "sikistirilmis karbon: Elmas + Karbon Tozu"),
+    (22, "iridium",         "Iridyum",          72,  "cevher: Iridyum (YENI)"),
+    (23, "mithril",         "Mitril",           80,  "cevher: Mitril"),
+    (24, "osmium",          "Osmiyum",          89, "cevher: Osmiyum (YENI)"),
+    (25, "orichalcum",      "Orikalkum",        99, "cevher: Orikalkum"),
+    (26, "star_steel",      "Yildiz Celigi",    112, "alasim: Platin + Lonsdaleit + Iridyum (YENI)"),
+    (27, "platinum",        "Platin",           128, "cevher: Platin"),
 ]
+# İlk adımlar parça parça verilir (kask, göğüs, pantolon, bot): deri, bakır, demir = vanilla; aradakiler (kalay, bronz, kurşun) her parçada azalmadan tırmanır.
+GEAR_PIECES = {0: (1, 3, 2, 1), 1: (2, 3, 2, 1), 2: (2, 4, 3, 1), 3: (2, 5, 3, 2), 4: (2, 5, 4, 2), 5: (2, 6, 5, 2)}
 GEAR_N = len(GEAR)
 # 14 SAVAŞ KADEMESİ (mob/XP/bütçe/bölge — değişmedi). Kademe t iki gear adımı taşır (2t, 2t+1); referans oyuncu kademe BAŞI gear'ını (adım 2t) giyer, 2t+1 kademe-içi yükseltmedir.
 # id/TR: eski kademe adları (iç kimlik; tiers.csv/TierRegistry/komutlar bunlara bağlı).
@@ -79,20 +82,19 @@ TOOLS = [(0, "wood"), (1, "stone"), (2, "copper"), (3, "bronze"), (4, "lead"), (
          (19, "titanium"), (20, "adamantite"), (21, "lonsdaleit"), (22, "iridium"), (23, "mithril"), (24, "osmium"), (25, "orichalcum"), (26, "star_steel"), (27, "platinum")]
 SLOT = {"helmet":0.15,"chestplate":0.40,"leggings":0.30,"boots":0.15}
 
-# ─── Hasar azaltma (ADR-003; sim.py --fit ile seçildi) ────────────────────────────────────────────────────────────
-#   tau  = TOUGHNESS_HALF / (TOUGHNESS_HALF + T)                  T = armor_toughness
-#   oran = min(ARMOR_CAP, A / (A + ARMOR_K1 + ARMOR_K2 * H * tau))  A = floor(armor), H = zırh öncesi hasar
-ARMOR_K1 = 30          # küçük vuruşlara karşı yarı-nokta (H → 0 iken A = 30 → %50)
-ARMOR_K2 = 8           # vuruş büyüklüğü terimi: kabaca "zırh, yenen vuruşun 8 katıysa ≈ %50"
-ARMOR_CAP = 0.90       # zırh azaltması tavanı
-# 2026-11-27 (kullanıcı: "26 zırhla zombi/creeper/iskelet hiç zırh yokmuş gibi"): VANILLA saldırgan (oyuncu olmayan ve kademesiz: vanilla canavarlar, creeper, oklar,
-# lav…) aynı formülü bu katsayılarla görür. Vanilla mob'lar hiç güçlenmediği için zırh onlara karşı belirgin korumalı: her takım en az vanilla'daki karşılığı kadar
-# (sim.py denetler). Theoria'nın kademeli yaratıkları ve oyuncunun mob'lara vuruşu yukarıdaki eğride kalır.
-ARMOR_K1_VANILLA = 4
-ARMOR_K2_VANILLA = 2.5
-TOUGHNESS_HALF = 8     # T = 8 büyük-vuruş cezasını yarılar (vanilla'daki 2 + T/4 ile aynı biçim)
+# ─── Hasar azaltma (2026-11-27: vanilla'nın formülü, 20 puanın üstünde sürdürülür) ───────────────────────────────
+#   etkin = max(A/5, A − H / (2 + T/4))            vanilla CombatRules (T = armor_toughness)
+#   etkin ≤ 20 → azaltma = etkin / 25              vanilla ile birebir (vanilla 20'de durur: %80)
+#   etkin > 20 → alınan hasar = H × (1 − 20/25) × 20 / etkin    (puan 2× → hasar yarı; 140 puan ≈ 20'nin 7 katı koruma)
+ARMOR_VANILLA_CAP = 20     # vanilla'nın etkin puan tavanı: buraya kadar formül birebir vanilla
+ARMOR_POINT_VALUE = 25     # vanilla: azaltma = etkin / 25
+ARMOR_CAP = 0.99           # azaltma tavanı (en az %1 geçer)
+# Theoria'nın kademeli yaratıkları: tek vuruş oyuncunun azami canının en çok bu kadarını götürür ("tek attı" olmasın)
+TIERED_HIT_CAP = 0.40
+# Kademeli mob hasarı: referans oyuncu, kendi kademesindeki zombi sınıfı mob'dan bu kadar vuruşta ölür (mob_dmg_mult buradan çözülür)
+MOB_HTD_TARGET = 18.0
 # Büyü koruması: vanilla EPF puanı başına %4 (≤ 20 puan = %80). Bizde vanilla azaltması bu çarpanla ölçeklenir → %2/puan, ≤ %40.
-ENCH_SCALE = 0.5
+ENCH_SCALE = 1.0           # 2026-11-27: büyü koruması da vanilla (Koruma IV × 4 = %64)
 EPF_STEP, EPF_MAX = 0.04, 20        # vanilla CombatRules.getDamageAfterMagicAbsorb
 RESIST_STEP = 0.20                  # vanilla Direnç efekti / seviye (dokunulmaz)
 # Attribute teknik tavanları (denge değeri DEĞİL; jar'a gömülü okunur — ADR-003 Karar 2)
@@ -101,8 +103,8 @@ ATTR_MAX = {"armor": 1_000_000, "armor_toughness": 1_000, "max_health": 1_000_00
 # ─── Kademe eğrileri ─────────────────────────────────────────────────────────────────────────────────────────────
 PLAYER_BASE_HP = 20                 # vanilla
 MOB_BASE_HP, MOB_BASE_DMG, MOB_BASE_ARMOR = 20, 3, 2   # "zombi sınıfı" = vanilla zombi (Normal zorluk)
-G_SWORD, G_TDUR, G_ADUR = 1.30, 1.50, 1.50
-G_MOB_HP, G_MOB_DMG, G_EXP_HP = 1.33, 1.31, 1.20
+G_SWORD, G_TDUR, G_ADUR = 1.30, 1.50, 1.56   # 2026-11-27: kademeli mob vuruşu büyüdü; zırh aşınması vanilla (hasar/4) olduğundan dayanıklılık daha dik
+G_MOB_HP, G_EXP_HP = 1.33, 1.20
 TOUGH_FROM, TOUGH_STEP = 8, 2       # takım sertliği = 2·(idx−8): titanyum 2 … platin 10
 # Referans ("beklenen") oyuncunun bütçesi — Faz 7 (katalizör) + Faz 10 (seviye) toplamı bunu tutturmalı.
 REF_BONUS, REF_BONUS_RAMP = 0.25, 4 # düz zırh ve hasar bonusu = takımın/kılıcın %25'i; T0'da 0, T4'te tam
@@ -114,11 +116,28 @@ def tdur(p):    return round(80 * G_TDUR ** p)          # alet dayanıklılığ�
 def adur(p):    return round(80 * G_ADUR ** p)          # göğüslük dayanıklılığı
 def tough(p):   return TOUGH_STEP * max(0, p - TOUGH_FROM)
 def mob_hp_mult(p):     return round(G_MOB_HP ** p, 4)  # MAX_HEALTH çarpanı
-def mob_dmg_mult(p):    return round(G_MOB_DMG ** p, 4) # zırhla azaltılabilen hasar + mob zırhı çarpanı
+def mob_dmg_mult(p):    # MOB_HTD_TARGET'i tutturan zombi sınıfı hasar çarpanı (kademe 0 = vanilla, tekdüze artar)
+    return _mob_dmg_table()[p]
 def exp_hp(p):  return round(PLAYER_BASE_HP * G_EXP_HP ** p)   # beklenen oyuncu canı (taban + seviye + katalizör + kalp)
 def mob_bypass_mult(p): return round(exp_hp(p) / PLAYER_BASE_HP, 4)   # zırhı delen hasar (büyü…) can bütçesiyle büyür
 def mob_hp(p):  return MOB_BASE_HP * mob_hp_mult(p)
 def mob_dmg(p): return MOB_BASE_DMG * mob_dmg_mult(p)
+
+
+_DMG_CACHE = []
+
+
+def _mob_dmg_table():
+    if not _DMG_CACHE:
+        _DMG_CACHE.append(1.0)
+        for p in range(1, N):
+            player = loadout(p)
+            lo, hi = 0.01, 1.0e6
+            for _ in range(200):                      # ikiye bölme: hasar arttıkça ölüm vuruşu azalır
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if hits_to_die(player, mid) > MOB_HTD_TARGET else (lo, mid)
+            _DMG_CACHE.append(round(max(lo / MOB_BASE_DMG, _DMG_CACHE[-1] * 1.08), 4))
+    return _DMG_CACHE
 def ref_bonus(p): return REF_BONUS * min(1.0, p / REF_BONUS_RAMP)
 def ref_epf(p):   return max(0, min(REF_EPF_MAX, REF_EPF_STEP * (p - REF_EPF_FROM)))
 
@@ -130,31 +149,39 @@ def pieces_of(chest):
             max(1, round(total * SLOT["leggings"])), max(1, round(total * SLOT["boots"])))
 
 
+def step_pieces(step, chest):
+    return GEAR_PIECES.get(step) or pieces_of(chest)
+
+
 def pieces(p):
-    """Savaş kademesi p'nin referans takımı (kademe başı gear adımı)."""
-    return pieces_of(ARMOR[p][3])
+    """Savaş kademesi p'nin referans takımı (kademe başı gear adımı; son kademe tam platin)."""
+    step = 2 * p + (1 if p == len(ARMOR) - 1 else 0)
+    return step_pieces(step, ARMOR[p][3])
 
 
 def set_armor(p): return sum(pieces(p))
 
 
-def dr(armor, hit, toughness=0.0, vanilla=False):
-    """Zırh azaltma oranı. armor: oyundaki getArmorValue() gibi aşağı yuvarlanır. vanilla: saldıran vanilla (kademesiz, oyuncu değil)."""
+def dr(armor, hit, toughness=0.0):
+    """Zırh azaltma oranı. armor: oyundaki getArmorValue() gibi aşağı yuvarlanır."""
     armor = math.floor(armor)
     if armor <= 0 or hit <= 0:
         return 0.0
-    tau = TOUGHNESS_HALF / (TOUGHNESS_HALF + max(0.0, toughness))
-    k1, k2 = (ARMOR_K1_VANILLA, ARMOR_K2_VANILLA) if vanilla else (ARMOR_K1, ARMOR_K2)
-    return min(ARMOR_CAP, armor / (armor + k1 + k2 * hit * tau))
+    effective = max(armor * 0.2, armor - hit / (2.0 + max(0.0, toughness) / 4.0))
+    if effective <= ARMOR_VANILLA_CAP:
+        fraction = effective / ARMOR_POINT_VALUE
+    else:
+        fraction = 1.0 - (1.0 - ARMOR_VANILLA_CAP / ARMOR_POINT_VALUE) * ARMOR_VANILLA_CAP / effective
+    return min(ARMOR_CAP, fraction)
 
 
 def ench_factor(epf):       return 1.0 - min(max(epf, 0), EPF_MAX) * EPF_STEP * ENCH_SCALE
 def resist_factor(level):   return max(0.0, 1.0 - RESIST_STEP * level)
 
 
-def damage_taken(hit, armor=0, toughness=0.0, epf=0, resistance=0, bypass_armor=False, vanilla=False):
+def damage_taken(hit, armor=0, toughness=0.0, epf=0, resistance=0, bypass_armor=False):
     """Oyundaki sırayla: zırh → Direnç → büyü koruması. (after_armor, final) döndürür."""
-    after_armor = hit if bypass_armor else hit * (1.0 - dr(armor, hit, toughness, vanilla))
+    after_armor = hit if bypass_armor else hit * (1.0 - dr(armor, hit, toughness))
     return after_armor, after_armor * resist_factor(resistance) * ench_factor(epf)
 
 
@@ -173,13 +200,15 @@ def loadout(p, kind="ref"):
     return base
 
 
-def hits_to_die(player, hit, bypass_armor=False, vanilla=False):
-    return player["hp"] / damage_taken(hit, player["armor"], player["toughness"], player["epf"], 0, bypass_armor, vanilla)[1]
+def hits_to_die(player, hit, bypass_armor=False, capped=False):
+    """capped: saldıran kademeli Theoria mob'u — tek vuruş en çok TIERED_HIT_CAP × azami can."""
+    taken = damage_taken(hit, player["armor"], player["toughness"], player["epf"], 0, bypass_armor)[1]
+    return player["hp"] / (min(taken, TIERED_HIT_CAP * player["hp"]) if capped else taken)
 
 
 def hits_to_kill(player, p, hp_base=MOB_BASE_HP, armor_base=MOB_BASE_ARMOR):
     """Kademe p'deki mob'u (vanilla taban can/zırh × kademe çarpanı) kaç vuruşta öldürür."""
-    armor = math.floor(armor_base * mob_dmg_mult(p))
+    armor = math.floor(armor_base)               # mob zırhı kademeyle büyümez (vanilla kuralında 20 üstü zırh onu ölümsüz yapardı)
     return hp_base * mob_hp_mult(p) / damage_taken(player["attack"], armor)[0]
 
 
@@ -274,7 +303,7 @@ GEAR_FIELDS = "step,id,tr,tier,helm,chest,legs,boots,total,tough,adur,sword,tdur
 def gear_rows():
     out = []
     for step, gid, tr, chest, src in GEAR:
-        h, c, l, b = pieces_of(chest)
+        h, c, l, b = step_pieces(step, chest)
         out.append(dict(step=step, id=gid, tr=tr, tier=step // 2, helm=h, chest=c, legs=l, boots=b, total=h + c + l + b, tough=gear_tough(step),
                         adur=adur(step / 2), sword=sword(step / 2), tdur=tdur(step / 2), src=src))
     return out
@@ -330,12 +359,10 @@ def rows():
 
 
 COMBAT = [  # key, value, açıklama
-    ("armor_k1", ARMOR_K1, "oran = min(cap, A / (A + k1 + k2*H*tau))"),
-    ("armor_k2", ARMOR_K2, "H = zirh oncesi hasar (ADR-003 tanimi)"),
-    ("armor_cap", ARMOR_CAP, "zirh azaltma tavani"),
-    ("armor_k1_vanilla", ARMOR_K1_VANILLA, "k1: vanilla (kademesiz, oyuncu olmayan) saldirgana karsi"),
-    ("armor_k2_vanilla", ARMOR_K2_VANILLA, "k2: vanilla (kademesiz, oyuncu olmayan) saldirgana karsi"),
-    ("toughness_half", TOUGHNESS_HALF, "tau = half / (half + armor_toughness)"),
+    ("armor_vanilla_points", ARMOR_VANILLA_CAP, "etkin = max(A/5, A - H/(2+T/4)); bu puana kadar azaltma = etkin/point_value (vanilla)"),
+    ("armor_point_value", ARMOR_POINT_VALUE, "vanilla'nin 25'i"),
+    ("armor_cap", ARMOR_CAP, "zirh azaltma tavani; puan ustunde alinan hasar = (1-points/value) * points/etkin"),
+    ("tiered_hit_cap", TIERED_HIT_CAP, "kademeli mob'un tek vurusu azami canin en cok bu kadari"),
     ("ench_scale", ENCH_SCALE, "Reduction.ENCHANTMENTS: vanilla azaltma * bu carpan (EPF basi %2; en cok %40)"),
     ("attr_max_armor", ATTR_MAX["armor"], "teknik tavan (denge degeri degil)"),
     ("attr_max_armor_toughness", ATTR_MAX["armor_toughness"], "teknik tavan"),

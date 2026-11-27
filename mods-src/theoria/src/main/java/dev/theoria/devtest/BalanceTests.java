@@ -79,10 +79,10 @@ final class BalanceTests {
         Map<String, String> combat = new HashMap<>();
         for (List<String> row : csv(dir.resolve("combat.csv"))) combat.put(row.get(0), row.get(1));
         CombatParams c = TierRegistry.combat();
-        h.assertTrue(Math.abs(c.armorK1() - Double.parseDouble(combat.get("armor_k1"))) < 1e-9, "armor_k1 datapack ≠ combat.csv");
-        h.assertTrue(Math.abs(c.armorK2() - Double.parseDouble(combat.get("armor_k2"))) < 1e-9, "armor_k2 datapack ≠ combat.csv");
+        h.assertTrue(Math.abs(c.armorVanillaPoints() - Double.parseDouble(combat.get("armor_vanilla_points"))) < 1e-9, "armor_vanilla_points datapack ≠ combat.csv");
+        h.assertTrue(Math.abs(c.armorPointValue() - Double.parseDouble(combat.get("armor_point_value"))) < 1e-9, "armor_point_value datapack ≠ combat.csv");
+        h.assertTrue(Math.abs(c.tieredHitCap() - Double.parseDouble(combat.get("tiered_hit_cap"))) < 1e-9, "tiered_hit_cap datapack ≠ combat.csv");
         h.assertTrue(Math.abs(c.armorCap() - Double.parseDouble(combat.get("armor_cap"))) < 1e-9, "armor_cap datapack ≠ combat.csv");
-        h.assertTrue(Math.abs(c.toughnessHalf() - Double.parseDouble(combat.get("toughness_half"))) < 1e-9, "toughness_half datapack ≠ combat.csv");
         h.assertTrue(Math.abs(c.enchScale() - Double.parseDouble(combat.get("ench_scale"))) < 1e-9, "ench_scale datapack ≠ combat.csv");
         TechnicalCaps.Caps caps = TechnicalCaps.caps();
         h.assertTrue(caps.armor() == Double.parseDouble(combat.get("attr_max_armor")), "technical armor cap ≠ combat.csv");
@@ -203,7 +203,7 @@ final class BalanceTests {
         r.line("tier 8 zombie: max health %.1f -> %.2f (x%s), armor %.1f -> %.3f (x%s), health %.2f (half)", baseHp, (double) z.getMaxHealth(),
                 t8.mob().hpMult(), baseArmor, z.getAttributeValue(Attributes.ARMOR), t8.mob().dmgMult(), (double) z.getHealth());
         h.assertTrue(Math.abs(z.getMaxHealth() - baseHp * t8.mob().hpMult()) < 0.01, "tier 8 max health");
-        h.assertTrue(Math.abs(z.getAttributeValue(Attributes.ARMOR) - baseArmor * t8.mob().dmgMult()) < 1e-6, "tier 8 mob armor");
+        h.assertTrue(Math.abs(z.getAttributeValue(Attributes.ARMOR) - baseArmor) < 1e-6, "mob armor does not grow with the tier");
         h.assertTrue(Math.abs(z.getHealth() - z.getMaxHealth() / 2) < 0.01, "a wounded mob keeps its health fraction");
         h.assertValueEqual(MobScaling.tierOf(z), 8, "tier attachment");
 
@@ -215,7 +215,7 @@ final class BalanceTests {
         r.line("after save/load: tier %d, max health %.2f, armor %.3f", MobScaling.tierOf(loaded), (double) loaded.getMaxHealth(), loaded.getAttributeValue(Attributes.ARMOR));
         h.assertValueEqual(MobScaling.tierOf(loaded), 8, "tier survives save/load");
         h.assertTrue(Math.abs(loaded.getMaxHealth() - baseHp * t8.mob().hpMult()) < 0.01, "max health survives save/load");
-        h.assertTrue(Math.abs(loaded.getAttributeValue(Attributes.ARMOR) - baseArmor * t8.mob().dmgMult()) < 1e-6, "armor survives save/load");
+        h.assertTrue(Math.abs(loaded.getAttributeValue(Attributes.ARMOR) - baseArmor) < 1e-6, "armor is the species' own after save/load");
 
         // re-assigning is idempotent (join-time resync) and tier 0 is fully vanilla again
         MobScaling.assign(z, 8);
@@ -236,7 +236,7 @@ final class BalanceTests {
 
     /**
      * The kill side of the ladder: a reference player (tier sword × (1 + ref bonus), full charge, no crit) hits an
-     * equal-tier zombie. Hits to kill must match tiers.csv {@code kills} — this checks the mob HP and mob armor scaling
+     * equal-tier zombie. Hits to kill must match tiers.csv {@code kills} — this checks the mob HP scaling (mob armor does not grow)
      * and the armor formula on a mob victim in the running game (docs/06 §1: 4,5 – 7 hits).
      */
     private static void killHits(GameTestHelper h) {
@@ -387,7 +387,7 @@ final class BalanceTests {
         h.assertTrue(source.getWeaponItem() == mace || (source.getWeaponItem() != null && ItemStack.matches(source.getWeaponItem(), mace)),
                 "the mob's main hand must be the damage source's weapon");
         float delta = EnchantmentHelper.modifyArmorEffectiveness(level, mace, victim, source, 0.5f) - 0.5f; // what Breach IV does to the fraction
-        double fraction = BalanceMath.armorFraction(c, 2000, 0, 50, true); // an untiered zombie: the vanilla-attacker constants
+        double fraction = BalanceMath.armorFraction(c, 2000, 0, 50);
         double expectedBreach = 50 * (1 - Math.max(0, Math.min(1, fraction + delta)));
         double expectedPlain = 50 * (1 - fraction);
         double withBreach = hit(level, victim, source, 50f);
@@ -424,8 +424,8 @@ final class BalanceTests {
         float h2 = victim.getHealth();
         victim.hurtServer(level, source, 20f);          // weaker than the 25 already taken: ignored
         double third = h2 - victim.getHealth();
-        double e1 = 10 * (1 - BalanceMath.armorFraction(c, 100, 0, 10, true));
-        double e2 = 15 * (1 - BalanceMath.armorFraction(c, 100, 0, 15, true));
+        double e1 = 10 * (1 - BalanceMath.armorFraction(c, 100, 0, 10));
+        double e2 = 15 * (1 - BalanceMath.armorFraction(c, 100, 0, 15));
         r.line("armor 100: hit 10 -> %.4f (expect %.4f); then hit 25 inside i-frames -> %.4f (expect %.4f = armor on the 15 above); then hit 20 -> %.4f (expect 0)",
                 first, e1, second, e2, third);
         r.write();

@@ -59,7 +59,7 @@ STATS = [
     ("vitality", "Vitalite", "Vitality", [
         ("max_health", "attribute", "minecraft:max_health", "add_value", 120.0, 490.0)]),
     ("endurance", "Dayanıklılık", "Endurance", [
-        ("armor", "attribute", "minecraft:armor", "add_value", 100.0, 650.0),
+        ("armor", "attribute", "minecraft:armor", "add_value", 100.0, 900.0),
         ("armor_toughness", "attribute", "minecraft:armor_toughness", "add_value", 4.0, 650.0),
         ("knockback_resistance", "attribute", "minecraft:knockback_resistance", "add_value", 0.5, 650.0)]),
     ("agility", "Çeviklik", "Agility", [
@@ -84,7 +84,7 @@ BUDGET_TIERS = range(3, M.N)            # T0-T2 payları ≤ 4 can: gürültü; 
 BUDGET_TOL = 0.25                       # hedefi AŞMA toleransı (göreli), mutlak payın (aşağıda) dışındaki kısım için
 BUDGET_UNDER = 0.65                     # hedefin ALTINDA kalma toleransı: yavaşlatılmış seviye eğrisi (L50 ≈ 32 sa) geç kademelerde payı %40-60 altında bırakır (kasıtlı)
 BUDGET_FLOOR = dict(hp=2.0, armor=1.5, damage=0.5)   # bu kadarlık mutlak fark sayılmaz: T3'te hedef 0,8 hasar iken ±%25 = ±0,2 ölçülemez ince
-HTD_MAX = 30.0                          # sim.py MAX_HTD ile aynı: tüm tavanlar dolu ref oyuncu ≤ 30 ölüm vuruşu (docs/06 §1)
+HTD_MAX = 60.0                          # 2026-11-27 "geliştikçe chill": tüm tavanlar dolu ref oyuncu yine de ölümsüz değil
 
 # ─── Tempo (varsayım, docs/10 Q66) ───────────────────────────────────────────────────────────────────────────────
 KILLS_PER_HOUR = 90
@@ -267,7 +267,7 @@ def checks():
         add(f"bütçe: {label} seviye payı T3..T13'te hedefi en çok %{int(BUDGET_TOL * 100)} aşıyor, en çok %{int(BUDGET_UNDER * 100)} altında kalıyor (±{BUDGET_FLOOR[key]:g} mutlak pay)", not bad, "; ".join(bad))
     # Tavanlar dolu oyuncu
     mx = maxed_loadout()
-    htd = M.hits_to_die(mx, M.mob_dmg(M.N - 1))
+    htd = M.hits_to_die(mx, M.mob_dmg(M.N - 1), capped=True)
     add(f"tüm seviye tavanları dolu T13 ref oyuncu ölüm vuruşu ≤ {HTD_MAX:g} (ref {M.hits_to_die(M.loadout(M.N - 1), M.mob_dmg(M.N - 1)):.1f})",
         htd <= HTD_MAX and htd > M.hits_to_die(M.loadout(M.N - 1), M.mob_dmg(M.N - 1)), f"HTD {htd:.1f}")
     # Tempo

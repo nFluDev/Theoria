@@ -47,7 +47,9 @@ SOURCE_TYPES = ["chest", "boss"]
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 RES_RE = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_/.-]+$")
 
-CHEST_NAMES = {"ruin": ("Ruins", "Harabeler"), "haven_large": ("Large Havens", "Büyük Sığınaklar"), "dungeon": ("Dungeons", "Zindanlar"), "keep": ("Keeps", "Kaleler")}
+CHEST_NAMES = {"ruin": ("Ruins", "Harabeler"), "haven_large": ("Large Havens", "Büyük Sığınaklar"), "dungeon": ("Dungeons", "Zindanlar"), "keep": ("Keeps", "Kaleler"),
+               "nether_ruin": ("Nether ruins", "Nether harabeleri"), "nether_dungeon": ("Ash Citadels", "Kül Hisarları"), "nether_keep": ("Fire Dragon Lairs", "Ateş Ejderi Yuvaları"),
+               "end_ruin": ("Void ruins", "Boşluk harabeleri"), "end_dungeon": ("Void Sanctums", "Boşluk Mabetleri"), "end_keep": ("Void Wyrm Lairs", "Boşluk Ejderi Yuvaları")}
 
 
 def dumps(obj):

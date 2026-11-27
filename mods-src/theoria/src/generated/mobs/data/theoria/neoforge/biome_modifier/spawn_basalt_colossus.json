@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#theoria:spawn/basalt_colossus",
+  "spawners": [
+    {
+      "type": "theoria:basalt_colossus",
+      "count": 1,
+      "weight": 9
+    }
+  ]
+}

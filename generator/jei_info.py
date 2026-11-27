@@ -286,6 +286,15 @@ def sentences(model):
         f"Kalp Kristali: boss'lardan düşer ({boss('theoria:heart_crystal', 'tr')}). Kullanınca kalıcı azami can artar.")
     add(["theoria:oblivion_orb"], "oblivion_orb", "Orb of Oblivion: rarely dropped by bosses, or craft it (4 Eyes of Ender, 4 diamonds, an End Crystal). Use it to take back every allocated skill point; your level stays.",
         "Unutuş Küresi: boss'lardan nadiren düşer ya da üretilir (4 Ender Gözü, 4 elmas, End Kristali). Kullanınca dağıtılmış tüm beceri puanları geri gelir; seviyen kalır.")
+    with open(DATA / "compass.csv", encoding="utf-8", newline="") as f:
+        ores = list(csv.DictReader(line for line in f if not line.startswith("#")))
+    names = {r["id"]: r for r in read_csv(DATA / "ores.csv")}
+    cost = {lang: ", ".join(f"{(r[lang] or names[r['id']][lang])} {r['count']}" for r in ores) for lang in ("en", "tr")}
+    add(["theoria:ore_compass"], "ore_compass",
+        "Prospector's Compass: right-click for the ore menu. Identify an ore by giving it samples of that ore from your inventory, then select it; while held it points at the nearest one "
+        f"in the loaded area around you. Samples needed: {cost['en']}.",
+        "Maden Pusulası: sağ tıkla maden menüsü açılır. Bir madeni envanterindeki örneklerini vererek tanımla, sonra seç; elde tutarken çevrendeki yüklü alanda en yakınını gösterir. "
+        f"Gereken örnek sayıları: {cost['tr']}.")
     return out
 
 

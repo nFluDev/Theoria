@@ -31,7 +31,6 @@ LANG = ROOT / "mods-src/theoria/src/main/resources/assets/theoria/lang"
 OWNED_PREFIX = ("structure.theoria.",)
 NS = "theoria"
 NATURAL = ("monster", "creature", "ambient", "axolotls", "underground_water_creature", "water_creature", "water_ambient", "misc")
-SET_OF = {"havens": "havens", "havens_valley": "havens", "ruins": "ruins", "dungeons": "dungeons", "keeps": "keeps"}
 
 
 def dumps(obj):
@@ -86,6 +85,24 @@ LOOT = {
     "keep": [pool([item(T + "stainless_steel_ingot", 6, 1, 2), item(T + "tungsten_carbide_ingot", 4, 1, 2), item(T + "cobalt_ingot", 5, 1, 2), item(T + "vanadium_steel_ingot", 3, 1, 2),
                    item(T + "titanium_ingot", 3, 1, 2), item(T + "mithril_ingot", 2, 1, 1), item(T + "catalyst_core", 3, 1, 1), item(T + "catalyst_essence", 8, 1, 3),
                    item("minecraft:diamond", 3, 1, 2), item("minecraft:golden_apple", 2), book(6), {"type": "minecraft:empty", "weight": 22}], 3, 4)],
+    # 2026-11-27: Nether (T8-11) ve End (T11-13) yapıları; en yüksek külçeler az ve nadir kalır, asıl kaynak maden + boss.
+    "nether_ruin": [pool([item("minecraft:gold_ingot", 6, 1, 3), item("minecraft:quartz", 8, 3, 8), item("minecraft:blaze_powder", 6, 1, 3), item("minecraft:magma_cream", 5, 1, 2),
+                          item(T + "raw_titanium", 6, 1, 3), item(T + "raw_adamantite", 3, 1, 2), item(T + "catalyst_dust", 6, 1, 3), item("minecraft:golden_carrot", 5, 2, 4),
+                          book(3), {"type": "minecraft:empty", "weight": 18}], 2, 4)],
+    "nether_dungeon": [pool([item(T + "titanium_ingot", 6, 1, 3), item(T + "adamantite_ingot", 4, 1, 2), item(T + "raw_iridium", 3, 1, 2), item(T + "lonsdaleit", 3, 1, 2),
+                             item("minecraft:blaze_rod", 6, 1, 3), item("minecraft:golden_apple", 3), item(T + "catalyst_dust", 8, 2, 4), item(T + "catalyst_essence", 6, 1, 2),
+                             book(5), {"type": "minecraft:empty", "weight": 20}], 3, 5)],
+    "nether_keep": [pool([item(T + "adamantite_ingot", 6, 2, 4), item(T + "iridium_ingot", 4, 1, 3), item(T + "mithril_ingot", 4, 1, 3), item(T + "catalyst_core", 5, 1, 1),
+                          item(T + "catalyst_essence", 8, 2, 4), item("minecraft:golden_apple", 4, 1, 2), item("minecraft:enchanted_golden_apple", 1), book(7),
+                          {"type": "minecraft:empty", "weight": 14}], 4, 6)],
+    "end_ruin": [pool([item("minecraft:ender_pearl", 8, 2, 4), item("minecraft:chorus_fruit", 6, 2, 6), item(T + "raw_osmium", 4, 1, 2), item(T + "mithril_ingot", 3, 1, 2),
+                       item(T + "catalyst_dust", 8, 2, 4), item("minecraft:golden_carrot", 5, 3, 6), book(4), {"type": "minecraft:empty", "weight": 20}], 2, 4)],
+    "end_dungeon": [pool([item(T + "osmium_ingot", 5, 1, 2), item(T + "raw_orichalcum", 4, 1, 3), item(T + "orichalcum_ingot", 2, 1, 1), item(T + "catalyst_essence", 6, 1, 3),
+                          item("minecraft:ender_pearl", 6, 2, 5), item("minecraft:golden_apple", 4, 1, 2), item("minecraft:shulker_shell", 2), book(6),
+                          {"type": "minecraft:empty", "weight": 20}], 3, 5)],
+    "end_keep": [pool([item(T + "orichalcum_ingot", 5, 1, 3), item(T + "star_steel_ingot", 3, 1, 2), item(T + "platinum_ingot", 2, 1, 2), item(T + "catalyst_core", 6, 1, 2),
+                       item(T + "catalyst_essence", 8, 3, 5), item("minecraft:enchanted_golden_apple", 1), item("minecraft:elytra", 1), book(7),
+                       {"type": "minecraft:empty", "weight": 14}], 4, 6)],
 }
 
 

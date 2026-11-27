@@ -33,7 +33,11 @@ EGG_SUFFIX = "_spawn_egg"
 # Kalp Kristali (boss ödülü) ve sınıf adları
 CLASS_NAMES = {"weak": ("Weak", "Zayıf"), "normal": ("Normal", "Normal"), "strong": ("Strong", "Güçlü"), "elite": ("Elite", "Elit"), "boss": ("Boss", "Boss")}
 FAMILY_NAMES = {"swamp": ("Swamp", "Bataklık"), "wild": ("Wild", "Yaban"), "underground": ("Underground", "Yeraltı"), "mountain": ("Mountain", "Dağ"),
-                "ember": ("Ember", "Alev/Kül"), "frost": ("Frost", "Buz"), "shadow": ("Shadow", "Gölge"), "ancient": ("Ancient", "Kadim")}
+                "ember": ("Ember", "Alev/Kül"), "frost": ("Frost", "Buz"), "shadow": ("Shadow", "Gölge"), "ancient": ("Ancient", "Kadim"), "void": ("Void", "Boşluk")}
+
+
+# 2026-11-27: Theoria türleri vanilla canavar ağırlıklarının (≈ 500 toplam) arasında görünsün diye mobs.csv ağırlıkları bu çarpanla yazılır.
+SPAWN_WEIGHT_SCALE = 1.8
 
 
 def dumps(obj):
@@ -300,7 +304,7 @@ def outputs():
             # 26.3: spawners is a weighted list whose entries are flat {type, count, weight} (MobSpawnSettings is an environment attribute now)
             rel[f"data/theoria/neoforge/biome_modifier/spawn_{sp['id']}.json"] = dumps({
                 "type": "neoforge:add_spawns", "biomes": f"#theoria:spawn/{sp['id']}",
-                "spawners": [{"type": f"theoria:{sp['id']}", "count": count, "weight": sp["weight"]}]})
+                "spawners": [{"type": f"theoria:{sp['id']}", "count": count, "weight": round(sp["weight"] * SPAWN_WEIGHT_SCALE)}]})
     rel["assets/theoria/items/heart_crystal.json"] = item_definition("theoria:item/heart_crystal")
     rel["assets/theoria/models/item/heart_crystal.json"] = flat_model("theoria:item/heart_crystal")
     rel["assets/theoria/textures/item/heart_crystal.png"] = heart_png()

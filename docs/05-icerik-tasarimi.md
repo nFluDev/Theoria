@@ -120,6 +120,9 @@ Kategoriler, her biri kademe 1-13 aralığında 2-4 tür; drop'u merdivenin bir 
 | Gölge/Ruh | Soluk Hayalet, Gece Koşucusu | Gölge Özü |
 | Kadim | Taş Muhafız, Orikalkum Bekçisi, Platin Kuklası | Mitril/Orikalkum/Platin Çekirdeği |
 | Boss'lar (8) | her 2 kademede bir kapı boss'u | Kalp Kristali + katalizör çekirdeği + Unutuş Küresi (%30; beceri puanlarını geri verir, Faz 10) |
+> **2026-11-27:** Nether'e Alev ailesinden 6 tür (Kor Tazısı, Lav Yılanı, Kül Şövalyesi, Cehennem Koçu, Alev Rahibi, Bazalt Devi) + **Ateş Ejderi** (T11 boss); End'e yeni **Boşluk** ailesi (Koro Sürüngeni, Boşluk Avcısı, Yıldız Hortlağı, Boşluk Vatozu, Obsidyen Nöbetçi) + **Boşluk Ejderi** (T13). Toplam 48 tür, 9 aile, 5 boss. Sayılar `data/mobs.csv`.
+> **Maden Pusulası** (`data/compass.csv`, `generator/compass.py`, `dev.theoria.compass`): ametist + bronz + kızıltaş bloğu + pusula; sağ tık menüsünde madenler örnek verilerek tanımlanır (ör. 8 ham demir), elde tutulunca seçili madenin en yakınına yönlendirir (yüklü chunk'lar, 40-56 blok yatay).
+
 **Teknik:** 12 arketip entity sınıfı (yırtıcı, nişancı, büyücü, sürü, uçan, dev, ejder, yılan, insansı…) + `species` data'sı (HP/hasar/boyut/davranış/ses/model parametresi). Model ve animasyonlar: geometrik/blocky stil, **tek tint'li doku** (LucidRem greyscale+tint yaklaşımı) → sanat işi küçük.
 
 ## 5. Biyomlar
@@ -136,6 +139,7 @@ Kategoriler, her biri kademe 1-13 aralığında 2-4 tür; drop'u merdivenin bir 
 | Zindan | Orta-Büyük (yer altı, çok katlı) | Yoğun + mini boss | Zor | İyi + katalizör |
 | Kale/Tapınak | Çok büyük | Boss | Çok zor | Efsanevi + Relic |
 - **Haven kuralları:** survival'e uygun (yatak, ocak, depo odası hazır), mob spawn `structure_spawn_overrides` ile boş, çevre dekoratif (asma bahçe, gölet, fener). Hedef "burası artık benim" duygusu; yapı ücretsiz eşya vermez ama kısmen dolu sandıklarla yolculuğu ödüllendirir.
+- **Nether / End (2026-11-27):** Kavrulmuş Harabe, Kül Hisarı, Ateş Ejderi Yuvası (Nether) · Boşluk Harabesi, Boşluk Mabedi, Boşluk Ejderi Yuvası (End dış adaları). Yalnız yeni üretilen chunk'larda.
 - **Üretim:** LucidRem'deki kod-üretimli yapı kütüphanesi yaklaşımı (palet × arketip); NBT'ler `generator/structures.py` ile üretilir → elle inşa gerekmez. Hazır paketten **Dungeons and Taverns 6.1.0** ek çeşitlilik.
 - **Faz 9b durumu (2026-11-19):** 20 biyom (`data/biomes.csv` + `biome_climate.csv` → TerraBlender bölge JSON'u) ve Haven S/M/L + Harabe + Zindan + 3 Kale (`data/structures.csv` → `generator/structures.py`) uygulandı; mob'suzluk 8 kategori `spawn_overrides` + ışık + şablonda varlık yok ile; sayılar ilk deneme, **Chunky kapısı ve dondurma bekliyor** (`docs/journal/f09.md`, `docs/10` B11).
 - **OP itemler:** boss kasalarından ve Zindan'dan; Relics (Faz 12 ✅): gece görüşü yüzüğü, sonsuz yemek (Tükenmeyen Elma) ve 23 relic daha — liste, sayılar ve kaynaklar `data/relics.csv` + `data/relic_sources.csv` (özet `docs/04 §9`).
